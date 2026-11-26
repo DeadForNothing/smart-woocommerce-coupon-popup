@@ -189,13 +189,9 @@ class SCP_Display_Rules {
 			$design['font_heading_weight']
 		);
 
-		$accent = ! empty( $design['accent_color'] ) ? $design['accent_color'] : '#B93822';
-		$font_css .= sprintf(
-			".scp-root, .scp-trigger-wrap { --scp-accent: %s; }\n",
-			esc_attr( $accent )
-		);
+		$appearance_css = self::build_appearance_css( $settings );
 
-		wp_add_inline_style( 'scp-frontend', $font_css );
+		wp_add_inline_style( 'scp-frontend', $font_css . "\n" . $appearance_css );
 
 		wp_enqueue_script(
 			'scp-frontend',
@@ -246,16 +242,21 @@ class SCP_Display_Rules {
 				'wheelSlices'               => SCP_Discount_Engine::get_wheel_slices( $settings ),
 				'isPreview'                 => false,
 				'strings'                   => array(
-					'invalidEmail'     => $content['invalid_email_msg'],
-					'invalidPhone'     => $content['invalid_phone_msg'],
-					'privacyRequired'  => 'لطفاً تیک پذیرش قوانین و حریم خصوصی را فعال کنید.',
-					'loading'          => 'در حال بررسی و صدور کد تخفیف...',
-					'copyButton'       => $content['copy_button'],
-					'copiedMessage'    => $content['copied_message'],
-					'genericError'     => $content['generic_error_msg'],
-					'scratchHint'      => 'روی کارت بکشید یا دکمه خراش خودکار را بزنید',
-					'scratchAutoBtn'   => 'خراش خودکار کارت (دسترس‌پذیر)',
-					'cooldownBlocked'  => 'این پیشنهاد تخفیف اخیراً به شما نمایش داده شده است. لطفاً پس از پایان زمان انتظار دوباره تلاش کنید.',
+					'invalidEmail'      => $content['invalid_email_msg'],
+					'invalidPhone'      => $content['invalid_phone_msg'],
+					'privacyRequired'   => 'لطفاً تیک پذیرش قوانین و حریم خصوصی را فعال کنید.',
+					'loading'           => ! empty( $content['loading_message'] ) ? $content['loading_message'] : 'در حال بررسی و صدور کد تخفیف...',
+					'copyButton'        => $content['copy_button'],
+					'copiedMessage'     => $content['copied_message'],
+					'genericError'      => $content['generic_error_msg'],
+					'retryMessage'      => ! empty( $content['retry_message'] ) ? $content['retry_message'] : 'لطفاً دوباره تلاش کنید.',
+					'scratchHint'       => ! empty( $content['scratch_hint'] ) ? $content['scratch_hint'] : 'این قسمت را بخراشید',
+					'scratchAutoBtn'    => ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : 'خراش خودکار کارت (دسترس‌پذیر)',
+					'completionMessage' => ! empty( $content['completion_message'] ) ? $content['completion_message'] : '',
+					'revealMessage'     => ! empty( $content['reveal_anim_message'] ) ? $content['reveal_anim_message'] : '',
+					'openingMessage'    => ! empty( $content['opening_message'] ) ? $content['opening_message'] : '',
+					'unlockingMessage'  => ! empty( $content['unlocking_message'] ) ? $content['unlocking_message'] : '',
+					'cooldownBlocked'   => 'این پیشنهاد تخفیف اخیراً به شما نمایش داده شده است. لطفاً پس از پایان زمان انتظار دوباره تلاش کنید.',
 				),
 			)
 		);
@@ -379,30 +380,137 @@ class SCP_Display_Rules {
 	}
 
 	/**
+	 * Build scoped CSS variables and appearance overrides from global design settings.
+	 *
+	 * Shared by both live frontend and admin preview so rendered appearance matches 1:1.
+	 *
+	 * @param array $settings Full settings array.
+	 * @return string
+	 */
+	public static function build_appearance_css( $settings ) {
+		$design = isset( $settings['design'] ) ? $settings['design'] : array();
+		$def    = SCP_Settings::get_default_appearance();
+		$app    = isset( $design['appearance'] ) && is_array( $design['appearance'] ) ? array_merge( $def, $design['appearance'] ) : $def;
+		$accent = ! empty( $design['accent_color'] ) ? $design['accent_color'] : '#B93822';
+
+		$vars   = array();
+		$vars[] = '--scp-accent:' . esc_attr( $accent );
+
+		if ( ! empty( $app['bg_color'] ) && 'solid' === $app['bg_type'] ) {
+			$vars[] = '--scp-surface:' . esc_attr( $app['bg_color'] );
+		}
+		if ( ! empty( $app['text_color'] ) ) {
+			$vars[] = '--scp-ink:' . esc_attr( $app['text_color'] );
+		}
+		if ( ! empty( $app['secondary_text_color'] ) ) {
+			$vars[] = '--scp-ink-muted:' . esc_attr( $app['secondary_text_color'] );
+		}
+		if ( ! empty( $app['border_color'] ) ) {
+			$vars[] = '--scp-border:' . esc_attr( $app['border_color'] );
+		}
+
+		// Backdrop RGBA from hex + opacity.
+		$bd_hex = ! empty( $app['backdrop_color'] ) ? ltrim( $app['backdrop_color'], '#' ) : '141518';
+		if ( 6 === strlen( $bd_hex ) ) {
+			$r      = hexdec( substr( $bd_hex, 0, 2 ) );
+			$g      = hexdec( substr( $bd_hex, 2, 2 ) );
+			$b      = hexdec( substr( $bd_hex, 4, 2 ) );
+			$alpha  = round( max( 0, min( 95, (int) $app['backdrop_opacity'] ) ) / 100, 2 );
+			$vars[] = sprintf( '--scp-backdrop:rgba(%d,%d,%d,%.2f)', $r, $g, $b, $alpha );
+		}
+
+		$vars[] = '--scp-primary-bg:' . esc_attr( ! empty( $app['primary_btn_bg'] ) ? $app['primary_btn_bg'] : $accent );
+		$vars[] = '--scp-primary-fg:' . esc_attr( ! empty( $app['primary_btn_text'] ) ? $app['primary_btn_text'] : '#FFFFFF' );
+		if ( ! empty( $app['primary_btn_hover_bg'] ) ) {
+			$vars[] = '--scp-primary-hover-bg:' . esc_attr( $app['primary_btn_hover_bg'] );
+		}
+		$vars[] = '--scp-secondary-bg:' . esc_attr( ! empty( $app['secondary_btn_bg'] ) ? $app['secondary_btn_bg'] : 'transparent' );
+		if ( ! empty( $app['secondary_btn_text'] ) ) {
+			$vars[] = '--scp-secondary-fg:' . esc_attr( $app['secondary_btn_text'] );
+		}
+		if ( ! empty( $app['btn_border_color'] ) ) {
+			$vars[] = '--scp-btn-border:' . esc_attr( $app['btn_border_color'] );
+		}
+
+		$vars[] = '--scp-btn-radius:' . (int) $app['btn_border_radius'] . 'px';
+		$vars[] = '--scp-btn-weight:' . (int) $app['btn_font_weight'];
+		$vars[] = '--scp-dialog-radius:' . (int) $app['border_radius'] . 'px';
+		$vars[] = '--scp-dialog-max-width:' . (int) $app['max_width'] . 'px';
+		$vars[] = '--scp-dialog-padding:' . (int) $app['padding'] . 'px';
+		$vars[] = '--scp-heading-size:' . (int) $app['heading_size'] . 'px';
+		$vars[] = '--scp-body-size:' . (int) $app['body_size'] . 'px';
+		$vars[] = '--scp-anim-duration:' . (int) $app['animation_duration'] . 'ms';
+		$vars[] = '--scp-close-size:' . (int) $app['close_btn_size'] . 'px';
+
+		$gap_map = array(
+			'compact' => '16px',
+			'normal'  => '26px',
+			'relaxed' => '34px',
+		);
+		$vars[]  = '--scp-layout-gap:' . ( isset( $gap_map[ $app['spacing'] ] ) ? $gap_map[ $app['spacing'] ] : '26px' );
+
+		$shadow_map = array(
+			'none'   => 'none',
+			'subtle' => '0 10px 26px rgba(24, 24, 27, 0.14)',
+			'medium' => '0 24px 60px rgba(24, 24, 27, 0.22)',
+			'strong' => '0 32px 84px rgba(10, 12, 18, 0.42)',
+		);
+		$vars[]     = '--scp-shadow:' . ( isset( $shadow_map[ $app['shadow_preset'] ] ) ? $shadow_map[ $app['shadow_preset'] ] : $shadow_map['medium'] );
+
+		$css = '.scp-root, .scp-trigger-wrap {' . implode( ';', $vars ) . ";}\n";
+
+		if ( 'gradient' === $app['bg_type'] ) {
+			$css .= sprintf(
+				".scp-root .scp-modal-dialog { background-image: linear-gradient(%ddeg, %s, %s); }\n",
+				(int) $app['bg_gradient_angle'],
+				esc_attr( $app['bg_gradient_start'] ),
+				esc_attr( $app['bg_gradient_end'] )
+			);
+		}
+
+		if ( ! empty( $app['bg_image_url'] ) ) {
+			$css .= sprintf(
+				".scp-root .scp-modal-dialog { background-image: url('%s'); background-size: cover; background-position: center; }\n",
+				esc_url_raw( $app['bg_image_url'] )
+			);
+		}
+
+		return $css;
+	}
+
+	/**
 	 * Render complete accessible HTML markup for the active popup design (shared by frontend & admin preview).
 	 *
-	 * @param array       $settings       Settings array.
-	 * @param bool        $is_preview     Whether rendering for admin preview.
+	 * @param array       $settings        Settings array.
+	 * @param bool        $is_preview      Whether rendering for admin preview.
 	 * @param string|null $override_design Optional design override.
 	 * @return string
 	 */
 	public static function get_popup_markup( $settings, $is_preview = false, $override_design = null ) {
 		$design_cfg    = $settings['design'];
 		$general_cfg   = $settings['general'];
+		$def_app       = SCP_Settings::get_default_appearance();
+		$app           = isset( $design_cfg['appearance'] ) && is_array( $design_cfg['appearance'] ) ? array_merge( $def_app, $design_cfg['appearance'] ) : $def_app;
 		$active_design = $override_design ? sanitize_key( $override_design ) : $design_cfg['active_design'];
 		$theme_mode    = isset( $design_cfg['theme_mode'] ) ? $design_cfg['theme_mode'] : 'auto';
-		$content       = SCP_Settings::get_content_for_design( $active_design );
-		$slices        = SCP_Discount_Engine::get_wheel_slices( $settings );
+		$content       = SCP_Settings::get_content_for_design( $active_design, isset( $design_cfg['content'] ) ? $design_cfg['content'] : null );
 
 		$root_classes = array(
 			'scp-root',
 			'scp-modal-backdrop',
 			'scp-theme-' . $theme_mode,
 			'scp-design-' . $active_design,
+			'scp-anim-' . $app['animation_style'],
+			'scp-btn-size-' . $app['btn_size'],
+			'scp-close-style-' . $app['close_btn_style'],
 		);
 		if ( $is_preview ) {
 			$root_classes[] = 'scp-is-preview';
 		}
+
+		$title_id = $is_preview ? 'scp-preview-modal-title' : 'scp-modal-title';
+		$email_id = $is_preview ? 'scp-preview-email-input' : 'scp-email-input';
+		$phone_id = $is_preview ? 'scp-preview-phone-input' : 'scp-phone-input';
 
 		ob_start();
 		?>
@@ -413,7 +521,7 @@ class SCP_Display_Rules {
 			lang="fa"
 			role="dialog"
 			aria-modal="true"
-			aria-labelledby="scp-modal-title"
+			aria-labelledby="<?php echo esc_attr( $title_id ); ?>"
 			hidden
 			data-scp-design="<?php echo esc_attr( $active_design ); ?>"
 			data-scp-theme="<?php echo esc_attr( $theme_mode ); ?>"
@@ -425,9 +533,11 @@ class SCP_Display_Rules {
 					aria-label="<?php echo esc_attr( $content['close_label'] ); ?>"
 					data-scp-close="1"
 				>
-					<svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-						<path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-					</svg>
+					<span class="scp-close-btn__icon" aria-hidden="true">
+						<svg width="18" height="18" viewBox="0 0 18 18" fill="none" focusable="false">
+							<path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+						</svg>
+					</span>
 				</button>
 
 				<div class="scp-sr-live" aria-live="polite" aria-atomic="true"></div>
@@ -454,7 +564,7 @@ class SCP_Display_Rules {
 							<div class="scp-mystery-card" data-scp-mystery-card="1">
 								<div class="scp-mystery-card__seal" aria-hidden="true">
 									<span class="scp-mystery-card__question">؟٪</span>
-									<span class="scp-mystery-card__caption">تخفیف پنهان</span>
+									<span class="scp-mystery-card__caption"><?php echo esc_html( ! empty( $content['seal_caption'] ) ? $content['seal_caption'] : 'تخفیف پنهان' ); ?></span>
 								</div>
 								<div class="scp-mystery-card__revealed" hidden>
 									<span class="scp-mystery-card__percent" data-scp-result-percent="1"></span>
@@ -466,14 +576,14 @@ class SCP_Display_Rules {
 							<div class="scp-scratch-wrap" data-scp-scratch-wrap="1">
 								<div class="scp-scratch-underlay">
 									<span class="scp-scratch-percent" data-scp-result-percent="1">؟٪</span>
-									<span class="scp-scratch-sub">کد تخفیف شما آماده است</span>
+									<span class="scp-scratch-sub"><?php echo esc_html( ! empty( $content['completion_message'] ) ? $content['completion_message'] : 'کد تخفیف شما آماده است' ); ?></span>
 								</div>
 								<canvas class="scp-scratch-canvas" width="300" height="170" aria-label="ناحیه خراش کارت تخفیف"></canvas>
 								<div class="scp-scratch-lock" data-scp-scratch-lock="1">
 									<span>برای فعال‌سازی کارت، فرم زیر را تکمیل کنید</span>
 								</div>
 								<button type="button" class="scp-scratch-auto-btn" data-scp-scratch-auto="1" hidden>
-									خراش خودکار کارت (دسترس‌پذیر)
+									<?php echo esc_html( ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : 'خراش خودکار کارت (دسترس‌پذیر)' ); ?>
 								</button>
 							</div>
 
@@ -496,9 +606,18 @@ class SCP_Display_Rules {
 							<div class="scp-pick-grid" role="group" aria-label="انتخاب یکی از سه کارت هدیه">
 								<?php
 								$cards = array(
-									1 => array( 'title' => 'کارت اول', 'tag' => 'گزینه الف' ),
-									2 => array( 'title' => 'کارت دوم', 'tag' => 'گزینه ب' ),
-									3 => array( 'title' => 'کارت سوم', 'tag' => 'گزینه ج' ),
+									1 => array(
+										'title' => ! empty( $content['card_1_title'] ) ? $content['card_1_title'] : 'کارت اول',
+										'tag'   => ! empty( $content['card_1_desc'] ) ? $content['card_1_desc'] : 'گزینه الف',
+									),
+									2 => array(
+										'title' => ! empty( $content['card_2_title'] ) ? $content['card_2_title'] : 'کارت دوم',
+										'tag'   => ! empty( $content['card_2_desc'] ) ? $content['card_2_desc'] : 'گزینه ب',
+									),
+									3 => array(
+										'title' => ! empty( $content['card_3_title'] ) ? $content['card_3_title'] : 'کارت سوم',
+										'tag'   => ! empty( $content['card_3_desc'] ) ? $content['card_3_desc'] : 'گزینه ج',
+									),
 								);
 								foreach ( $cards as $idx => $card ) :
 									?>
@@ -515,6 +634,65 @@ class SCP_Display_Rules {
 									</button>
 								<?php endforeach; ?>
 							</div>
+
+						<?php elseif ( 'mystery_vault' === $active_design ) : ?>
+							<div class="scp-vault-scene" data-scp-vault="1">
+								<div class="scp-vault-frame">
+									<div class="scp-vault-chamber" aria-live="polite">
+										<span class="scp-vault-reward" data-scp-result-percent="1">؟٪</span>
+										<span class="scp-vault-reward-sub">تخفیف درون گاوصندوق</span>
+									</div>
+									<div class="scp-vault-door">
+										<span class="scp-vault-bolt scp-vault-bolt--1" aria-hidden="true"></span>
+										<span class="scp-vault-bolt scp-vault-bolt--2" aria-hidden="true"></span>
+										<span class="scp-vault-bolt scp-vault-bolt--3" aria-hidden="true"></span>
+										<button type="button" class="scp-vault-dial-btn" data-scp-vault-trigger="1" aria-label="چرخاندن قفل گاوصندوق و باز کردن">
+											<span class="scp-vault-dial-ring">
+												<span class="scp-vault-dial-marker"></span>
+												<span class="scp-vault-dial-core">بازگشایی</span>
+											</span>
+										</button>
+									</div>
+								</div>
+							</div>
+
+						<?php elseif ( 'lucky_envelope' === $active_design ) : ?>
+							<div class="scp-envelope-grid" role="group" aria-label="انتخاب یکی از پاکت‌های شانس">
+								<?php
+								$envelopes = array(
+									1 => ! empty( $content['envelope_1_label'] ) ? $content['envelope_1_label'] : 'پاکت فیروزه‌ای',
+									2 => ! empty( $content['envelope_2_label'] ) ? $content['envelope_2_label'] : 'پاکت یاقوتی',
+									3 => ! empty( $content['envelope_3_label'] ) ? $content['envelope_3_label'] : 'پاکت طلایی',
+								);
+								foreach ( $envelopes as $idx => $env_label ) :
+									?>
+									<button
+										type="button"
+										class="scp-envelope-card scp-envelope-card--<?php echo esc_attr( $idx ); ?>"
+										data-scp-envelope-index="<?php echo esc_attr( $idx ); ?>"
+										aria-pressed="false"
+									>
+										<span class="scp-envelope-flap" aria-hidden="true"></span>
+										<span class="scp-envelope-voucher" data-scp-envelope-reveal="1" hidden></span>
+										<span class="scp-envelope-seal" aria-hidden="true">٪</span>
+										<span class="scp-envelope-label"><?php echo esc_html( $env_label ); ?></span>
+									</button>
+								<?php endforeach; ?>
+							</div>
+
+						<?php elseif ( 'discount_puzzle' === $active_design ) : ?>
+							<div class="scp-puzzle-wrap" data-scp-puzzle="1">
+								<div class="scp-puzzle-grid" role="group" aria-label="قطعات پازل تخفیف از ۱ تا ۴">
+									<button type="button" class="scp-puzzle-tile" data-scp-tile-pos="0" data-scp-tile-val="2">۲</button>
+									<button type="button" class="scp-puzzle-tile" data-scp-tile-pos="1" data-scp-tile-val="1">۱</button>
+									<button type="button" class="scp-puzzle-tile" data-scp-tile-pos="2" data-scp-tile-val="4">۴</button>
+									<button type="button" class="scp-puzzle-tile" data-scp-tile-pos="3" data-scp-tile-val="3">۳</button>
+								</div>
+								<p class="scp-puzzle-status" data-scp-puzzle-status="1">برای جابه‌جایی، روی دو قطعه ضربه بزنید تا ترتیب ۱ تا ۴ کامل شود.</p>
+								<button type="button" class="scp-puzzle-alt-btn" data-scp-puzzle-solve="1">
+									<?php echo esc_html( ! empty( $content['keyboard_alt_label'] ) ? $content['keyboard_alt_label'] : 'تکمیل خودکار پازل (دسترس‌پذیر)' ); ?>
+								</button>
+							</div>
 						<?php endif; ?>
 					</div>
 
@@ -524,12 +702,15 @@ class SCP_Display_Rules {
 							<?php if ( '' !== trim( $content['promo_text'] ) ) : ?>
 								<p class="scp-promo-line"><?php echo esc_html( $content['promo_text'] ); ?></p>
 							<?php endif; ?>
-							<h2 id="scp-modal-title" class="scp-title"><?php echo esc_html( $content['title'] ); ?></h2>
+							<h2 id="<?php echo esc_attr( $title_id ); ?>" class="scp-title"><?php echo esc_html( $content['title'] ); ?></h2>
 							<?php if ( '' !== trim( $content['subtitle'] ) ) : ?>
 								<p class="scp-subtitle"><?php echo esc_html( $content['subtitle'] ); ?></p>
 							<?php endif; ?>
 							<?php if ( '' !== trim( $content['description'] ) ) : ?>
 								<p class="scp-description"><?php echo esc_html( $content['description'] ); ?></p>
+							<?php endif; ?>
+							<?php if ( ! empty( $content['instruction_text'] ) ) : ?>
+								<p class="scp-instruction-note"><?php echo esc_html( $content['instruction_text'] ); ?></p>
 							<?php endif; ?>
 						</div>
 
@@ -537,11 +718,11 @@ class SCP_Display_Rules {
 						<form class="scp-form" data-scp-form="1" novalidate>
 							<?php if ( ! empty( $general_cfg['require_email'] ) ) : ?>
 								<div class="scp-field">
-									<label for="scp-email-input" class="scp-label">
+									<label for="<?php echo esc_attr( $email_id ); ?>" class="scp-label">
 										<?php echo esc_html( $content['email_label'] ); ?>
 									</label>
 									<input
-										id="scp-email-input"
+										id="<?php echo esc_attr( $email_id ); ?>"
 										type="email"
 										name="email"
 										class="scp-input"
@@ -555,11 +736,11 @@ class SCP_Display_Rules {
 
 							<?php if ( ! empty( $general_cfg['collect_phone'] ) ) : ?>
 								<div class="scp-field">
-									<label for="scp-phone-input" class="scp-label">
+									<label for="<?php echo esc_attr( $phone_id ); ?>" class="scp-label">
 										<?php echo esc_html( $content['phone_label'] ); ?>
 									</label>
 									<input
-										id="scp-phone-input"
+										id="<?php echo esc_attr( $phone_id ); ?>"
 										type="tel"
 										name="phone"
 										class="scp-input"
@@ -581,6 +762,7 @@ class SCP_Display_Rules {
 							<?php endif; ?>
 
 							<div class="scp-error-box" data-scp-error="1" role="alert" hidden></div>
+							<div class="scp-stage-status" data-scp-stage-status="1" hidden></div>
 
 							<div class="scp-actions">
 								<button type="submit" class="scp-primary-btn" data-scp-submit="1">

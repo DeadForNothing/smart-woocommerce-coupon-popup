@@ -28,7 +28,8 @@ $table_names = array_map( static function ( $t ) { return $t->name; }, $tables )
 scp_assert( in_array( 'wp_scp_claims', $table_names, true ), 'Claims database table created on activation' );
 scp_assert( in_array( 'wp_scp_events', $table_names, true ), 'Events database table created on activation' );
 scp_assert( in_array( 'wp_scp_visitors', $table_names, true ), 'Visitors database table created on activation' );
-scp_assert( '1.1.0' === get_option( 'scp_db_version' ), 'DB version stored accurately' );
+scp_assert( '1.2.0' === get_option( 'scp_db_version' ), 'DB version stored accurately (1.2.0)' );
+scp_assert( count( SCP_Settings::get_designs() ) === 8, 'All 8 popup styles registered' );
 scp_assert( wp_next_scheduled( SCP_Cron::HOOK_NAME ) !== false, 'Cron event scheduled on activation' );
 
 // 2. Font asset inspection & selective CSS loading.
@@ -188,14 +189,14 @@ $erased = SCP_Privacy::erase_personal_data( 'guest1@example.com' );
 $anon = SCP_Database::get_claim( $claim1['claim_id'] );
 scp_assert( $erased['items_removed'] && '' === $anon->email && '' === $anon->email_hash, 'WordPress Personal Data Eraser anonymizes guest PII while retaining aggregate record' );
 
-// 9. All 5 popup designs + 3 themes + shortcode rendering + all 9 admin views render cleanly.
+// 9. All 8 popup designs + 3 themes + shortcode rendering + all admin views render cleanly.
 foreach ( array_keys( SCP_Settings::get_designs() ) as $design_slug ) {
 	foreach ( array( 'light', 'dark', 'auto' ) as $theme_mode ) {
 		$s = SCP_Settings::get_all();
 		$s['design']['theme_mode'] = $theme_mode;
 		$html = SCP_Display_Rules::get_popup_markup( $s, false, $design_slug );
 		scp_assert( strpos( $html, 'scp-design-' . $design_slug ) !== false && strpos( $html, 'scp-theme-' . $theme_mode ) !== false, "Popup markup renders {$design_slug} in {$theme_mode} mode" );
-		scp_assert( strpos( $html, '—' ) === false, "Popup markup for {$design_slug} has zero em dashes" );
+		scp_assert( strpos( $html, "\xE2\x80\x94" ) === false, "Popup markup for {$design_slug} has zero em dashes" );
 	}
 }
 
@@ -209,7 +210,7 @@ foreach ( array_keys( SCP_Admin::get_tabs() ) as $tab_slug ) {
 	SCP_Admin::render_page();
 	$admin_html = ob_get_clean();
 	scp_assert( strlen( $admin_html ) > 200 && strpos( $admin_html, 'scp-admin-wrap' ) !== false, "Admin tab '{$tab_slug}' renders cleanly without errors" );
-	scp_assert( strpos( $admin_html, '—' ) === false, "Admin tab '{$tab_slug}' contains zero em dashes" );
+	scp_assert( strpos( $admin_html, "\xE2\x80\x94" ) === false, "Admin tab '{$tab_slug}' contains zero em dashes" );
 }
 
 // 10. Scenarios A-E: Independent Coupon Usage & Email Restrictions.
@@ -330,13 +331,96 @@ $claims_after_reset = SCP_Database::query_claims( array( 'per_page' => 100 ) )['
 scp_assert( false === SCP_Visitor_Tracker::is_in_cooldown( 'obj_99' ), 'Resetting visitor display records clears cooldown immediately' );
 scp_assert( $claims_before_reset === $claims_after_reset, 'Resetting visitor display records preserves all customer claim history' );
 
-// Step 9: Upgrade migration test from 1.0.0 -> 1.1.0 preserves existing claims and settings.
-update_option( 'scp_db_version', '1.0.0' );
+// Step 9: Upgrade migration test from 1.1.0 -> 1.2.0 preserves existing claims and settings.
+update_option( 'scp_db_version', '1.1.0' );
 SCP_Database::maybe_upgrade();
-scp_assert( '1.1.0' === get_option( 'scp_db_version' ), 'Database migration upgrades cleanly from 1.0.0 to 1.1.0' );
+scp_assert( '1.2.0' === get_option( 'scp_db_version' ), 'Database migration upgrades cleanly from 1.1.0 to 1.2.0' );
 scp_assert( SCP_Database::query_claims( array( 'per_page' => 100 ) )['total'] === $claims_after_reset, 'Migration preserves all existing customer claims' );
 
-// 12. Deactivation unschedules cron.
+// 12. V1.2.0 Enhancements: 8 Styles Statistics, Global Appearance CSS, Content Inheritance & Side-Effect-Free Preview.
+$stats_v2 = SCP_Database::get_statistics( 30 );
+scp_assert( count( $stats_v2['designs'] ) === 8 && isset( $stats_v2['designs']['mystery_vault'], $stats_v2['designs']['lucky_envelope'], $stats_v2['designs']['discount_puzzle'] ), 'Statistics track all 8 popup designs' );
+
+// Appearance CSS customization & isolation.
+$custom_payload = SCP_Settings::sanitize_design_payload(
+	array(
+		'active_design' => 'mystery_vault',
+		'theme_mode'    => 'dark',
+		'appearance'    => array(
+			'bg_type'            => 'gradient',
+			'bg_gradient_start'  => '#102030',
+			'bg_gradient_end'    => '#203040',
+			'bg_gradient_angle'  => '90',
+			'primary_btn_bg'     => '#E07A5F',
+			'btn_border_radius'  => '18',
+			'max_width'          => '780',
+			'backdrop_color'     => '#0B132B',
+			'backdrop_opacity'   => '75',
+			'close_btn_style'    => 'filled',
+			'close_btn_size'     => '44',
+			'animation_style'    => 'fade',
+		),
+		'content'       => array(
+			'use_per_design' => '1',
+			'title'          => 'تیتر سراسری تستی',
+			'action_button'  => 'دکمه سراسری',
+			'per_design'     => array(
+				'mystery_vault'  => array(
+					'title'         => 'تیتر اختصاصی گاوصندوق',
+					'action_button' => 'باز کن تستی',
+					'promo_text'    => '',
+				),
+				'lucky_envelope'  => array(
+					'title' => 'تیتر پاکت حفظ شده',
+				),
+				'discount_puzzle' => array(
+					'title'         => '',
+					'action_button' => '',
+				),
+			),
+		),
+	)
+);
+$resolved_vault    = SCP_Settings::get_content_for_design( 'mystery_vault', $custom_payload['content'] );
+$resolved_envelope = SCP_Settings::get_content_for_design( 'lucky_envelope', $custom_payload['content'] );
+$resolved_puzzle   = SCP_Settings::get_content_for_design( 'discount_puzzle', $custom_payload['content'] );
+scp_assert( 'تیتر اختصاصی گاوصندوق' === $resolved_vault['title'] && 'باز کن تستی' === $resolved_vault['action_button'], 'Per-design content override overrides global title and action button' );
+scp_assert( 'تیتر سراسری تستی' === $resolved_puzzle['title'] && 'دکمه سراسری' === $resolved_puzzle['action_button'], 'Design without custom overrides inherits global title and CTA cleanly' );
+scp_assert( 'تیتر پاکت حفظ شده' === $resolved_envelope['title'], 'Editing active style preserves saved per-design content of inactive styles' );
+
+// Verify empty style field inherits global value even when use_per_design is enabled.
+scp_assert( $custom_payload['content']['promo_text'] === $resolved_vault['promo_text'], 'Empty style-specific promo_text inherits global promo_text automatically' );
+
+// Verify global-only fallback when use_per_design is disabled.
+$global_only_content                   = $custom_payload['content'];
+$global_only_content['use_per_design'] = false;
+$resolved_vault_global                 = SCP_Settings::get_content_for_design( 'mystery_vault', $global_only_content );
+scp_assert( 'تیتر سراسری تستی' === $resolved_vault_global['title'], 'Disabling per-design mode applies global title across all styles cleanly' );
+
+$custom_settings           = SCP_Settings::get_all();
+$custom_settings['design'] = $custom_payload;
+$app_css                   = SCP_Display_Rules::build_appearance_css( $custom_settings );
+scp_assert( strpos( $app_css, 'linear-gradient(90deg, #102030, #203040)' ) !== false, 'Appearance CSS generates custom gradient background' );
+scp_assert( strpos( $app_css, '--scp-primary-bg:#E07A5F' ) !== false && strpos( $app_css, '--scp-btn-radius:18px' ) !== false, 'Appearance CSS outputs custom accent and button radius variables' );
+scp_assert( strpos( $app_css, '--scp-dialog-max-width:780px' ) !== false && strpos( $app_css, '--scp-close-size:44px' ) !== false, 'Appearance CSS outputs custom container width and close button size' );
+scp_assert( strpos( $app_css, 'rgba(11,19,43,0.75)' ) !== false, 'Appearance CSS outputs RGBA backdrop overlay opacity correctly' );
+
+// Verify preview rendering has zero coupon/claim/cooldown side effects.
+$coupons_before_preview = count( $GLOBALS['scp_test_coupons'] );
+$claims_before_preview  = SCP_Database::query_claims( array( 'per_page' => 100 ) )['total'];
+$preview_html           = SCP_Display_Rules::get_popup_markup( $custom_settings, true, 'discount_puzzle' );
+scp_assert( strpos( $preview_html, 'scp-anim-fade' ) !== false && strpos( $preview_html, 'scp-close-style-filled' ) !== false, 'Preview markup applies custom animation and close button classes' );
+scp_assert( strpos( $preview_html, 'scp-puzzle-grid' ) !== false && strpos( $preview_html, 'تیتر سراسری تستی' ) !== false, 'Discount puzzle renders interactive board with resolved title' );
+scp_assert( count( $GLOBALS['scp_test_coupons'] ) === $coupons_before_preview && SCP_Database::query_claims( array( 'per_page' => 100 ) )['total'] === $claims_before_preview, 'Preview rendering creates zero real coupons or claim records' );
+
+// Verify appearance reset restores default appearance while keeping saved texts.
+$persisted_design               = $custom_payload;
+$persisted_design['appearance'] = SCP_Settings::get_default_appearance();
+SCP_Settings::sanitize_section( 'design', $persisted_design );
+$after_reset = SCP_Settings::get( 'design' );
+scp_assert( 'solid' === $after_reset['appearance']['bg_type'] && 'تیتر اختصاصی گاوصندوق' === $after_reset['content']['per_design']['mystery_vault']['title'], 'Resetting appearance restores default colors/bg while preserving custom popup texts' );
+
+// 13. Deactivation unschedules cron.
 scp_deactivate_plugin();
 scp_assert( wp_next_scheduled( SCP_Cron::HOOK_NAME ) === false, 'Cron event unscheduled on deactivation' );
 

@@ -122,81 +122,167 @@
         }
       });
     }
+    var resetAppearanceForm = document.querySelector('[data-scp-confirm-appearance-reset]');
+    if (resetAppearanceForm) {
+      resetAppearanceForm.addEventListener('submit', function (e) {
+        if (!window.confirm('آیا می‌خواهید تنظیمات ظاهری پاپ‌آپ (رنگ‌ها، فونت و ابعاد) به حالت پیش‌فرض بازگردد؟ متن‌های ذخیره‌شده حفظ می‌شوند.')) {
+          e.preventDefault();
+        }
+      });
+    }
 
-    // 5. Live Interactive Popup Preview in Design Tab.
+    // 5. Dynamic Style-Specific Content Panel Switching (preserves all other styles' values).
+    var designRadios = document.querySelectorAll('[data-scp-design-radio]');
+    var contentPanels = document.querySelectorAll('[data-scp-content-panel]');
+    function syncStyleContentPanel() {
+      var selectedSlug = 'lucky_wheel';
+      for (var i = 0; i < designRadios.length; i++) {
+        if (designRadios[i].checked) {
+          selectedSlug = designRadios[i].value;
+          break;
+        }
+      }
+      for (var p = 0; p < contentPanels.length; p++) {
+        contentPanels[p].hidden = contentPanels[p].getAttribute('data-scp-content-panel') !== selectedSlug;
+      }
+    }
+    if (designRadios.length && contentPanels.length) {
+      syncStyleContentPanel();
+      for (var dr = 0; dr < designRadios.length; dr++) {
+        designRadios[dr].addEventListener('change', syncStyleContentPanel);
+      }
+    }
+
+    // 6. Fullscreen Realistic Live Popup Preview ("پیشنمایش پاپآپ").
+    var previewOverlay = document.getElementById('scp-admin-preview-overlay');
     var previewStage = document.getElementById('scp-preview-stage');
-    var refreshPreviewBtn = document.getElementById('scp-refresh-preview');
-    if (previewStage) {
-      var loadPreview = function () {
-        var designInput = document.querySelector('input[name="scp[active_design]"]:checked');
-        var themeInput = document.getElementById('scp-theme-mode');
-        var fontInput = document.getElementById('scp-font-family');
-        var accentInput = document.getElementById('scp-accent-color');
+    var previewViewport = document.getElementById('scp-preview-viewport');
+    var previewBadge = document.getElementById('scp-preview-design-badge');
+    var designForm = document.getElementById('scp-design-form');
+    var openPreviewBtns = document.querySelectorAll('#scp-open-full-preview, [data-scp-open-preview]');
+    var closePreviewBtn = document.getElementById('scp-close-full-preview');
+    var deviceBtns = document.querySelectorAll('[data-scp-preview-device]');
+    var previewReturnFocusEl = null;
+    var dynamicStyleTag = null;
 
-        var fd = new FormData();
-        fd.append('action', 'scp_admin_preview_html');
-        fd.append('nonce', window.SCPAdminConfig.nonce);
-        fd.append('design', designInput ? designInput.value : 'lucky_wheel');
-        fd.append('theme', themeInput ? themeInput.value : 'auto');
-        fd.append('font', fontInput ? fontInput.value : 'dana');
-        fd.append('accent', accentInput ? accentInput.value : '#B93822');
+    function closeAdminPreviewOverlay() {
+      if (!previewOverlay) return;
+      previewOverlay.hidden = true;
+      document.documentElement.style.overflow = '';
+      if (previewReturnFocusEl && typeof previewReturnFocusEl.focus === 'function') {
+        previewReturnFocusEl.focus();
+      }
+    }
 
-        previewStage.innerHTML = '<div class="scp-loading-state">در حال بارگذاری پیش‌نمایش...</div>';
+    function openAdminPreviewOverlay(triggerEl) {
+      if (!previewOverlay || !previewStage) return;
+      previewReturnFocusEl = triggerEl || document.activeElement;
+      previewOverlay.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
 
-        fetch(window.SCPAdminConfig.ajaxUrl, { method: 'POST', body: fd })
-          .then(function (res) { return res.json(); })
-          .then(function (json) {
-            if (!json || !json.success || !json.data) {
-              previewStage.innerHTML = '<div class="scp-empty-state"><p>' + window.SCPAdminConfig.strings.previewError + '</p></div>';
-              return;
-            }
-            previewStage.innerHTML = json.data.html;
-            var modal = previewStage.querySelector('#scp-preview-modal');
-            if (!modal) return;
-            modal.style.setProperty('--scp-font-family', "'" + json.data.fontCss + "', Tahoma, sans-serif");
-            modal.style.setProperty('--scp-accent', json.data.accentColor || '#B93822');
-            modal.hidden = false;
-            modal.classList.add('is-open');
+      var fd = designForm ? new FormData(designForm) : new FormData();
+      fd.set('action', 'scp_admin_preview_html');
+      fd.set('nonce', window.SCPAdminConfig.nonce);
 
-            if (typeof window.SCPInitModal === 'function') {
-              var ctrl = window.SCPInitModal(modal, {
-                design: json.data.design,
-                themeMode: json.data.themeMode,
-                requireEmail: true,
-                collectPhone: false,
-                phoneRequired: false,
-                trackStats: false,
-                wheelSlices: json.data.wheelSlices || window.SCPAdminConfig.wheelSlices,
-                isPreview: true,
-                strings: {
-                  invalidEmail: 'لطفاً یک نشانی ایمیل معتبر وارد کنید.',
-                  invalidPhone: 'شماره موبایل معتبر نیست.',
-                  privacyRequired: 'لطفاً تیک حریم خصوصی را بزنید.',
-                  copyButton: 'کپی کد تخفیف',
-                  copiedMessage: 'کد کپی شد',
-                  genericError: 'خطا در پیش‌نمایش'
-                }
-              });
-              if (ctrl) {
-                // Keep preview open without scrolling page.
-                modal.hidden = false;
-                modal.classList.add('is-open');
-              }
-            }
-          })
-          .catch(function () {
+      previewStage.innerHTML = '<div class="scp-loading-state">در حال آماده‌سازی پیش‌نمایش زنده...</div>';
+
+      fetch(window.SCPAdminConfig.ajaxUrl, { method: 'POST', body: fd })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (!json || !json.success || !json.data) {
             previewStage.innerHTML = '<div class="scp-empty-state"><p>' + window.SCPAdminConfig.strings.previewError + '</p></div>';
-          });
-      };
+            return;
+          }
 
-      loadPreview();
-      if (refreshPreviewBtn) {
-        refreshPreviewBtn.addEventListener('click', loadPreview);
-      }
-      var triggers = document.querySelectorAll('[data-scp-preview-trigger]');
-      for (var t = 0; t < triggers.length; t++) {
-        triggers[t].addEventListener('change', loadPreview);
-      }
+          if (!dynamicStyleTag) {
+            dynamicStyleTag = document.createElement('style');
+            dynamicStyleTag.id = 'scp-preview-dynamic-css';
+            document.head.appendChild(dynamicStyleTag);
+          }
+          dynamicStyleTag.textContent = (json.data.appearanceCss || '') + '\n#scp-preview-modal {' + (json.data.fontVars || '') + '}';
+
+          if (previewBadge && json.data.designName) {
+            previewBadge.textContent = 'پیش‌نمایش: ' + json.data.designName;
+          }
+
+          previewStage.innerHTML = json.data.html;
+          var modal = previewStage.querySelector('#scp-preview-modal');
+          if (!modal) return;
+
+          modal.hidden = false;
+          modal.classList.add('is-open');
+
+          if (typeof window.SCPInitModal === 'function') {
+            window.SCPInitModal(modal, {
+              design: json.data.design,
+              themeMode: json.data.themeMode,
+              requireEmail: Boolean(json.data.requireEmail),
+              collectPhone: Boolean(json.data.collectPhone),
+              phoneRequired: Boolean(json.data.phoneRequired),
+              showPrivacy: Boolean(json.data.showPrivacy),
+              trackStats: false,
+              wheelSlices: json.data.wheelSlices || window.SCPAdminConfig.wheelSlices,
+              isPreview: true,
+              strings: json.data.strings || {}
+            });
+          }
+
+          // Closing the inner popup inside preview also closes the fullscreen preview overlay cleanly.
+          var innerCloseBtns = modal.querySelectorAll('[data-scp-close], [data-scp-dismiss]');
+          for (var cb = 0; cb < innerCloseBtns.length; cb++) {
+            innerCloseBtns[cb].addEventListener('click', closeAdminPreviewOverlay);
+          }
+          modal.addEventListener('click', function (ev) {
+            if (ev.target === modal) {
+              closeAdminPreviewOverlay();
+            }
+          });
+          modal.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Escape') {
+              closeAdminPreviewOverlay();
+            }
+          });
+
+          var firstFocus = modal.querySelector('input:not([disabled]), button:not([disabled])');
+          if (firstFocus) {
+            firstFocus.focus();
+          }
+        })
+        .catch(function () {
+          previewStage.innerHTML = '<div class="scp-empty-state"><p>' + window.SCPAdminConfig.strings.previewError + '</p></div>';
+        });
+    }
+
+    for (var op = 0; op < openPreviewBtns.length; op++) {
+      openPreviewBtns[op].addEventListener('click', function () {
+        openAdminPreviewOverlay(this);
+      });
+    }
+
+    if (closePreviewBtn) {
+      closePreviewBtn.addEventListener('click', closeAdminPreviewOverlay);
+    }
+
+    if (previewOverlay) {
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !previewOverlay.hidden) {
+          closeAdminPreviewOverlay();
+        }
+      });
+    }
+
+    for (var db = 0; db < deviceBtns.length; db++) {
+      deviceBtns[db].addEventListener('click', function () {
+        var dev = this.getAttribute('data-scp-preview-device') || 'desktop';
+        for (var j = 0; j < deviceBtns.length; j++) {
+          var active = deviceBtns[j] === this;
+          deviceBtns[j].classList.toggle('is-active', active);
+          deviceBtns[j].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        if (previewViewport) {
+          previewViewport.className = 'scp-preview-viewport scp-preview-viewport--' + dev;
+        }
+      });
     }
   });
 })();

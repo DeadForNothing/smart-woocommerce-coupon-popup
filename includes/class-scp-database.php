@@ -545,7 +545,8 @@ class SCP_Database {
 		$interactions = $events_totals ? (int) $events_totals->interactions : 0;
 
 		$design_map = array();
-		foreach ( array( 'lucky_wheel', 'mystery_reveal', 'scratch_card', 'gift_box', 'pick_gift' ) as $slug ) {
+		$design_slugs = class_exists( 'SCP_Settings' ) ? array_keys( SCP_Settings::get_designs() ) : array( 'lucky_wheel', 'mystery_reveal', 'scratch_card', 'gift_box', 'pick_gift', 'mystery_vault', 'lucky_envelope', 'discount_puzzle' );
+		foreach ( $design_slugs as $slug ) {
 			$design_map[ $slug ] = array(
 				'design'          => $slug,
 				'impressions'     => 0,

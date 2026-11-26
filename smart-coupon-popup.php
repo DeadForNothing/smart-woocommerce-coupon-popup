@@ -2,8 +2,8 @@
 /**
  * Plugin Name: پاپ‌آپ تخفیف هوشمند ووکامرس
  * Plugin URI: https://example.com/smart-coupon-popup
- * Description: افزونه حرفه‌ای تولید کد تخفیف درصدی تصادفی ووکامرس با پنج طراحی پاپ‌آپ تعاملی، پشتیبانی کامل از حالت روشن/تاریک، فونت‌های فارسی محلی، پیشگیری از تکرار و داشبورد کامل فارسی.
- * Version: 1.1.0
+ * Description: افزونه حرفه‌ای تولید کد تخفیف درصدی تصادفی ووکامرس با هشت طراحی پاپ‌آپ تعاملی، پشتیبانی کامل از حالت روشن/تاریک، فونت‌های فارسی محلی، پیشگیری از تکرار و داشبورد کامل فارسی.
+ * Version: 1.2.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Smart Coupon Team
@@ -22,8 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SCP_VERSION', '1.1.0' );
-define( 'SCP_DB_VERSION', '1.1.0' );
+define( 'SCP_VERSION', '1.2.0' );
+define( 'SCP_DB_VERSION', '1.2.0' );
 define( 'SCP_PLUGIN_FILE', __FILE__ );
 define( 'SCP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SCP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

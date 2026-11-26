@@ -295,7 +295,10 @@
     var hasCompletedClaim = false;
     var hasRecordedDisplayThisOpen = false;
     var selectedPickIndex = 1;
+    var selectedEnvelopeIndex = 1;
+    var puzzleSolved = false;
     var currentWheelRotation = 0;
+    var stageStatusEl = modalEl.querySelector('[data-scp-stage-status]');
 
     var design = modalEl.getAttribute('data-scp-design') || config.design || 'lucky_wheel';
     var wheelSvg = modalEl.querySelector('.scp-wheel-svg');
@@ -340,7 +343,7 @@
       ctx.font = '700 15px Tahoma, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('این قسمت را بخراشید', scratchCanvas.width / 2, scratchCanvas.height / 2);
+      ctx.fillText((config.strings && config.strings.scratchHint) || 'این قسمت را بخراشید', scratchCanvas.width / 2, scratchCanvas.height / 2);
 
       if (!config.requireEmail) {
         scratchUnlocked = true;
@@ -378,6 +381,18 @@
       errorEl.hidden = true;
     }
 
+    function showStageStatus(msg) {
+      if (!stageStatusEl || !msg) return;
+      stageStatusEl.textContent = msg;
+      stageStatusEl.hidden = false;
+    }
+
+    function clearStageStatus() {
+      if (!stageStatusEl) return;
+      stageStatusEl.textContent = '';
+      stageStatusEl.hidden = true;
+    }
+
     function setLoading(loading) {
       isClaiming = loading;
       if (submitBtn) {
@@ -385,6 +400,11 @@
       }
       if (spinnerEl) {
         spinnerEl.hidden = !loading;
+      }
+      if (loading && config.strings && config.strings.loading) {
+        showStageStatus(config.strings.loading);
+      } else if (!loading) {
+        clearStageStatus();
       }
     }
 
@@ -567,6 +587,67 @@
         return;
       }
 
+      if (design === 'mystery_vault') {
+        var vaultScene = modalEl.querySelector('[data-scp-vault]');
+        var dialBtn = modalEl.querySelector('[data-scp-vault-trigger]');
+        var reducedVault = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (config.strings && config.strings.unlockingMessage) {
+          showStageStatus(config.strings.unlockingMessage);
+        }
+        if (dialBtn) {
+          dialBtn.disabled = true;
+          dialBtn.style.transform = 'rotate(240deg)';
+        }
+        if (vaultScene) vaultScene.classList.add('is-unlocking');
+        setTimeout(function () {
+          if (vaultScene) vaultScene.classList.add('is-unlocked');
+          clearStageStatus();
+          applyResultMarkup(data);
+        }, reducedVault ? 80 : 620);
+        return;
+      }
+
+      if (design === 'lucky_envelope') {
+        var envelopes = modalEl.querySelectorAll('.scp-envelope-card');
+        var reducedEnv = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (config.strings && config.strings.openingMessage) {
+          showStageStatus(config.strings.openingMessage);
+        }
+        for (var eIdx = 0; eIdx < envelopes.length; eIdx++) {
+          var envNum = Number(envelopes[eIdx].getAttribute('data-scp-envelope-index'));
+          envelopes[eIdx].disabled = true;
+          if (envNum === selectedEnvelopeIndex) {
+            envelopes[eIdx].classList.add('is-opened');
+            envelopes[eIdx].setAttribute('aria-pressed', 'true');
+            var evRev = envelopes[eIdx].querySelector('[data-scp-envelope-reveal]');
+            if (evRev) {
+              evRev.textContent = toPersianDigits(data.discount_percent) + '٪';
+              evRev.hidden = false;
+            }
+          } else {
+            envelopes[eIdx].classList.add('is-dimmed');
+          }
+        }
+        setTimeout(function () {
+          clearStageStatus();
+          applyResultMarkup(data);
+        }, reducedEnv ? 60 : 380);
+        return;
+      }
+
+      if (design === 'discount_puzzle') {
+        var tiles = modalEl.querySelectorAll('.scp-puzzle-tile');
+        for (var tIdx = 0; tIdx < tiles.length; tIdx++) {
+          tiles[tIdx].disabled = true;
+          tiles[tIdx].classList.remove('is-selected');
+          tiles[tIdx].classList.add('is-solved');
+        }
+        var solveBtn = modalEl.querySelector('[data-scp-puzzle-solve]');
+        if (solveBtn) solveBtn.hidden = true;
+        applyResultMarkup(data);
+        return;
+      }
+
       applyResultMarkup(data);
     }
 
@@ -605,6 +686,11 @@
       if (privacyInput && !privacyInput.checked) {
         privacyInput.focus();
         showError(config.strings.privacyRequired || 'پذیرش حریم خصوصی الزامی است.');
+        return;
+      }
+
+      if (design === 'discount_puzzle' && !puzzleSolved) {
+        showStageStatus('ابتدا قطعات پازل را از ۱ تا ۴ مرتب کنید یا دکمه تکمیل خودکار را بزنید.');
         return;
       }
 
@@ -711,6 +797,109 @@
           this.classList.add('is-selected');
           this.setAttribute('aria-pressed', 'true');
           submitClaim();
+        });
+      }
+    }
+
+    // Mystery Vault dial trigger.
+    if (design === 'mystery_vault') {
+      var vaultTrigger = modalEl.querySelector('[data-scp-vault-trigger]');
+      if (vaultTrigger) {
+        vaultTrigger.addEventListener('click', function () {
+          if (isClaiming || hasCompletedClaim) return;
+          submitClaim();
+        });
+      }
+    }
+
+    // Lucky Envelope selection.
+    if (design === 'lucky_envelope') {
+      var envCards = modalEl.querySelectorAll('.scp-envelope-card');
+      for (var ek = 0; ek < envCards.length; ek++) {
+        envCards[ek].addEventListener('click', function () {
+          if (isClaiming || hasCompletedClaim) return;
+          selectedEnvelopeIndex = Number(this.getAttribute('data-scp-envelope-index')) || 1;
+          for (var em = 0; em < envCards.length; em++) {
+            envCards[em].setAttribute('aria-pressed', 'false');
+          }
+          this.setAttribute('aria-pressed', 'true');
+          submitClaim();
+        });
+      }
+    }
+
+    // Discount Puzzle 2x2 tile swap + accessible auto-solve.
+    if (design === 'discount_puzzle') {
+      var puzzleGrid = modalEl.querySelector('.scp-puzzle-grid');
+      var puzzleStatus = modalEl.querySelector('[data-scp-puzzle-status]');
+      var puzzleSolveBtn = modalEl.querySelector('[data-scp-puzzle-solve]');
+      var firstSelectedTile = null;
+
+      var checkPuzzleSolved = function () {
+        if (!puzzleGrid) return false;
+        var currentTiles = puzzleGrid.querySelectorAll('.scp-puzzle-tile');
+        for (var pt = 0; pt < currentTiles.length; pt++) {
+          if (Number(currentTiles[pt].getAttribute('data-scp-tile-val')) !== pt + 1) {
+            return false;
+          }
+        }
+        return true;
+      };
+
+      var completePuzzleAndClaim = function () {
+        puzzleSolved = true;
+        var currentTiles = puzzleGrid ? puzzleGrid.querySelectorAll('.scp-puzzle-tile') : [];
+        for (var pt = 0; pt < currentTiles.length; pt++) {
+          currentTiles[pt].classList.remove('is-selected');
+          currentTiles[pt].classList.add('is-solved');
+        }
+        if (puzzleStatus) {
+          puzzleStatus.textContent = (config.strings && config.strings.completionMessage) || 'پازل کامل شد!';
+        }
+        submitClaim();
+      };
+
+      if (puzzleGrid) {
+        puzzleGrid.addEventListener('click', function (e) {
+          var tile = e.target.closest ? e.target.closest('.scp-puzzle-tile') : null;
+          if (!tile || isClaiming || hasCompletedClaim || puzzleSolved) return;
+          if (!firstSelectedTile) {
+            firstSelectedTile = tile;
+            tile.classList.add('is-selected');
+            return;
+          }
+          if (firstSelectedTile === tile) {
+            tile.classList.remove('is-selected');
+            firstSelectedTile = null;
+            return;
+          }
+          // Swap tile values and Persian labels cleanly.
+          var vA = firstSelectedTile.getAttribute('data-scp-tile-val');
+          var tA = firstSelectedTile.textContent;
+          firstSelectedTile.setAttribute('data-scp-tile-val', tile.getAttribute('data-scp-tile-val'));
+          firstSelectedTile.textContent = tile.textContent;
+          tile.setAttribute('data-scp-tile-val', vA);
+          tile.textContent = tA;
+          firstSelectedTile.classList.remove('is-selected');
+          firstSelectedTile = null;
+
+          if (checkPuzzleSolved()) {
+            completePuzzleAndClaim();
+          }
+        });
+      }
+
+      if (puzzleSolveBtn) {
+        puzzleSolveBtn.addEventListener('click', function () {
+          if (isClaiming || hasCompletedClaim || puzzleSolved) return;
+          if (puzzleGrid) {
+            var currentTiles = puzzleGrid.querySelectorAll('.scp-puzzle-tile');
+            for (var pt = 0; pt < currentTiles.length; pt++) {
+              currentTiles[pt].setAttribute('data-scp-tile-val', String(pt + 1));
+              currentTiles[pt].textContent = toPersianDigits(pt + 1);
+            }
+          }
+          completePuzzleAndClaim();
         });
       }
     }

@@ -1,4 +1,4 @@
-/* Smart Coupon Popup - Frontend Styles (Light, Dark, Auto + 5 Distinct Designs) */
+/* Smart Coupon Popup - Frontend Styles (Light, Dark, Auto + 8 Distinct Designs) */
 
 .scp-root,
 .scp-trigger-wrap {
@@ -25,11 +25,44 @@
   --scp-error-ink: #B91C1C;
   --scp-error-border: #FECACA;
 
+  /* Customization Tokens (overridden dynamically when admin customizes appearance) */
+  --scp-dialog-radius: 14px;
+  --scp-dialog-max-width: 780px;
+  --scp-dialog-padding: 28px;
+  --scp-layout-gap: 26px;
+  --scp-heading-size: 22px;
+  --scp-body-size: 14px;
+  --scp-anim-duration: 240ms;
+  --scp-primary-bg: var(--scp-accent);
+  --scp-primary-fg: #FFFFFF;
+  --scp-primary-hover-bg: var(--scp-primary-bg);
+  --scp-secondary-bg: transparent;
+  --scp-secondary-fg: var(--scp-ink-muted);
+  --scp-btn-border: transparent;
+  --scp-btn-radius: 8px;
+  --scp-btn-weight: 700;
+  --scp-close-size: 44px;
+
   font-family: var(--scp-font-family);
   font-weight: var(--scp-font-body-weight);
   direction: rtl;
   text-align: right;
   box-sizing: border-box;
+}
+
+/* Scoped CSS Isolation for Popup Buttons (prevents WordPress theme overrides without touching site buttons) */
+.scp-root .scp-modal-dialog button {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none;
+  text-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
+  margin: 0;
+  font-family: inherit;
+  text-decoration: none;
+  vertical-align: middle;
 }
 
 .scp-root *,
@@ -187,7 +220,7 @@
   padding: 16px;
   background-color: var(--scp-backdrop);
   opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: opacity var(--scp-anim-duration, 240ms) ease;
 }
 
 .scp-modal-backdrop[hidden] {
@@ -210,67 +243,114 @@
 .scp-modal-dialog {
   position: relative;
   width: 100%;
-  max-width: 780px;
+  max-width: var(--scp-dialog-max-width, 780px);
   max-height: 92dvh;
   overflow-y: auto;
   background-color: var(--scp-surface);
   color: var(--scp-ink);
   border: 1px solid var(--scp-border);
-  border-radius: 14px;
+  border-radius: var(--scp-dialog-radius, 14px);
   box-shadow: var(--scp-shadow);
-  padding: 28px;
+  padding: var(--scp-dialog-padding, 28px);
   transform: translateY(10px) scale(0.985);
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--scp-anim-duration, 240ms) cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+.scp-anim-fade .scp-modal-dialog { transform: none; }
+.scp-anim-slide_up .scp-modal-dialog { transform: translateY(26px); }
+.scp-anim-none,
+.scp-anim-none .scp-modal-dialog { transition: none !important; transform: none !important; }
 
 .scp-modal-backdrop.is-open .scp-modal-dialog {
   transform: translateY(0) scale(1);
 }
 
 .scp-dialog--mystery_reveal {
-  max-width: 470px;
+  max-width: min(var(--scp-dialog-max-width, 780px), 490px);
 }
 
-.scp-dialog--pick_gift {
-  max-width: 640px;
+.scp-dialog--pick_gift,
+.scp-dialog--lucky_envelope {
+  max-width: min(var(--scp-dialog-max-width, 780px), 660px);
 }
 
 .scp-close-btn {
   position: absolute;
   top: 12px;
-  left: 12px;
+  inset-inline-end: 12px;
   z-index: 10;
-  width: 44px;
-  height: 44px;
+  width: var(--scp-close-size, 44px);
+  height: var(--scp-close-size, 44px);
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  line-height: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--scp-btn-radius, 8px);
   border: 1px solid var(--scp-border);
   background-color: var(--scp-surface-elevated);
   color: var(--scp-ink);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.scp-close-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.scp-close-btn__icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.scp-close-style-filled .scp-close-btn {
+  background-color: var(--scp-ink);
+  color: var(--scp-surface);
+  border-color: var(--scp-ink);
+}
+
+.scp-close-style-minimal .scp-close-btn {
+  background-color: transparent;
+  border-color: transparent;
 }
 
 .scp-close-btn:hover {
   background-color: var(--scp-surface-muted);
+  color: var(--scp-ink);
+}
+
+.scp-close-style-filled .scp-close-btn:hover {
+  opacity: 0.88;
+  background-color: var(--scp-ink);
+  color: var(--scp-surface);
 }
 
 /* Shared Typography & Panel */
 .scp-layout {
   display: grid;
-  gap: 28px;
+  gap: var(--scp-layout-gap, 26px);
   align-items: center;
 }
 
 .scp-layout--lucky_wheel,
-.scp-layout--gift_box {
+.scp-layout--gift_box,
+.scp-layout--mystery_vault,
+.scp-layout--discount_puzzle {
   grid-template-columns: 1fr 1fr;
 }
 
 .scp-layout--mystery_reveal,
 .scp-layout--scratch_card,
-.scp-layout--pick_gift {
+.scp-layout--pick_gift,
+.scp-layout--lucky_envelope {
   grid-template-columns: 1fr;
 }
 
@@ -283,26 +363,37 @@
 
 .scp-title {
   margin: 0 0 8px;
-  font-size: clamp(19px, 2.4vw, 24px);
+  font-size: clamp(18px, 2.4vw, var(--scp-heading-size, 22px));
   line-height: 1.35;
   font-weight: var(--scp-font-heading-weight);
   color: var(--scp-ink);
-  padding-left: 36px;
+  padding-inline-end: 42px;
 }
 
 .scp-subtitle {
   margin: 0 0 8px;
-  font-size: 15px;
+  font-size: calc(var(--scp-body-size, 14px) + 1px);
   line-height: 1.5;
   font-weight: 500;
   color: var(--scp-ink);
 }
 
 .scp-description {
-  margin: 0 0 18px;
-  font-size: 14px;
+  margin: 0 0 14px;
+  font-size: var(--scp-body-size, 14px);
   line-height: 1.65;
   color: var(--scp-ink-muted);
+}
+
+.scp-instruction-note {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  background-color: var(--scp-surface-muted);
+  color: var(--scp-ink);
+  border: 1px solid var(--scp-border);
 }
 
 /* Form Elements */
@@ -383,50 +474,69 @@
   border: 1px solid var(--scp-error-border);
 }
 
+.scp-stage-status {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: var(--scp-surface-muted);
+  color: var(--scp-ink);
+  border: 1px solid var(--scp-border);
+}
+
 .scp-actions {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.scp-primary-btn {
+.scp-root .scp-primary-btn {
   width: 100%;
   min-height: 46px;
   padding: 12px 20px;
-  border: none;
-  border-radius: 8px;
-  background-color: var(--scp-accent);
-  color: var(--scp-accent-ink);
+  border: 1.5px solid var(--scp-btn-border, transparent);
+  border-radius: var(--scp-btn-radius, 8px);
+  background-color: var(--scp-primary-bg, var(--scp-accent));
+  color: var(--scp-primary-fg, var(--scp-accent-ink));
   font-size: 15px;
-  font-weight: 700;
+  font-weight: var(--scp-btn-weight, 700);
+  line-height: 1.35;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  transition: opacity 0.16s ease, transform 0.16s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
 }
 
-.scp-primary-btn:hover:not(:disabled) {
+.scp-btn-size-sm .scp-primary-btn { min-height: 40px; padding: 9px 16px; font-size: 13.5px; }
+.scp-btn-size-lg .scp-primary-btn { min-height: 52px; padding: 14px 24px; font-size: 16.5px; }
+
+.scp-root .scp-primary-btn:hover:not(:disabled) {
+  background-color: var(--scp-primary-hover-bg, var(--scp-primary-bg));
   opacity: 0.92;
 }
 
-.scp-primary-btn:active:not(:disabled) {
+.scp-root .scp-primary-btn:active:not(:disabled) {
   transform: scale(0.99);
 }
 
-.scp-secondary-btn {
+.scp-root .scp-secondary-btn {
   width: 100%;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background-color: transparent;
-  color: var(--scp-ink-muted);
+  border: 1px solid var(--scp-btn-border, transparent);
+  border-radius: var(--scp-btn-radius, 8px);
+  background-color: var(--scp-secondary-bg, transparent);
+  color: var(--scp-secondary-fg, var(--scp-ink-muted));
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.scp-secondary-btn:hover {
+.scp-root .scp-secondary-btn:hover:not(:disabled) {
   background-color: var(--scp-surface-muted);
   color: var(--scp-ink);
 }
@@ -508,16 +618,20 @@
   user-select: all;
 }
 
-.scp-copy-btn {
+.scp-root .scp-copy-btn {
   min-height: 44px;
   padding: 8px 16px;
-  border: none;
-  border-radius: 6px;
-  background-color: var(--scp-accent);
-  color: var(--scp-accent-ink);
+  border: 1.5px solid var(--scp-btn-border, transparent);
+  border-radius: var(--scp-btn-radius, 6px);
+  background-color: var(--scp-primary-bg, var(--scp-accent));
+  color: var(--scp-primary-fg, var(--scp-accent-ink));
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.scp-root .scp-copy-btn:hover:not(:disabled) {
+  opacity: 0.92;
 }
 
 .scp-copy-feedback {
@@ -986,6 +1100,308 @@
   font-weight: 800;
 }
 
+/* =========================================================
+   DESIGN 6: MYSTERY VAULT
+   ========================================================= */
+.scp-stage--mystery_vault {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scp-vault-scene {
+  width: 248px;
+  max-width: 100%;
+  perspective: 900px;
+}
+
+.scp-vault-frame {
+  position: relative;
+  width: 100%;
+  height: 232px;
+  border-radius: 14px;
+  border: 6px solid #2A303B;
+  background-color: #14171D;
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.scp-vault-chamber {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  background-color: #1E222A;
+  color: #F8FAFC;
+  text-align: center;
+}
+
+.scp-vault-reward {
+  font-size: 34px;
+  font-weight: 800;
+  color: #F0C36D;
+}
+
+.scp-vault-reward-sub {
+  font-size: 12.5px;
+  color: #F8FAFC;
+}
+
+.scp-vault-door {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #2B313C 0%, #1B1F27 100%);
+  border: 2px solid #4A5262;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: left center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.scp-vault-bolt {
+  position: absolute;
+  right: 6px;
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background-color: #D4A448;
+  border: 1.5px solid #18181B;
+  transition: transform 0.3s ease;
+}
+
+.scp-vault-bolt--1 { top: 34px; }
+.scp-vault-bolt--2 { top: 102px; }
+.scp-vault-bolt--3 { bottom: 34px; }
+
+.scp-root .scp-vault-dial-btn {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 4px solid #D4A448;
+  background-color: #1E222A;
+  color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.scp-root .scp-vault-dial-btn:hover:not(:disabled) {
+  border-color: #F0C36D;
+}
+
+.scp-vault-dial-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px dashed #F0C36D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scp-vault-dial-marker {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 12px;
+  background-color: #F0C36D;
+  border-radius: 2px;
+}
+
+.scp-vault-dial-core {
+  font-size: 14px;
+  font-weight: 700;
+  color: #F0C36D;
+}
+
+.scp-vault-scene.is-unlocking .scp-vault-bolt {
+  transform: translateX(-14px);
+}
+
+.scp-vault-scene.is-unlocked .scp-vault-door {
+  transform: rotateY(-105deg);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* =========================================================
+   DESIGN 7: LUCKY ENVELOPE
+   ========================================================= */
+.scp-envelope-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.scp-root .scp-envelope-card {
+  position: relative;
+  min-height: 148px;
+  padding: 46px 10px 14px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  color: #FFFFFF;
+  overflow: hidden;
+  transition: transform 0.24s ease, opacity 0.25s ease;
+}
+
+.scp-envelope-card--1 { background-color: #1F4E5F; }
+.scp-envelope-card--2 { background-color: #8C2D19; }
+.scp-envelope-card--3 { background-color: #7C520C; }
+
+.scp-envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background-color: rgba(0, 0, 0, 0.2);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.45s ease;
+}
+
+.scp-envelope-seal {
+  position: relative;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #F0C36D;
+  color: #18181B;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scp-envelope-label {
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.scp-envelope-voucher {
+  position: relative;
+  z-index: 3;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #18181B;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.scp-envelope-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+}
+
+.scp-envelope-card.is-opened .scp-envelope-flap {
+  transform: rotateX(160deg);
+}
+
+.scp-envelope-card.is-opened {
+  border-color: #F0C36D;
+}
+
+.scp-envelope-card.is-dimmed {
+  opacity: 0.42;
+}
+
+/* =========================================================
+   DESIGN 8: DISCOUNT PUZZLE
+   ========================================================= */
+.scp-stage--discount_puzzle {
+  display: flex;
+  justify-content: center;
+}
+
+.scp-puzzle-wrap {
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scp-puzzle-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--scp-surface-muted);
+  border: 1.5px solid var(--scp-border);
+}
+
+.scp-root .scp-puzzle-tile {
+  min-height: 78px;
+  border-radius: 9px;
+  border: 2px solid var(--scp-border);
+  background-color: var(--scp-surface-elevated);
+  color: var(--scp-ink);
+  font-size: 24px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.2s ease;
+}
+
+.scp-root .scp-puzzle-tile:hover:not(:disabled) {
+  border-color: var(--scp-accent);
+  transform: translateY(-2px);
+}
+
+.scp-root .scp-puzzle-tile.is-selected {
+  border-color: var(--scp-accent);
+  background-color: var(--scp-accent);
+  color: var(--scp-accent-ink);
+}
+
+.scp-root .scp-puzzle-tile.is-solved {
+  border-color: var(--scp-success-ink);
+  background-color: var(--scp-success-bg);
+  color: var(--scp-success-ink);
+}
+
+.scp-puzzle-status {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--scp-ink-muted);
+}
+
+.scp-root .scp-puzzle-alt-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--scp-border);
+  background-color: var(--scp-surface-elevated);
+  color: var(--scp-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
 /* Responsive Breakpoints (R-03) */
 @media (max-width: 740px) {
   .scp-modal-dialog {
@@ -993,7 +1409,9 @@
   }
 
   .scp-layout--lucky_wheel,
-  .scp-layout--gift_box {
+  .scp-layout--gift_box,
+  .scp-layout--mystery_vault,
+  .scp-layout--discount_puzzle {
     grid-template-columns: 1fr;
     gap: 18px;
   }
@@ -1004,15 +1422,21 @@
 }
 
 @media (max-width: 480px) {
-  .scp-pick-grid {
+  .scp-pick-grid,
+  .scp-envelope-grid {
     grid-template-columns: 1fr;
   }
 
-  .scp-pick-card {
+  .scp-pick-card,
+  .scp-root .scp-envelope-card {
     flex-direction: row;
     justify-content: space-between;
     min-height: 64px;
     padding: 12px 16px;
+  }
+
+  .scp-envelope-flap {
+    display: none;
   }
 
   .scp-coupon-box {
@@ -1030,6 +1454,12 @@
   .scp-giftbox__lid,
   .scp-giftbox__badge,
   .scp-pick-card,
+  .scp-vault-door,
+  .scp-vault-bolt,
+  .scp-vault-dial-btn,
+  .scp-envelope-card,
+  .scp-envelope-flap,
+  .scp-puzzle-tile,
   .scp-trigger-btn {
     transition: none !important;
     animation: none !important;

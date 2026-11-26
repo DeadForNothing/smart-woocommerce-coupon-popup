@@ -132,7 +132,7 @@ $designs = SCP_Settings::get_designs();
 
 	<div class="scp-card">
 		<div class="scp-card__head">
-			<h3>مقایسه عملکرد پنج طراحی پاپ‌آپ</h3>
+			<h3>مقایسه عملکرد هشت طراحی پاپ‌آپ</h3>
 		</div>
 		<div class="scp-table-wrap">
 			<table class="scp-table">

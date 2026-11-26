@@ -268,7 +268,7 @@ class SCP_Ajax_Rest {
 	}
 
 	/**
-	 * Admin AJAX: render live preview popup HTML for selected design/theme/font without creating coupons.
+	 * Admin AJAX: render live preview popup HTML for selected design/theme/font and unsaved settings without creating coupons.
 	 */
 	public static function ajax_admin_preview_html() {
 		if ( ! self::can_manage_plugin() ) {
@@ -277,35 +277,72 @@ class SCP_Ajax_Rest {
 		check_ajax_referer( 'scp_admin_nonce', 'nonce' );
 
 		$settings = SCP_Settings::get_all();
-		$design   = isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : $settings['design']['active_design'];
-		$theme    = isset( $_POST['theme'] ) ? sanitize_key( wp_unslash( $_POST['theme'] ) ) : $settings['design']['theme_mode'];
-		$font     = isset( $_POST['font'] ) ? sanitize_key( wp_unslash( $_POST['font'] ) ) : $settings['design']['font_family'];
-		$accent   = isset( $_POST['accent'] ) ? sanitize_hex_color( wp_unslash( $_POST['accent'] ) ) : $settings['design']['accent_color'];
 
-		if ( array_key_exists( $design, SCP_Settings::get_designs() ) ) {
-			$settings['design']['active_design'] = $design;
-		}
-		if ( in_array( $theme, array( 'light', 'dark', 'auto' ), true ) ) {
-			$settings['design']['theme_mode'] = $theme;
-		}
-		if ( array_key_exists( $font, SCP_Fonts::get_families() ) ) {
-			$settings['design']['font_family'] = $font;
-		}
-		if ( $accent ) {
-			$settings['design']['accent_color'] = $accent;
+		if ( isset( $_POST['scp'] ) && is_array( $_POST['scp'] ) ) {
+			// Apply unsaved form fields in memory only (never saved to DB).
+			$settings['design'] = SCP_Settings::sanitize_design_payload( $_POST['scp'], $settings['design'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		} else {
+			$design = isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : $settings['design']['active_design'];
+			$theme  = isset( $_POST['theme'] ) ? sanitize_key( wp_unslash( $_POST['theme'] ) ) : $settings['design']['theme_mode'];
+			$font   = isset( $_POST['font'] ) ? sanitize_key( wp_unslash( $_POST['font'] ) ) : $settings['design']['font_family'];
+			$accent = isset( $_POST['accent'] ) ? sanitize_hex_color( wp_unslash( $_POST['accent'] ) ) : $settings['design']['accent_color'];
+
+			if ( array_key_exists( $design, SCP_Settings::get_designs() ) ) {
+				$settings['design']['active_design'] = $design;
+			}
+			if ( in_array( $theme, array( 'light', 'dark', 'auto' ), true ) ) {
+				$settings['design']['theme_mode'] = $theme;
+			}
+			if ( array_key_exists( $font, SCP_Fonts::get_families() ) ) {
+				$settings['design']['font_family'] = $font;
+			}
+			if ( $accent ) {
+				$settings['design']['accent_color'] = $accent;
+			}
 		}
 
-		$font_family = SCP_Fonts::get_family( $settings['design']['font_family'] );
-		$html        = SCP_Display_Rules::get_popup_markup( $settings, true, $settings['design']['active_design'] );
+		$active_design  = $settings['design']['active_design'];
+		$font_family    = SCP_Fonts::get_family( $settings['design']['font_family'] );
+		$content        = SCP_Settings::get_content_for_design( $active_design, $settings['design']['content'] );
+		$html           = SCP_Display_Rules::get_popup_markup( $settings, true, $active_design );
+		$appearance_css = SCP_Display_Rules::build_appearance_css( $settings );
+		$font_css_vars  = sprintf(
+			"--scp-font-family:'%s', Tahoma, sans-serif;--scp-font-body-weight:%d;--scp-font-heading-weight:%d;",
+			esc_attr( $font_family['css_family'] ),
+			(int) $settings['design']['font_body_weight'],
+			(int) $settings['design']['font_heading_weight']
+		);
 
 		wp_send_json_success(
 			array(
-				'html'        => $html,
-				'design'      => $settings['design']['active_design'],
-				'themeMode'   => $settings['design']['theme_mode'],
-				'fontCss'     => $font_family['css_family'],
-				'accentColor' => $settings['design']['accent_color'],
-				'wheelSlices' => SCP_Discount_Engine::get_wheel_slices( $settings ),
+				'html'          => $html,
+				'appearanceCss' => $appearance_css,
+				'fontVars'      => $font_css_vars,
+				'design'        => $active_design,
+				'designName'    => SCP_Settings::get_designs()[ $active_design ]['name'],
+				'themeMode'     => $settings['design']['theme_mode'],
+				'fontCss'       => $font_family['css_family'],
+				'accentColor'   => $settings['design']['accent_color'],
+				'wheelSlices'   => SCP_Discount_Engine::get_wheel_slices( $settings ),
+				'requireEmail'  => ! empty( $settings['general']['require_email'] ),
+				'collectPhone'  => ! empty( $settings['general']['collect_phone'] ),
+				'phoneRequired' => ! empty( $settings['general']['phone_required'] ),
+				'showPrivacy'   => ! empty( $settings['general']['show_privacy_check'] ),
+				'strings'       => array(
+					'invalidEmail'      => $content['invalid_email_msg'],
+					'invalidPhone'      => $content['invalid_phone_msg'],
+					'privacyRequired'   => 'لطفاً تیک پذیرش قوانین و حریم خصوصی را فعال کنید.',
+					'loading'           => ! empty( $content['loading_message'] ) ? $content['loading_message'] : 'در حال پردازش پیش‌نمایش...',
+					'copyButton'        => $content['copy_button'],
+					'copiedMessage'     => $content['copied_message'],
+					'genericError'      => $content['generic_error_msg'],
+					'scratchHint'       => ! empty( $content['scratch_hint'] ) ? $content['scratch_hint'] : 'این قسمت را بخراشید',
+					'scratchAutoBtn'    => ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : 'خراش خودکار کارت (دسترس‌پذیر)',
+					'completionMessage' => ! empty( $content['completion_message'] ) ? $content['completion_message'] : '',
+					'revealMessage'     => ! empty( $content['reveal_anim_message'] ) ? $content['reveal_anim_message'] : '',
+					'openingMessage'    => ! empty( $content['opening_message'] ) ? $content['opening_message'] : '',
+					'unlockingMessage'  => ! empty( $content['unlocking_message'] ) ? $content['unlocking_message'] : '',
+				),
 			)
 		);
 	}

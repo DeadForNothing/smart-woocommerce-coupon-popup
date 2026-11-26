@@ -29,6 +29,7 @@ class SCP_Admin {
 		add_action( 'admin_post_scp_import_settings', array( __CLASS__, 'handle_import_settings' ) );
 		add_action( 'admin_post_scp_reset_settings', array( __CLASS__, 'handle_reset_settings' ) );
 		add_action( 'admin_post_scp_reset_visitors', array( __CLASS__, 'handle_reset_visitors' ) );
+		add_action( 'admin_post_scp_reset_appearance', array( __CLASS__, 'handle_reset_appearance' ) );
 	}
 
 	/**
@@ -150,6 +151,8 @@ class SCP_Admin {
 				<div class="scp-alert scp-alert--success" role="status">تمامی تنظیمات به مقادیر پیش‌فرض بازگردانی شد.</div>
 			<?php elseif ( 'visitors_reset' === $notice ) : ?>
 				<div class="scp-alert scp-alert--success" role="status">سوابق زمان انتظار نمایش بازدیدکنندگان با موفقیت بازنشانی شد.</div>
+			<?php elseif ( 'appearance_reset' === $notice ) : ?>
+				<div class="scp-alert scp-alert--success" role="status">تنظیمات ظاهری و استایل پاپ‌آپ با موفقیت به حالت پیش‌فرض بازگردانی شد (متن‌ها حفظ شدند).</div>
 			<?php elseif ( '' !== $err_msg ) : ?>
 				<div class="scp-alert scp-alert--error" role="alert"><?php echo esc_html( $err_msg ); ?></div>
 			<?php endif; ?>
@@ -408,6 +411,40 @@ class SCP_Admin {
 					'page'       => self::MENU_SLUG,
 					'tab'        => 'display',
 					'scp_notice' => 'visitors_reset',
+				),
+				admin_url( 'admin.php' )
+			)
+		);
+		exit;
+	}
+
+	/**
+	 * Restore default popup appearance while keeping content and other settings intact.
+	 */
+	public static function handle_reset_appearance() {
+		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
+			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+		}
+		check_admin_referer( 'scp_reset_appearance_nonce' );
+
+		$all      = SCP_Settings::get_all();
+		$defaults = SCP_Settings::get_defaults();
+
+		$all['design']['theme_mode']          = $defaults['design']['theme_mode'];
+		$all['design']['accent_color']        = $defaults['design']['accent_color'];
+		$all['design']['font_family']         = $defaults['design']['font_family'];
+		$all['design']['font_body_weight']    = $defaults['design']['font_body_weight'];
+		$all['design']['font_heading_weight'] = $defaults['design']['font_heading_weight'];
+		$all['design']['appearance']          = SCP_Settings::get_default_appearance();
+
+		update_option( SCP_Settings::OPTION_KEY, $all );
+
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'       => self::MENU_SLUG,
+					'tab'        => 'design',
+					'scp_notice' => 'appearance_reset',
 				),
 				admin_url( 'admin.php' )
 			)
