@@ -1,0 +1,37 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea
+.vscode
+.swp
+.swo
+
+# Temporary files
+.tmp
+.log
+.bak
+.old
+
+# Development dependencies
+node_modules
+vendor
+
+# Build artifacts
+coverage
+.phpunit.cache
+
+# Environment and secrets
+.env
+.env.
+!.env.example
+
+# Local configuration
+wp-config.php
+
+# Archives
+.zip
+.tar
+.gz

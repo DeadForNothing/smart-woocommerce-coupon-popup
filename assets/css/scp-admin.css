@@ -1,0 +1,753 @@
+/* Smart Coupon Popup - Persian RTL Admin Interface */
+
+.scp-admin-wrap {
+  --scp-adm-bg: #F7F6F2;
+  --scp-adm-surface: #FFFFFF;
+  --scp-adm-surface-alt: #F1EFE9;
+  --scp-adm-ink: #18181B;
+  --scp-adm-muted: #52525B;
+  --scp-adm-border: #DCD8CE;
+  --scp-adm-accent: #B93822;
+  --scp-adm-accent-ink: #FFFFFF;
+  --scp-adm-teal: #1F4E5F;
+
+  font-family: 'SCP-IRANSansX', Tahoma, sans-serif;
+  color: var(--scp-adm-ink);
+  max-width: 1320px;
+  margin: 18px 0 32px 20px;
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.scp-admin-wrap *,
+.scp-admin-wrap *::before,
+.scp-admin-wrap *::after {
+  box-sizing: border-box;
+}
+
+.scp-admin-wrap button,
+.scp-admin-wrap a[href],
+.scp-admin-wrap select,
+.scp-admin-wrap summary,
+.scp-admin-wrap label:has(> input[type="checkbox"]),
+.scp-admin-wrap label:has(> input[type="radio"]) {
+  cursor: pointer;
+}
+
+.scp-admin-wrap :focus-visible {
+  outline: 2px solid var(--scp-adm-teal);
+  outline-offset: 2px;
+}
+
+/* Header */
+.scp-admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background-color: var(--scp-adm-surface);
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.scp-admin-header h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--scp-adm-ink);
+}
+
+.scp-admin-header p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--scp-adm-muted);
+}
+
+.scp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--scp-adm-border);
+  background-color: var(--scp-adm-surface-alt);
+}
+
+.scp-status-pill.is-active {
+  background-color: #F0FDF4;
+  border-color: #86EFAC;
+  color: #15803D;
+}
+
+.scp-status-pill.is-paused {
+  background-color: #FEF2F2;
+  border-color: #FECACA;
+  color: #B91C1C;
+}
+
+.scp-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Navigation */
+.scp-admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  background-color: var(--scp-adm-surface);
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.scp-admin-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--scp-adm-muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.scp-admin-nav__link:hover {
+  background-color: var(--scp-adm-surface-alt);
+  color: var(--scp-adm-ink);
+}
+
+.scp-admin-nav__link.is-current {
+  background-color: var(--scp-adm-accent);
+  color: var(--scp-adm-accent-ink);
+  font-weight: 600;
+}
+
+/* Alerts */
+.scp-alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+}
+
+.scp-alert--success {
+  background-color: #F0FDF4;
+  color: #15803D;
+  border-color: #86EFAC;
+}
+
+.scp-alert--error {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border-color: #FECACA;
+}
+
+/* Cards & Sections */
+.scp-panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.scp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scp-section-head h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.scp-section-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--scp-adm-muted);
+}
+
+.scp-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scp-card,
+.scp-form-card {
+  background-color: var(--scp-adm-surface);
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+
+.scp-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.scp-card__head h2,
+.scp-card__head h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.scp-card__head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--scp-adm-muted);
+}
+
+/* KPI Grid */
+.scp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.scp-kpi-card {
+  background-color: var(--scp-adm-surface);
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scp-kpi-card--featured {
+  border-color: var(--scp-adm-accent);
+  background-color: #FFFBF9;
+}
+
+.scp-kpi-card__label {
+  font-size: 12.5px;
+  color: var(--scp-adm-muted);
+}
+
+.scp-kpi-card__value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--scp-adm-ink);
+  line-height: 1.2;
+}
+
+.scp-kpi-card__sub {
+  font-size: 12px;
+  color: var(--scp-adm-muted);
+}
+
+.scp-two-col-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Buttons */
+.scp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.scp-btn--sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+.scp-btn--primary {
+  background-color: var(--scp-adm-accent);
+  color: var(--scp-adm-accent-ink);
+}
+
+.scp-btn--primary:hover { opacity: 0.92; color: #FFFFFF; }
+
+.scp-btn--secondary {
+  background-color: var(--scp-adm-surface-alt);
+  border-color: var(--scp-adm-border);
+  color: var(--scp-adm-ink);
+}
+
+.scp-btn--secondary:hover { background-color: #E7E3D9; color: var(--scp-adm-ink); }
+
+.scp-btn--danger {
+  background-color: #FEF2F2;
+  border-color: #FECACA;
+  color: #B91C1C;
+}
+
+.scp-btn--danger:hover { background-color: #FEE2E2; }
+
+/* Forms */
+.scp-fields-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.scp-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 8px;
+  background-color: var(--scp-adm-bg);
+}
+
+.scp-toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--scp-adm-accent);
+}
+
+.scp-toggle-row strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+.scp-toggle-row span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--scp-adm-muted);
+}
+
+.scp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.scp-span-2 {
+  grid-column: span 2;
+}
+
+.scp-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scp-field-group label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.scp-field-group input[type="text"],
+.scp-field-group input[type="number"],
+.scp-field-group input[type="search"],
+.scp-field-group input[type="date"],
+.scp-field-group select,
+.scp-field-group textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 7px;
+  background-color: #FFFFFF;
+  color: var(--scp-adm-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.scp-field-group input[type="color"] {
+  width: 72px;
+  height: 42px;
+  padding: 2px;
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 7px;
+  background-color: #FFFFFF;
+}
+
+.scp-form-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--scp-adm-border);
+  display: flex;
+  justify-content: flex-start;
+}
+
+.scp-divider {
+  border: none;
+  border-top: 1px solid var(--scp-adm-border);
+  margin: 20px 0;
+}
+
+/* Design Selector & Live Preview */
+.scp-design-workspace {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.scp-design-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.scp-design-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1.5px solid var(--scp-adm-border);
+  border-radius: 8px;
+  background-color: var(--scp-adm-bg);
+}
+
+.scp-design-option:has(input:checked) {
+  border-color: var(--scp-adm-accent);
+  background-color: #FFFBF9;
+}
+
+.scp-design-option__body strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 3px;
+}
+
+.scp-design-option__body span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--scp-adm-muted);
+}
+
+.scp-preview-card {
+  position: sticky;
+  top: 44px;
+}
+
+.scp-preview-stage {
+  min-height: 480px;
+  background-color: var(--scp-adm-surface-alt);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.scp-accordion {
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background-color: var(--scp-adm-bg);
+}
+
+.scp-accordion summary {
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.scp-accordion__body {
+  padding: 0 14px 14px;
+}
+
+/* Method Switch */
+.scp-method-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.scp-radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1.5px solid var(--scp-adm-border);
+  border-radius: 8px;
+  background-color: var(--scp-adm-bg);
+}
+
+.scp-radio-card:has(input:checked) {
+  border-color: var(--scp-adm-accent);
+  background-color: #FFFBF9;
+}
+
+.scp-radio-card strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.scp-radio-card span {
+  font-size: 12.5px;
+  color: var(--scp-adm-muted);
+}
+
+/* Shortcode Banner & Checkboxes */
+.scp-shortcode-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background-color: var(--scp-adm-surface-alt);
+  border: 1px solid var(--scp-adm-border);
+  margin-bottom: 18px;
+}
+
+.scp-shortcode-banner p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--scp-adm-muted);
+}
+
+.scp-inline-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scp-checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.scp-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+/* Tables & Filters */
+.scp-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.scp-filter-bar input,
+.scp-filter-bar select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.scp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.scp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.scp-table th,
+.scp-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--scp-adm-border);
+  text-align: right;
+  vertical-align: middle;
+}
+
+.scp-table th {
+  font-weight: 700;
+  color: var(--scp-adm-muted);
+  background-color: var(--scp-adm-bg);
+}
+
+.scp-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.scp-badge--active { background-color: #F0FDF4; color: #15803D; }
+.scp-badge--used { background-color: #EFF6FF; color: #1D4ED8; }
+.scp-badge--expired { background-color: #F4F4F5; color: #52525B; }
+.scp-badge--revoked { background-color: #FEF2F2; color: #B91C1C; }
+
+.scp-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scp-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.scp-page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--scp-adm-ink);
+}
+
+.scp-page-link.is-current {
+  background-color: var(--scp-adm-accent);
+  border-color: var(--scp-adm-accent);
+  color: #FFFFFF;
+}
+
+/* Empty & Loading States (R-27) */
+.scp-empty-state,
+.scp-loading-state {
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px dashed var(--scp-adm-border);
+  border-radius: 8px;
+  background-color: var(--scp-adm-bg);
+}
+
+.scp-empty-state p {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.scp-empty-state span {
+  font-size: 12.5px;
+  color: var(--scp-adm-muted);
+}
+
+/* Summary List & Charts */
+.scp-summary-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scp-summary-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--scp-adm-border);
+}
+
+.scp-summary-list dt { color: var(--scp-adm-muted); font-size: 13px; }
+.scp-summary-list dd { margin: 0; font-weight: 600; font-size: 13.5px; }
+
+.scp-chart-scroll {
+  overflow-x: auto;
+}
+
+.scp-bar-chart {
+  width: 100%;
+  min-width: 380px;
+  height: auto;
+  display: block;
+}
+
+.scp-chart-legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
+.scp-legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.scp-legend-swatch--imp { background-color: #1F4E5F; }
+.scp-legend-swatch--clm { background-color: #B93822; }
+
+.scp-stack-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scp-muted-text {
+  color: var(--scp-adm-muted);
+  font-size: 13px;
+}
+
+/* Responsive Admin Breakpoints */
+@media (max-width: 1120px) {
+  .scp-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scp-design-workspace,
+  .scp-two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scp-preview-card {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .scp-admin-wrap {
+    margin: 10px;
+  }
+
+  .scp-kpi-grid,
+  .scp-form-grid,
+  .scp-design-selector,
+  .scp-method-switch {
+    grid-template-columns: 1fr;
+  }
+
+  .scp-span-2 {
+    grid-column: span 1;
+  }
+}

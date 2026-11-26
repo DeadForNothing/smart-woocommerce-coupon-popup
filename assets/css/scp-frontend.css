@@ -1,0 +1,1024 @@
+/* Smart Coupon Popup - Frontend Styles (Light, Dark, Auto + 5 Distinct Designs) */
+
+.scp-root,
+.scp-trigger-wrap {
+  --scp-font-family: Tahoma, sans-serif;
+  --scp-font-body-weight: 400;
+  --scp-font-heading-weight: 700;
+  --scp-accent: #B93822;
+  --scp-accent-ink: #FFFFFF;
+
+  /* Light Mode Tokens */
+  --scp-surface: #FAF8F5;
+  --scp-surface-elevated: #FFFFFF;
+  --scp-surface-muted: #F2EEE7;
+  --scp-ink: #18181B;
+  --scp-ink-muted: #52525B;
+  --scp-border: #DCD6CA;
+  --scp-backdrop: rgba(20, 21, 24, 0.62);
+  --scp-shadow: 0 24px 60px rgba(24, 24, 27, 0.22);
+  --scp-focus-ring: #1F4E5F;
+  --scp-success-bg: #F0FDF4;
+  --scp-success-ink: #15803D;
+  --scp-success-border: #86EFAC;
+  --scp-error-bg: #FEF2F2;
+  --scp-error-ink: #B91C1C;
+  --scp-error-border: #FECACA;
+
+  font-family: var(--scp-font-family);
+  font-weight: var(--scp-font-body-weight);
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.scp-root *,
+.scp-root *::before,
+.scp-root *::after,
+.scp-trigger-wrap *,
+.scp-trigger-wrap *::before,
+.scp-trigger-wrap *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* Explicit Dark Mode */
+.scp-root.scp-theme-dark {
+  --scp-surface: #141518;
+  --scp-surface-elevated: #1A1C21;
+  --scp-surface-muted: #23262E;
+  --scp-ink: #F4F2ED;
+  --scp-ink-muted: #B4B7C0;
+  --scp-border: #323642;
+  --scp-backdrop: rgba(8, 9, 12, 0.78);
+  --scp-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --scp-focus-ring: #E8A838;
+  --scp-success-bg: #14261C;
+  --scp-success-ink: #86EFAC;
+  --scp-success-border: #166534;
+  --scp-error-bg: #2B1416;
+  --scp-error-ink: #FCA5A5;
+  --scp-error-border: #991B1B;
+}
+
+/* Automatic OS Theme Mode */
+@media (prefers-color-scheme: dark) {
+  .scp-root.scp-theme-auto {
+    --scp-surface: #141518;
+    --scp-surface-elevated: #1A1C21;
+    --scp-surface-muted: #23262E;
+    --scp-ink: #F4F2ED;
+    --scp-ink-muted: #B4B7C0;
+    --scp-border: #323642;
+    --scp-backdrop: rgba(8, 9, 12, 0.78);
+    --scp-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    --scp-focus-ring: #E8A838;
+    --scp-success-bg: #14261C;
+    --scp-success-ink: #86EFAC;
+    --scp-success-border: #166534;
+    --scp-error-bg: #2B1416;
+    --scp-error-ink: #FCA5A5;
+    --scp-error-border: #991B1B;
+  }
+}
+
+/* Base Interaction & Accessibility Layer (R-32, R-39) */
+.scp-root button,
+.scp-root a[href],
+.scp-root label:has(> input[type="checkbox"]),
+.scp-trigger-wrap button {
+  cursor: pointer;
+}
+
+.scp-root button:disabled,
+.scp-trigger-wrap button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.scp-root :focus-visible,
+.scp-trigger-wrap :focus-visible {
+  outline: 2px solid var(--scp-focus-ring);
+  outline-offset: 2px;
+}
+
+.scp-sr-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Shortcode Trigger Button */
+.scp-trigger-wrap {
+  display: flex;
+  width: 100%;
+  margin: 12px 0;
+}
+
+.scp-trigger-wrap--right { justify-content: flex-start; }
+.scp-trigger-wrap--center { justify-content: center; }
+.scp-trigger-wrap--left { justify-content: flex-end; }
+
+.scp-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 2px solid var(--scp-btn-bg, var(--scp-accent));
+  transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
+}
+
+.scp-trigger-btn--sm { padding: 8px 16px; font-size: 13px; }
+.scp-trigger-btn--md { padding: 11px 22px; font-size: 15px; }
+.scp-trigger-btn--lg { padding: 14px 28px; font-size: 17px; }
+
+.scp-trigger-btn--solid {
+  background-color: var(--scp-btn-bg, var(--scp-accent));
+  color: var(--scp-btn-fg, #FFFFFF);
+}
+
+.scp-trigger-btn--outline {
+  background-color: transparent;
+  color: var(--scp-btn-bg, var(--scp-accent));
+}
+
+.scp-trigger-btn--soft {
+  background-color: color-mix(in srgb, var(--scp-btn-bg, var(--scp-accent)) 12%, transparent);
+  border-color: transparent;
+  color: var(--scp-btn-bg, var(--scp-accent));
+}
+
+.scp-trigger-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.scp-trigger-btn:active { transform: translateY(0); }
+
+.scp-trigger-btn__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Modal Backdrop & Shell */
+.scp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--scp-backdrop);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.scp-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.scp-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.scp-modal-backdrop.scp-is-preview {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  min-height: 540px;
+  border-radius: 12px;
+  padding: 24px 16px;
+}
+
+.scp-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background-color: var(--scp-surface);
+  color: var(--scp-ink);
+  border: 1px solid var(--scp-border);
+  border-radius: 14px;
+  box-shadow: var(--scp-shadow);
+  padding: 28px;
+  transform: translateY(10px) scale(0.985);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scp-modal-backdrop.is-open .scp-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.scp-dialog--mystery_reveal {
+  max-width: 470px;
+}
+
+.scp-dialog--pick_gift {
+  max-width: 640px;
+}
+
+.scp-close-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--scp-border);
+  background-color: var(--scp-surface-elevated);
+  color: var(--scp-ink);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.scp-close-btn:hover {
+  background-color: var(--scp-surface-muted);
+}
+
+/* Shared Typography & Panel */
+.scp-layout {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.scp-layout--lucky_wheel,
+.scp-layout--gift_box {
+  grid-template-columns: 1fr 1fr;
+}
+
+.scp-layout--mystery_reveal,
+.scp-layout--scratch_card,
+.scp-layout--pick_gift {
+  grid-template-columns: 1fr;
+}
+
+.scp-promo-line {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--scp-accent);
+}
+
+.scp-title {
+  margin: 0 0 8px;
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.35;
+  font-weight: var(--scp-font-heading-weight);
+  color: var(--scp-ink);
+  padding-left: 36px;
+}
+
+.scp-subtitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--scp-ink);
+}
+
+.scp-description {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--scp-ink-muted);
+}
+
+/* Form Elements */
+.scp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scp-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--scp-ink);
+}
+
+.scp-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--scp-ink);
+  background-color: var(--scp-surface-elevated);
+  border: 1.5px solid var(--scp-border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.scp-input::placeholder {
+  color: var(--scp-ink-muted);
+  opacity: 0.75;
+}
+
+.scp-input:focus {
+  border-color: var(--scp-accent);
+}
+
+.scp-input[aria-invalid="true"] {
+  border-color: var(--scp-error-ink);
+}
+
+.scp-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--scp-ink-muted);
+}
+
+.scp-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--scp-accent);
+  flex-shrink: 0;
+}
+
+.scp-privacy-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--scp-ink-muted);
+}
+
+.scp-error-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  background-color: var(--scp-error-bg);
+  color: var(--scp-error-ink);
+  border: 1px solid var(--scp-error-border);
+}
+
+.scp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scp-primary-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--scp-accent);
+  color: var(--scp-accent-ink);
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.scp-primary-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.scp-primary-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.scp-secondary-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--scp-ink-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.scp-secondary-btn:hover {
+  background-color: var(--scp-surface-muted);
+  color: var(--scp-ink);
+}
+
+.scp-btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: scp-spin 0.7s linear infinite;
+}
+
+@keyframes scp-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Result State */
+.scp-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background-color: var(--scp-surface-elevated);
+  border: 1px solid var(--scp-border);
+  border-radius: 10px;
+}
+
+.scp-result[hidden] {
+  display: none;
+}
+
+.scp-result__badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background-color: var(--scp-success-bg);
+  color: var(--scp-success-ink);
+  border: 1px solid var(--scp-success-border);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.scp-result__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--scp-font-heading-weight);
+  color: var(--scp-ink);
+}
+
+.scp-result__desc,
+.scp-result__coupon-msg {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--scp-ink-muted);
+}
+
+.scp-coupon-box {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 6px;
+  background-color: var(--scp-surface-muted);
+  border: 1.5px dashed var(--scp-accent);
+  border-radius: 8px;
+}
+
+.scp-coupon-code {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--scp-ink);
+  padding: 6px 10px;
+  user-select: all;
+}
+
+.scp-copy-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--scp-accent);
+  color: var(--scp-accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.scp-copy-feedback {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--scp-success-ink);
+}
+
+.scp-expiry-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--scp-ink-muted);
+}
+
+/* =========================================================
+   DESIGN 1: LUCKY WHEEL
+   ========================================================= */
+.scp-stage--lucky_wheel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scp-wheel-wrap {
+  position: relative;
+  width: 290px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scp-wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  line-height: 0;
+}
+
+.scp-wheel-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 8px solid var(--scp-ink);
+  background-color: var(--scp-surface-elevated);
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+
+.scp-wheel-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 4.2s cubic-bezier(0.14, 0.82, 0.18, 1);
+  will-change: transform;
+}
+
+.scp-wheel-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--scp-surface-elevated);
+  border: 4px solid var(--scp-ink);
+  color: var(--scp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  z-index: 3;
+}
+
+.scp-wheel-slice-win {
+  filter: brightness(1.12);
+}
+
+/* =========================================================
+   DESIGN 2: MYSTERY DISCOUNT REVEAL
+   ========================================================= */
+.scp-stage--mystery_reveal {
+  display: flex;
+  justify-content: center;
+}
+
+.scp-mystery-card {
+  width: 100%;
+  min-height: 150px;
+  border-radius: 12px;
+  border: 1.5px solid var(--scp-border);
+  background-color: var(--scp-surface-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.scp-mystery-card__seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px;
+}
+
+.scp-mystery-card__question {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--scp-accent);
+  color: var(--scp-accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.scp-mystery-card__caption {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--scp-ink-muted);
+}
+
+.scp-mystery-card.is-revealed {
+  border-color: var(--scp-accent);
+  transform: scale(1.02);
+}
+
+.scp-mystery-card__revealed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px;
+  animation: scp-pop-in 0.38s ease forwards;
+}
+
+.scp-mystery-card__revealed[hidden] {
+  display: none;
+}
+
+.scp-mystery-card__percent {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: var(--scp-accent);
+}
+
+.scp-mystery-card__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--scp-ink);
+}
+
+@keyframes scp-pop-in {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* =========================================================
+   DESIGN 3: SCRATCH CARD
+   ========================================================= */
+.scp-stage--scratch_card {
+  display: flex;
+  justify-content: center;
+}
+
+.scp-scratch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scp-scratch-underlay {
+  width: 300px;
+  max-width: 100%;
+  height: 170px;
+  border-radius: 12px;
+  border: 2px dashed var(--scp-accent);
+  background-color: var(--scp-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+}
+
+.scp-scratch-percent {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--scp-accent);
+}
+
+.scp-scratch-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--scp-ink);
+}
+
+.scp-scratch-canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  max-width: 100%;
+  height: 170px;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.35s ease;
+}
+
+.scp-scratch-canvas.is-cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scp-scratch-lock {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  max-width: 100%;
+  height: 170px;
+  border-radius: 12px;
+  background-color: rgba(24, 24, 27, 0.72);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.scp-scratch-lock[hidden] {
+  display: none;
+}
+
+.scp-scratch-auto-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--scp-border);
+  background-color: var(--scp-surface-elevated);
+  color: var(--scp-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   DESIGN 4: MYSTERY GIFT BOX
+   ========================================================= */
+.scp-stage--gift_box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+}
+
+.scp-giftbox-scene {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+}
+
+.scp-giftbox {
+  position: relative;
+  width: 148px;
+  height: 120px;
+}
+
+.scp-giftbox__body {
+  position: relative;
+  width: 148px;
+  height: 98px;
+  margin-top: 22px;
+  background-color: var(--scp-accent);
+  border-radius: 0 0 10px 10px;
+  overflow: hidden;
+  border: 2px solid var(--scp-ink);
+}
+
+.scp-giftbox__ribbon-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 100%;
+  background-color: #E8A838;
+  border-left: 2px solid var(--scp-ink);
+  border-right: 2px solid var(--scp-ink);
+}
+
+.scp-giftbox__lid {
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 164px;
+  height: 34px;
+  background-color: var(--scp-accent);
+  border: 2px solid var(--scp-ink);
+  border-radius: 6px;
+  z-index: 3;
+  transform-origin: bottom left;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scp-giftbox__ribbon-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 100%;
+  background-color: #E8A838;
+  border-left: 2px solid var(--scp-ink);
+  border-right: 2px solid var(--scp-ink);
+}
+
+.scp-giftbox__bow-left,
+.scp-giftbox__bow-right {
+  position: absolute;
+  top: -18px;
+  width: 26px;
+  height: 18px;
+  border: 3px solid var(--scp-ink);
+  background-color: #E8A838;
+  border-radius: 14px 14px 0 14px;
+}
+
+.scp-giftbox__bow-left { left: 52px; transform: rotate(-18deg); }
+.scp-giftbox__bow-right { left: 82px; border-radius: 14px 14px 14px 0; transform: rotate(18deg); }
+
+.scp-giftbox__badge {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translate(-50%, 24px);
+  z-index: 2;
+  padding: 8px 18px;
+  border-radius: 10px;
+  background-color: var(--scp-surface-elevated);
+  border: 2px solid var(--scp-ink);
+  color: var(--scp-accent);
+  font-size: 24px;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.scp-giftbox-scene.is-open .scp-giftbox__lid {
+  transform: translateY(-34px) rotate(-22deg);
+}
+
+.scp-giftbox-scene.is-open .scp-giftbox__badge {
+  opacity: 1;
+  transform: translate(-50%, -44px);
+}
+
+/* =========================================================
+   DESIGN 5: PICK YOUR GIFT
+   ========================================================= */
+.scp-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scp-pick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 138px;
+  padding: 16px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--scp-border);
+  background-color: var(--scp-surface-elevated);
+  color: var(--scp-ink);
+  transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+}
+
+.scp-pick-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--scp-accent);
+}
+
+.scp-pick-card__tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--scp-ink-muted);
+}
+
+.scp-pick-card__emblem {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background-color: #1F4E5F;
+}
+
+.scp-pick-card[data-scp-pick-index="2"] .scp-pick-card__emblem {
+  background-color: #8C2D19;
+}
+
+.scp-pick-card[data-scp-pick-index="3"] .scp-pick-card__emblem {
+  background-color: #9A6715;
+}
+
+.scp-pick-card__title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.scp-pick-card.is-selected {
+  border-color: var(--scp-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--scp-accent) 25%, transparent);
+}
+
+.scp-pick-card.is-winner {
+  border-color: var(--scp-success-ink);
+  background-color: var(--scp-success-bg);
+  color: var(--scp-success-ink);
+}
+
+.scp-pick-card.is-dimmed {
+  opacity: 0.45;
+}
+
+.scp-pick-card__reveal {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Responsive Breakpoints (R-03) */
+@media (max-width: 740px) {
+  .scp-modal-dialog {
+    padding: 20px 16px;
+  }
+
+  .scp-layout--lucky_wheel,
+  .scp-layout--gift_box {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .scp-wheel-wrap {
+    width: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scp-pick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scp-pick-card {
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 12px 16px;
+  }
+
+  .scp-coupon-box {
+    flex-direction: column;
+  }
+}
+
+/* Reduced Motion Respect (R-39) */
+@media (prefers-reduced-motion: reduce) {
+  .scp-modal-backdrop,
+  .scp-modal-dialog,
+  .scp-wheel-svg,
+  .scp-mystery-card,
+  .scp-mystery-card__revealed,
+  .scp-giftbox__lid,
+  .scp-giftbox__badge,
+  .scp-pick-card,
+  .scp-trigger-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,286 @@
+<?php
+/**
+ * Secure REST API and AJAX endpoints for frontend claims, analytics, and admin operations.
+ *
+ * @package SmartCouponPopup
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Registers and handles REST and wp_ajax routes with nonce, capability, and input validation.
+ */
+class SCP_Ajax_Rest {
+
+	const REST_NAMESPACE = 'smart-coupon-popup/v1';
+
+	/**
+	 * Register REST and AJAX hooks.
+	 */
+	public static function init() {
+		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
+
+		// Public AJAX fallbacks (useful when REST API is restricted by security plugins).
+		add_action( 'wp_ajax_scp_claim_coupon', array( __CLASS__, 'ajax_claim_coupon' ) );
+		add_action( 'wp_ajax_nopriv_scp_claim_coupon', array( __CLASS__, 'ajax_claim_coupon' ) );
+		add_action( 'wp_ajax_scp_track_event', array( __CLASS__, 'ajax_track_event' ) );
+		add_action( 'wp_ajax_nopriv_scp_track_event', array( __CLASS__, 'ajax_track_event' ) );
+
+		// Admin AJAX actions.
+		add_action( 'wp_ajax_scp_admin_revoke_claim', array( __CLASS__, 'ajax_admin_revoke_claim' ) );
+		add_action( 'wp_ajax_scp_admin_preview_html', array( __CLASS__, 'ajax_admin_preview_html' ) );
+	}
+
+	/**
+	 * Register REST API endpoints.
+	 */
+	public static function register_rest_routes() {
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/claim',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( __CLASS__, 'rest_claim_coupon' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/event',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( __CLASS__, 'rest_track_event' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/admin/claims',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( __CLASS__, 'rest_admin_claims' ),
+				'permission_callback' => array( __CLASS__, 'can_manage_plugin' ),
+			)
+		);
+	}
+
+	/**
+	 * Capability check for administrative REST calls.
+	 *
+	 * @return bool
+	 */
+	public static function can_manage_plugin() {
+		return current_user_can( 'manage_woocommerce' ) || current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * REST callback: claim a random discount coupon.
+	 *
+	 * @param WP_REST_Request $request Request object.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function rest_claim_coupon( WP_REST_Request $request ) {
+		$nonce = $request->get_header( 'X-WP-Nonce' );
+		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+			return new WP_Error( 'scp_invalid_nonce', 'اعتبارسنجی امنیتی ناموفق بود. لطفاً صفحه را تازه‌سازی کنید.', array( 'status' => 403 ) );
+		}
+
+		$params = $request->get_json_params();
+		if ( ! is_array( $params ) ) {
+			$params = $request->get_params();
+		}
+
+		$result = SCP_Claim_Manager::process_claim( $params );
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		return new WP_REST_Response(
+			array(
+				'success' => true,
+				'data'    => $result,
+			),
+			200
+		);
+	}
+
+	/**
+	 * REST callback: record popup impression/interaction/dismissal event.
+	 *
+	 * @param WP_REST_Request $request Request object.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function rest_track_event( WP_REST_Request $request ) {
+		$nonce = $request->get_header( 'X-WP-Nonce' );
+		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+			return new WP_Error( 'scp_invalid_nonce', 'نشست امنیتی نامعتبر است.', array( 'status' => 403 ) );
+		}
+
+		$params = $request->get_json_params();
+		if ( ! is_array( $params ) ) {
+			$params = $request->get_params();
+		}
+
+		self::record_event_from_params( $params );
+
+		return new WP_REST_Response( array( 'success' => true ), 200 );
+	}
+
+	/**
+	 * REST callback: fetch paginated claims for admin.
+	 *
+	 * @param WP_REST_Request $request Request object.
+	 * @return WP_REST_Response
+	 */
+	public static function rest_admin_claims( WP_REST_Request $request ) {
+		$args = array(
+			'search'    => sanitize_text_field( (string) $request->get_param( 'search' ) ),
+			'status'    => sanitize_key( (string) $request->get_param( 'status' ) ),
+			'design'    => sanitize_key( (string) $request->get_param( 'design' ) ),
+			'date_from' => sanitize_text_field( (string) $request->get_param( 'date_from' ) ),
+			'date_to'   => sanitize_text_field( (string) $request->get_param( 'date_to' ) ),
+			'orderby'   => sanitize_key( (string) $request->get_param( 'orderby' ) ),
+			'order'     => sanitize_key( (string) $request->get_param( 'order' ) ),
+			'page'      => max( 1, (int) $request->get_param( 'page' ) ),
+			'per_page'  => max( 1, min( 100, (int) ( $request->get_param( 'per_page' ) ? $request->get_param( 'per_page' ) : 20 ) ) ),
+		);
+
+		$result = SCP_Database::query_claims( $args );
+		return new WP_REST_Response( $result, 200 );
+	}
+
+	/**
+	 * AJAX fallback: claim a coupon.
+	 */
+	public static function ajax_claim_coupon() {
+		check_ajax_referer( 'scp_frontend_nonce', 'nonce' );
+
+		$input = array(
+			'email'            => isset( $_POST['email'] ) ? wp_unslash( $_POST['email'] ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			'phone'            => isset( $_POST['phone'] ) ? wp_unslash( $_POST['phone'] ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			'design'           => isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : 'lucky_wheel',
+			'trigger_source'   => isset( $_POST['trigger_source'] ) ? sanitize_key( wp_unslash( $_POST['trigger_source'] ) ) : 'auto',
+			'privacy_accepted' => ! empty( $_POST['privacy_accepted'] ),
+		);
+
+		$result = SCP_Claim_Manager::process_claim( $input );
+		if ( is_wp_error( $result ) ) {
+			$data   = $result->get_error_data();
+			$status = is_array( $data ) && isset( $data['status'] ) ? (int) $data['status'] : 400;
+			wp_send_json_error( array( 'message' => $result->get_error_message() ), $status );
+		}
+
+		wp_send_json_success( $result );
+	}
+
+	/**
+	 * AJAX fallback: track popup impression/interaction/dismissal.
+	 */
+	public static function ajax_track_event() {
+		check_ajax_referer( 'scp_frontend_nonce', 'nonce' );
+		self::record_event_from_params(
+			array(
+				'event'  => isset( $_POST['event'] ) ? sanitize_key( wp_unslash( $_POST['event'] ) ) : '',
+				'design' => isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : '',
+			)
+		);
+		wp_send_json_success();
+	}
+
+	/**
+	 * Admin AJAX: revoke an active claim and invalidate its WooCommerce coupon.
+	 */
+	public static function ajax_admin_revoke_claim() {
+		if ( ! self::can_manage_plugin() ) {
+			wp_send_json_error( array( 'message' => 'شما مجوز انجام این عملیات را ندارید.' ), 403 );
+		}
+		check_ajax_referer( 'scp_admin_nonce', 'nonce' );
+
+		$claim_id = isset( $_POST['claim_id'] ) ? (int) $_POST['claim_id'] : 0;
+		if ( $claim_id <= 0 ) {
+			wp_send_json_error( array( 'message' => 'شناسه درخواست نامعتبر است.' ), 400 );
+		}
+
+		if ( ! SCP_Claim_Manager::revoke_claim( $claim_id ) ) {
+			wp_send_json_error( array( 'message' => 'لغو کد تخفیف انجام نشد.' ), 500 );
+		}
+
+		wp_send_json_success( array( 'message' => 'کد تخفیف با موفقیت لغو شد.' ) );
+	}
+
+	/**
+	 * Admin AJAX: render live preview popup HTML for selected design/theme/font without creating coupons.
+	 */
+	public static function ajax_admin_preview_html() {
+		if ( ! self::can_manage_plugin() ) {
+			wp_send_json_error( array( 'message' => 'دسترسی غیرمجاز.' ), 403 );
+		}
+		check_ajax_referer( 'scp_admin_nonce', 'nonce' );
+
+		$settings = SCP_Settings::get_all();
+		$design   = isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : $settings['design']['active_design'];
+		$theme    = isset( $_POST['theme'] ) ? sanitize_key( wp_unslash( $_POST['theme'] ) ) : $settings['design']['theme_mode'];
+		$font     = isset( $_POST['font'] ) ? sanitize_key( wp_unslash( $_POST['font'] ) ) : $settings['design']['font_family'];
+		$accent   = isset( $_POST['accent'] ) ? sanitize_hex_color( wp_unslash( $_POST['accent'] ) ) : $settings['design']['accent_color'];
+
+		if ( array_key_exists( $design, SCP_Settings::get_designs() ) ) {
+			$settings['design']['active_design'] = $design;
+		}
+		if ( in_array( $theme, array( 'light', 'dark', 'auto' ), true ) ) {
+			$settings['design']['theme_mode'] = $theme;
+		}
+		if ( array_key_exists( $font, SCP_Fonts::get_families() ) ) {
+			$settings['design']['font_family'] = $font;
+		}
+		if ( $accent ) {
+			$settings['design']['accent_color'] = $accent;
+		}
+
+		$font_family = SCP_Fonts::get_family( $settings['design']['font_family'] );
+		$html        = SCP_Display_Rules::get_popup_markup( $settings, true, $settings['design']['active_design'] );
+
+		wp_send_json_success(
+			array(
+				'html'        => $html,
+				'design'      => $settings['design']['active_design'],
+				'themeMode'   => $settings['design']['theme_mode'],
+				'fontCss'     => $font_family['css_family'],
+				'accentColor' => $settings['design']['accent_color'],
+				'wheelSlices' => SCP_Discount_Engine::get_wheel_slices( $settings ),
+			)
+		);
+	}
+
+	/**
+	 * Validate and persist an aggregated event counter.
+	 *
+	 * @param array $params Event payload.
+	 */
+	private static function record_event_from_params( $params ) {
+		if ( ! SCP_Settings::get( 'general', 'track_statistics', true ) ) {
+			return;
+		}
+
+		$event_map = array(
+			'impression'  => 'impressions',
+			'interaction' => 'interactions',
+			'dismissal'   => 'dismissals',
+		);
+
+		$event  = isset( $params['event'] ) ? sanitize_key( $params['event'] ) : '';
+		$design = isset( $params['design'] ) ? sanitize_key( $params['design'] ) : SCP_Settings::get( 'design', 'active_design', 'lucky_wheel' );
+
+		if ( ! isset( $event_map[ $event ] ) ) {
+			return;
+		}
+		if ( ! array_key_exists( $design, SCP_Settings::get_designs() ) ) {
+			return;
+		}
+
+		SCP_Database::increment_event( $event_map[ $event ], $design );
+	}
+}
