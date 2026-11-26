@@ -27,6 +27,8 @@ class SCP_Ajax_Rest {
 		add_action( 'wp_ajax_nopriv_scp_claim_coupon', array( __CLASS__, 'ajax_claim_coupon' ) );
 		add_action( 'wp_ajax_scp_track_event', array( __CLASS__, 'ajax_track_event' ) );
 		add_action( 'wp_ajax_nopriv_scp_track_event', array( __CLASS__, 'ajax_track_event' ) );
+		add_action( 'wp_ajax_scp_record_display', array( __CLASS__, 'ajax_record_display' ) );
+		add_action( 'wp_ajax_nopriv_scp_record_display', array( __CLASS__, 'ajax_record_display' ) );
 
 		// Admin AJAX actions.
 		add_action( 'wp_ajax_scp_admin_revoke_claim', array( __CLASS__, 'ajax_admin_revoke_claim' ) );
@@ -53,6 +55,16 @@ class SCP_Ajax_Rest {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( __CLASS__, 'rest_track_event' ),
+				'permission_callback' => '__return_true',
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
+			'/display',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( __CLASS__, 'rest_record_display' ),
 				'permission_callback' => '__return_true',
 			)
 		);
@@ -131,6 +143,36 @@ class SCP_Ajax_Rest {
 	}
 
 	/**
+	 * REST callback: record actual visible popup display timestamp for cooldown tracking.
+	 *
+	 * @param WP_REST_Request $request Request object.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public static function rest_record_display( WP_REST_Request $request ) {
+		$nonce = $request->get_header( 'X-WP-Nonce' );
+		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+			return new WP_Error( 'scp_invalid_nonce', 'نشست امنیتی نامعتبر است.', array( 'status' => 403 ) );
+		}
+
+		$params = $request->get_json_params();
+		if ( ! is_array( $params ) ) {
+			$params = $request->get_params();
+		}
+
+		$visitor_token = isset( $params['visitor_token'] ) ? sanitize_text_field( (string) $params['visitor_token'] ) : '';
+		$page_key      = isset( $params['page_key'] ) ? sanitize_key( (string) $params['page_key'] ) : '';
+		$recorded      = SCP_Visitor_Tracker::record_display( $visitor_token, $page_key );
+
+		return new WP_REST_Response(
+			array(
+				'success' => true,
+				'data'    => $recorded,
+			),
+			200
+		);
+	}
+
+	/**
 	 * REST callback: fetch paginated claims for admin.
 	 *
 	 * @param WP_REST_Request $request Request object.
@@ -164,6 +206,7 @@ class SCP_Ajax_Rest {
 			'phone'            => isset( $_POST['phone'] ) ? wp_unslash( $_POST['phone'] ) : '', // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			'design'           => isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : 'lucky_wheel',
 			'trigger_source'   => isset( $_POST['trigger_source'] ) ? sanitize_key( wp_unslash( $_POST['trigger_source'] ) ) : 'auto',
+			'visitor_token'    => isset( $_POST['visitor_token'] ) ? sanitize_text_field( wp_unslash( $_POST['visitor_token'] ) ) : '',
 			'privacy_accepted' => ! empty( $_POST['privacy_accepted'] ),
 		);
 
@@ -184,11 +227,23 @@ class SCP_Ajax_Rest {
 		check_ajax_referer( 'scp_frontend_nonce', 'nonce' );
 		self::record_event_from_params(
 			array(
-				'event'  => isset( $_POST['event'] ) ? sanitize_key( wp_unslash( $_POST['event'] ) ) : '',
-				'design' => isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : '',
+				'event'         => isset( $_POST['event'] ) ? sanitize_key( wp_unslash( $_POST['event'] ) ) : '',
+				'design'        => isset( $_POST['design'] ) ? sanitize_key( wp_unslash( $_POST['design'] ) ) : '',
+				'visitor_token' => isset( $_POST['visitor_token'] ) ? sanitize_text_field( wp_unslash( $_POST['visitor_token'] ) ) : '',
 			)
 		);
 		wp_send_json_success();
+	}
+
+	/**
+	 * AJAX fallback: record actual visible popup display event for cooldown.
+	 */
+	public static function ajax_record_display() {
+		check_ajax_referer( 'scp_frontend_nonce', 'nonce' );
+		$visitor_token = isset( $_POST['visitor_token'] ) ? sanitize_text_field( wp_unslash( $_POST['visitor_token'] ) ) : '';
+		$page_key      = isset( $_POST['page_key'] ) ? sanitize_key( wp_unslash( $_POST['page_key'] ) ) : '';
+		$recorded      = SCP_Visitor_Tracker::record_display( $visitor_token, $page_key );
+		wp_send_json_success( $recorded );
 	}
 
 	/**
@@ -261,6 +316,14 @@ class SCP_Ajax_Rest {
 	 * @param array $params Event payload.
 	 */
 	private static function record_event_from_params( $params ) {
+		$event  = isset( $params['event'] ) ? sanitize_key( $params['event'] ) : '';
+		$design = isset( $params['design'] ) ? sanitize_key( $params['design'] ) : SCP_Settings::get( 'design', 'active_design', 'lucky_wheel' );
+
+		if ( 'dismissal' === $event ) {
+			$visitor_token = isset( $params['visitor_token'] ) ? sanitize_text_field( (string) $params['visitor_token'] ) : '';
+			SCP_Visitor_Tracker::record_dismissal( $visitor_token );
+		}
+
 		if ( ! SCP_Settings::get( 'general', 'track_statistics', true ) ) {
 			return;
 		}
@@ -270,9 +333,6 @@ class SCP_Ajax_Rest {
 			'interaction' => 'interactions',
 			'dismissal'   => 'dismissals',
 		);
-
-		$event  = isset( $params['event'] ) ? sanitize_key( $params['event'] ) : '';
-		$design = isset( $params['design'] ) ? sanitize_key( $params['design'] ) : SCP_Settings::get( 'design', 'active_design', 'lucky_wheel' );
 
 		if ( ! isset( $event_map[ $event ] ) ) {
 			return;

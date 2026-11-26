@@ -303,9 +303,12 @@ class SCP_Discount_Engine {
 					$email ? $email : 'مهمان'
 				)
 			);
+			$usage_limit          = SCP_Settings::resolve_usage_limit( $coupon_cfg, 'usage_limit' );
+			$usage_limit_per_user = SCP_Settings::resolve_usage_limit( $coupon_cfg, 'usage_limit_per_user' );
+
 			$coupon->set_date_expires( $expires_dt->getTimestamp() );
-			$coupon->set_usage_limit( max( 1, (int) ( isset( $coupon_cfg['usage_limit'] ) ? $coupon_cfg['usage_limit'] : 1 ) ) );
-			$coupon->set_usage_limit_per_user( max( 1, (int) ( isset( $coupon_cfg['usage_limit_per_user'] ) ? $coupon_cfg['usage_limit_per_user'] : 1 ) ) );
+			$coupon->set_usage_limit( $usage_limit );
+			$coupon->set_usage_limit_per_user( $usage_limit_per_user );
 			$coupon->set_individual_use( ! empty( $discount_cfg['individual_use'] ) );
 			$coupon->set_exclude_sale_items( ! empty( $discount_cfg['exclude_sale_items'] ) );
 			$coupon->set_free_shipping( ! empty( $discount_cfg['free_shipping'] ) );

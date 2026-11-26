@@ -28,6 +28,7 @@ class SCP_Admin {
 		add_action( 'admin_post_scp_export_settings', array( __CLASS__, 'handle_export_settings' ) );
 		add_action( 'admin_post_scp_import_settings', array( __CLASS__, 'handle_import_settings' ) );
 		add_action( 'admin_post_scp_reset_settings', array( __CLASS__, 'handle_reset_settings' ) );
+		add_action( 'admin_post_scp_reset_visitors', array( __CLASS__, 'handle_reset_visitors' ) );
 	}
 
 	/**
@@ -147,6 +148,8 @@ class SCP_Admin {
 				<div class="scp-alert scp-alert--success" role="status">تنظیمات با موفقیت درون‌ریزی و اعمال شد.</div>
 			<?php elseif ( 'reset' === $notice ) : ?>
 				<div class="scp-alert scp-alert--success" role="status">تمامی تنظیمات به مقادیر پیش‌فرض بازگردانی شد.</div>
+			<?php elseif ( 'visitors_reset' === $notice ) : ?>
+				<div class="scp-alert scp-alert--success" role="status">سوابق زمان انتظار نمایش بازدیدکنندگان با موفقیت بازنشانی شد.</div>
 			<?php elseif ( '' !== $err_msg ) : ?>
 				<div class="scp-alert scp-alert--error" role="alert"><?php echo esc_html( $err_msg ); ?></div>
 			<?php endif; ?>
@@ -381,6 +384,30 @@ class SCP_Admin {
 					'page'       => self::MENU_SLUG,
 					'tab'        => 'advanced',
 					'scp_notice' => 'reset',
+				),
+				admin_url( 'admin.php' )
+			)
+		);
+		exit;
+	}
+
+	/**
+	 * Reset visitor display cooldown records without deleting claims or coupons.
+	 */
+	public static function handle_reset_visitors() {
+		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
+			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+		}
+		check_admin_referer( 'scp_reset_visitors_nonce' );
+
+		SCP_Visitor_Tracker::reset_all_display_records();
+
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'       => self::MENU_SLUG,
+					'tab'        => 'display',
+					'scp_notice' => 'visitors_reset',
 				),
 				admin_url( 'admin.php' )
 			)

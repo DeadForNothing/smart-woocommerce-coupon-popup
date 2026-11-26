@@ -160,28 +160,33 @@ class SCP_Settings {
 				'excluded_category_ids'  => array(),
 			),
 			'coupon'        => array(
-				'expiration_preset'    => '24_hours', // 1_hour, 6_hours, 12_hours, 24_hours, 3_days, 7_days, 14_days, 30_days, custom.
-				'custom_hours'         => 48,
-				'usage_limit'          => 1,
-				'usage_limit_per_user' => 1,
-				'bind_to_email'        => true,
-				'one_per_email'        => true,
-				'one_per_browser'      => true,
-				'claim_frequency'      => 'once', // once | cooldown_days.
-				'claim_cooldown_days'  => 30,
-				'allow_registered'     => true,
-				'allow_after_expiry'   => false,
+				'expiration_preset'         => '24_hours', // 1_hour, 6_hours, 12_hours, 24_hours, 3_days, 7_days, 14_days, 30_days, custom.
+				'custom_hours'              => 48,
+				'usage_limit_mode'          => 'once', // unlimited | once | custom.
+				'usage_limit'               => 1, // 0 = unlimited.
+				'usage_limit_per_user_mode' => 'once', // unlimited | once | custom.
+				'usage_limit_per_user'      => 1, // 0 = unlimited.
+				'bind_to_email'             => true,
+				'one_per_email'             => true,
+				'one_per_browser'           => false,
+				'claim_frequency'           => 'once', // once | cooldown_days.
+				'claim_cooldown_days'       => 30,
+				'allow_registered'          => true,
+				'allow_after_expiry'        => false,
 			),
 			'display'       => array(
-				'delay_seconds'          => 3,
-				'first_visit_only'       => false,
-				'frequency'              => 'once_per_session', // always | once_per_session | once_per_browser | days.
-				'redisplay_days'         => 7,
-				'hide_if_claimed'        => true,
-				'enable_mobile'          => true,
-				'enable_desktop'         => true,
-				'targeting_mode'         => 'all', // all | include | exclude.
-				'target_page_ids'        => array(),
+				'delay_seconds'              => 3,
+				'cooldown_hours'             => 24,
+				'apply_cooldown_all_pages'   => true,
+				'shortcode_respect_cooldown' => false,
+				'first_visit_only'           => false,
+				'frequency'                  => 'cooldown_hours', // cooldown_hours | always | once_per_session | once_per_browser | days.
+				'redisplay_days'             => 7,
+				'hide_if_claimed'            => false,
+				'enable_mobile'              => true,
+				'enable_desktop'             => true,
+				'targeting_mode'             => 'all', // all | include | exclude.
+				'target_page_ids'            => array(),
 				'wc_pages'               => array(
 					'shop'     => true,
 					'product'  => true,
@@ -451,10 +456,47 @@ class SCP_Settings {
 			case 'coupon':
 				$presets = array( '1_hour', '6_hours', '12_hours', '24_hours', '3_days', '7_days', '14_days', '30_days', 'custom' );
 				$preset  = isset( $input['expiration_preset'] ) ? sanitize_key( $input['expiration_preset'] ) : '24_hours';
-				$all['coupon']['expiration_preset']    = in_array( $preset, $presets, true ) ? $preset : '24_hours';
-				$all['coupon']['custom_hours']         = isset( $input['custom_hours'] ) ? max( 1, min( 8760, (int) $input['custom_hours'] ) ) : 48;
-				$all['coupon']['usage_limit']          = isset( $input['usage_limit'] ) ? max( 1, min( 1000, (int) $input['usage_limit'] ) ) : 1;
-				$all['coupon']['usage_limit_per_user'] = isset( $input['usage_limit_per_user'] ) ? max( 1, min( 100, (int) $input['usage_limit_per_user'] ) ) : 1;
+				$all['coupon']['expiration_preset'] = in_array( $preset, $presets, true ) ? $preset : '24_hours';
+				$all['coupon']['custom_hours']      = isset( $input['custom_hours'] ) ? max( 1, min( 8760, (int) $input['custom_hours'] ) ) : 48;
+
+				if ( array_key_exists( 'require_email', $input ) ) {
+					$all['general']['require_email'] = ! empty( $input['require_email'] );
+				}
+
+				$limit_modes = array( 'unlimited', 'once', 'custom' );
+
+				if ( isset( $input['usage_limit_mode'] ) && in_array( $input['usage_limit_mode'], $limit_modes, true ) ) {
+					$u_mode = $input['usage_limit_mode'];
+					$all['coupon']['usage_limit_mode'] = $u_mode;
+					if ( 'unlimited' === $u_mode ) {
+						$all['coupon']['usage_limit'] = 0;
+					} elseif ( 'once' === $u_mode ) {
+						$all['coupon']['usage_limit'] = 1;
+					} else {
+						$all['coupon']['usage_limit'] = isset( $input['usage_limit'] ) ? max( 1, min( 1000000, (int) $input['usage_limit'] ) ) : 1;
+					}
+				} elseif ( isset( $input['usage_limit'] ) ) {
+					$raw_u = max( 0, min( 1000000, (int) $input['usage_limit'] ) );
+					$all['coupon']['usage_limit']      = $raw_u;
+					$all['coupon']['usage_limit_mode'] = ( 0 === $raw_u ) ? 'unlimited' : ( ( 1 === $raw_u ) ? 'once' : 'custom' );
+				}
+
+				if ( isset( $input['usage_limit_per_user_mode'] ) && in_array( $input['usage_limit_per_user_mode'], $limit_modes, true ) ) {
+					$pu_mode = $input['usage_limit_per_user_mode'];
+					$all['coupon']['usage_limit_per_user_mode'] = $pu_mode;
+					if ( 'unlimited' === $pu_mode ) {
+						$all['coupon']['usage_limit_per_user'] = 0;
+					} elseif ( 'once' === $pu_mode ) {
+						$all['coupon']['usage_limit_per_user'] = 1;
+					} else {
+						$all['coupon']['usage_limit_per_user'] = isset( $input['usage_limit_per_user'] ) ? max( 1, min( 100000, (int) $input['usage_limit_per_user'] ) ) : 1;
+					}
+				} elseif ( isset( $input['usage_limit_per_user'] ) ) {
+					$raw_pu = max( 0, min( 100000, (int) $input['usage_limit_per_user'] ) );
+					$all['coupon']['usage_limit_per_user']      = $raw_pu;
+					$all['coupon']['usage_limit_per_user_mode'] = ( 0 === $raw_pu ) ? 'unlimited' : ( ( 1 === $raw_pu ) ? 'once' : 'custom' );
+				}
+
 				$all['coupon']['bind_to_email']        = ! empty( $input['bind_to_email'] );
 				$all['coupon']['one_per_email']        = ! empty( $input['one_per_email'] );
 				$all['coupon']['one_per_browser']      = ! empty( $input['one_per_browser'] );
@@ -465,15 +507,21 @@ class SCP_Settings {
 				break;
 
 			case 'display':
-				$all['display']['delay_seconds']    = isset( $input['delay_seconds'] ) ? max( 0, min( 120, (int) $input['delay_seconds'] ) ) : 3;
-				$all['display']['first_visit_only'] = ! empty( $input['first_visit_only'] );
-				$freqs                              = array( 'always', 'once_per_session', 'once_per_browser', 'days' );
-				$freq                               = isset( $input['frequency'] ) ? sanitize_key( $input['frequency'] ) : 'once_per_session';
-				$all['display']['frequency']        = in_array( $freq, $freqs, true ) ? $freq : 'once_per_session';
-				$all['display']['redisplay_days']   = isset( $input['redisplay_days'] ) ? max( 1, min( 365, (int) $input['redisplay_days'] ) ) : 7;
-				$all['display']['hide_if_claimed']  = ! empty( $input['hide_if_claimed'] );
-				$all['display']['enable_mobile']    = ! empty( $input['enable_mobile'] );
-				$all['display']['enable_desktop']   = ! empty( $input['enable_desktop'] );
+				if ( array_key_exists( 'auto_popup_enabled', $input ) ) {
+					$all['general']['auto_popup_enabled'] = ! empty( $input['auto_popup_enabled'] );
+				}
+				$all['display']['delay_seconds']              = isset( $input['delay_seconds'] ) ? max( 0, min( 120, (int) $input['delay_seconds'] ) ) : 3;
+				$all['display']['cooldown_hours']             = isset( $input['cooldown_hours'] ) ? max( 1, min( 8760, (int) $input['cooldown_hours'] ) ) : 24;
+				$all['display']['apply_cooldown_all_pages']   = ! empty( $input['apply_cooldown_all_pages'] );
+				$all['display']['shortcode_respect_cooldown'] = ! empty( $input['shortcode_respect_cooldown'] );
+				$all['display']['first_visit_only']           = ! empty( $input['first_visit_only'] );
+				$freqs                                        = array( 'cooldown_hours', 'always', 'once_per_session', 'once_per_browser', 'days' );
+				$freq                                         = isset( $input['frequency'] ) ? sanitize_key( $input['frequency'] ) : 'cooldown_hours';
+				$all['display']['frequency']                  = in_array( $freq, $freqs, true ) ? $freq : 'cooldown_hours';
+				$all['display']['redisplay_days']             = isset( $input['redisplay_days'] ) ? max( 1, min( 365, (int) $input['redisplay_days'] ) ) : 7;
+				$all['display']['hide_if_claimed']            = ! empty( $input['hide_if_claimed'] );
+				$all['display']['enable_mobile']              = ! empty( $input['enable_mobile'] );
+				$all['display']['enable_desktop']             = ! empty( $input['enable_desktop'] );
 
 				$t_modes = array( 'all', 'include', 'exclude' );
 				$t_mode  = isset( $input['targeting_mode'] ) ? sanitize_key( $input['targeting_mode'] ) : 'all';
@@ -532,6 +580,31 @@ class SCP_Settings {
 			'settings' => $all,
 			'errors'   => $errors,
 		);
+	}
+
+	/**
+	 * Resolve effective WooCommerce coupon usage limit (0 = unlimited).
+	 *
+	 * @param array  $coupon_cfg Coupon settings section.
+	 * @param string $key        Either 'usage_limit' or 'usage_limit_per_user'.
+	 * @return int
+	 */
+	public static function resolve_usage_limit( $coupon_cfg, $key = 'usage_limit' ) {
+		$mode_key = $key . '_mode';
+		$mode     = isset( $coupon_cfg[ $mode_key ] ) ? $coupon_cfg[ $mode_key ] : '';
+		$val      = isset( $coupon_cfg[ $key ] ) ? (int) $coupon_cfg[ $key ] : 1;
+
+		if ( 'unlimited' === $mode ) {
+			return 0;
+		}
+		if ( 'once' === $mode ) {
+			return 1;
+		}
+		if ( 'custom' === $mode ) {
+			return max( 1, $val );
+		}
+
+		return max( 0, $val );
 	}
 
 	/**

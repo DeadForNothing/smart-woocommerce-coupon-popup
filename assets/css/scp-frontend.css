@@ -114,13 +114,26 @@
 /* Shortcode Trigger Button */
 .scp-trigger-wrap {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   width: 100%;
   margin: 12px 0;
 }
 
-.scp-trigger-wrap--right { justify-content: flex-start; }
-.scp-trigger-wrap--center { justify-content: center; }
-.scp-trigger-wrap--left { justify-content: flex-end; }
+.scp-trigger-wrap--right { align-items: flex-start; }
+.scp-trigger-wrap--center { align-items: center; }
+.scp-trigger-wrap--left { align-items: flex-end; }
+
+.scp-trigger-notice {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  background-color: var(--scp-surface-muted);
+  color: var(--scp-ink);
+  border: 1px solid var(--scp-border);
+}
 
 .scp-trigger-btn {
   display: inline-flex;

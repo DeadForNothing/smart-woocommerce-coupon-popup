@@ -3,7 +3,7 @@
  * Plugin Name: پاپ‌آپ تخفیف هوشمند ووکامرس
  * Plugin URI: https://example.com/smart-coupon-popup
  * Description: افزونه حرفه‌ای تولید کد تخفیف درصدی تصادفی ووکامرس با پنج طراحی پاپ‌آپ تعاملی، پشتیبانی کامل از حالت روشن/تاریک، فونت‌های فارسی محلی، پیشگیری از تکرار و داشبورد کامل فارسی.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Smart Coupon Team
@@ -22,8 +22,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SCP_VERSION', '1.0.0' );
-define( 'SCP_DB_VERSION', '1.0.0' );
+define( 'SCP_VERSION', '1.1.0' );
+define( 'SCP_DB_VERSION', '1.1.0' );
 define( 'SCP_PLUGIN_FILE', __FILE__ );
 define( 'SCP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SCP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -33,6 +33,7 @@ require_once SCP_PLUGIN_DIR . 'includes/class-scp-database.php';
 require_once SCP_PLUGIN_DIR . 'includes/class-scp-settings.php';
 require_once SCP_PLUGIN_DIR . 'includes/class-scp-fonts.php';
 require_once SCP_PLUGIN_DIR . 'includes/class-scp-discount-engine.php';
+require_once SCP_PLUGIN_DIR . 'includes/class-scp-visitor-tracker.php';
 require_once SCP_PLUGIN_DIR . 'includes/class-scp-claim-manager.php';
 require_once SCP_PLUGIN_DIR . 'includes/class-scp-display-rules.php';
 require_once SCP_PLUGIN_DIR . 'includes/class-scp-ajax-rest.php';

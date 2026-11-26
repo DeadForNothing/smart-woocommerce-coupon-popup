@@ -296,6 +296,9 @@ class SCP_Claim_Manager {
 			SCP_Database::increment_event( 'claims', $design );
 		}
 
+		$visitor_fallback = isset( $input['visitor_token'] ) ? sanitize_text_field( wp_unslash( $input['visitor_token'] ) ) : '';
+		SCP_Visitor_Tracker::record_claim( $visitor_fallback );
+
 		self::set_claim_cookies( $browser['raw'] );
 
 		$expires_display = self::format_persian_expiry( $wc_result['expires_timestamp'] );

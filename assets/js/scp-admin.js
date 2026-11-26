@@ -44,6 +44,24 @@
       }
     }
 
+    // 2b. Coupon usage limit mode toggle (unlimited / once / custom).
+    var limitSelects = document.querySelectorAll('[data-scp-limit-mode]');
+    function syncLimitInputs() {
+      for (var i = 0; i < limitSelects.length; i++) {
+        var key = limitSelects[i].getAttribute('data-scp-limit-mode');
+        var customField = document.querySelector('[data-scp-limit-custom="' + key + '"]');
+        if (customField) {
+          customField.hidden = limitSelects[i].value !== 'custom';
+        }
+      }
+    }
+    if (limitSelects.length) {
+      syncLimitInputs();
+      for (var s = 0; s < limitSelects.length; s++) {
+        limitSelects[s].addEventListener('change', syncLimitInputs);
+      }
+    }
+
     // 3. Manual coupon revocation in Claims table.
     document.addEventListener('click', function (e) {
       var revokeBtn = e.target.closest ? e.target.closest('[data-scp-revoke]') : null;
@@ -87,11 +105,19 @@
         });
     });
 
-    // 4. Reset confirmation.
+    // 4. Reset confirmations.
     var resetForm = document.querySelector('[data-scp-confirm-reset]');
     if (resetForm) {
       resetForm.addEventListener('submit', function (e) {
         if (!window.confirm(window.SCPAdminConfig.strings.confirmReset)) {
+          e.preventDefault();
+        }
+      });
+    }
+    var resetVisitorsForm = document.querySelector('[data-scp-confirm-visitors-reset]');
+    if (resetVisitorsForm) {
+      resetVisitorsForm.addEventListener('submit', function (e) {
+        if (!window.confirm('آیا مطمئن هستید که می‌خواهید سوابق زمان انتظار نمایش همه بازدیدکنندگان را پاک کنید؟ این عمل هیچ تاثیری بر سوابق کوپن مشتریان ندارد.')) {
           e.preventDefault();
         }
       });

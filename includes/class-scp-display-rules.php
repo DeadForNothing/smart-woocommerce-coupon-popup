@@ -38,6 +38,21 @@ class SCP_Display_Rules {
 	}
 
 	/**
+	 * Compute a stable key for the current page (used when per-page cooldown is selected).
+	 *
+	 * @return string
+	 */
+	public static function get_current_page_key() {
+		$obj_id = function_exists( 'get_queried_object_id' ) ? (int) get_queried_object_id() : 0;
+		if ( $obj_id > 0 ) {
+			return 'obj_' . $obj_id;
+		}
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+		$path = wp_parse_url( $uri, PHP_URL_PATH );
+		return 'path_' . substr( md5( $path ? $path : '/' ), 0, 12 );
+	}
+
+	/**
 	 * Determine whether the automatic popup should appear on the current request.
 	 *
 	 * @return bool
@@ -62,6 +77,11 @@ class SCP_Display_Rules {
 			return false;
 		}
 
+		$freq = isset( $display['frequency'] ) ? $display['frequency'] : 'cooldown_hours';
+		if ( 'cooldown_hours' === $freq && SCP_Visitor_Tracker::is_in_cooldown( self::get_current_page_key(), $settings ) ) {
+			return false;
+		}
+
 		$is_mobile = function_exists( 'wp_is_mobile' ) && wp_is_mobile();
 		if ( $is_mobile && empty( $display['enable_mobile'] ) ) {
 			return false;
@@ -70,22 +90,27 @@ class SCP_Display_Rules {
 			return false;
 		}
 
+		// When global cooldown-all-pages is active and targeting_mode is 'all', allow across all site pages.
+		$global_all_pages = ! empty( $display['apply_cooldown_all_pages'] );
+
 		// WooCommerce specific pages check.
 		$wc_pages = isset( $display['wc_pages'] ) ? $display['wc_pages'] : array();
-		if ( function_exists( 'is_shop' ) && is_shop() && empty( $wc_pages['shop'] ) ) {
-			return false;
-		}
-		if ( function_exists( 'is_product' ) && is_product() && empty( $wc_pages['product'] ) ) {
-			return false;
-		}
-		if ( function_exists( 'is_cart' ) && is_cart() && empty( $wc_pages['cart'] ) ) {
-			return false;
-		}
-		if ( function_exists( 'is_checkout' ) && is_checkout() && empty( $wc_pages['checkout'] ) ) {
-			return false;
-		}
-		if ( function_exists( 'is_account_page' ) && is_account_page() && empty( $wc_pages['account'] ) ) {
-			return false;
+		if ( ! $global_all_pages || 'all' !== ( isset( $display['targeting_mode'] ) ? $display['targeting_mode'] : 'all' ) ) {
+			if ( function_exists( 'is_shop' ) && is_shop() && empty( $wc_pages['shop'] ) ) {
+				return false;
+			}
+			if ( function_exists( 'is_product' ) && is_product() && empty( $wc_pages['product'] ) ) {
+				return false;
+			}
+			if ( function_exists( 'is_cart' ) && is_cart() && empty( $wc_pages['cart'] ) ) {
+				return false;
+			}
+			if ( function_exists( 'is_checkout' ) && is_checkout() && empty( $wc_pages['checkout'] ) ) {
+				return false;
+			}
+			if ( function_exists( 'is_account_page' ) && is_account_page() && empty( $wc_pages['account'] ) ) {
+				return false;
+			}
 		}
 
 		// Page include / exclude targeting.
@@ -182,41 +207,55 @@ class SCP_Display_Rules {
 
 		$active_design = $design['active_design'];
 		$content       = SCP_Settings::get_content_for_design( $active_design );
+		$page_key      = self::get_current_page_key();
+		$visitor_id    = SCP_Visitor_Tracker::get_visitor_identity( '', false );
+		$last_disp_ts  = SCP_Visitor_Tracker::get_last_displayed_timestamp( $page_key, $settings );
+		$in_cooldown   = SCP_Visitor_Tracker::is_in_cooldown( $page_key, $settings );
 
 		wp_localize_script(
 			'scp-frontend',
 			'SCPConfig',
 			array(
-				'restUrl'         => esc_url_raw( rest_url( 'smart-coupon-popup/v1/' ) ),
-				'ajaxUrl'         => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
-				'restNonce'       => wp_create_nonce( 'wp_rest' ),
-				'ajaxNonce'       => wp_create_nonce( 'scp_frontend_nonce' ),
-				'design'          => $active_design,
-				'themeMode'       => $design['theme_mode'],
-				'autoEligible'    => (bool) $auto_eligible,
-				'delaySeconds'    => (int) $display['delay_seconds'],
-				'firstVisitOnly'  => (bool) $display['first_visit_only'],
-				'frequency'       => $display['frequency'],
-				'redisplayDays'   => (int) $display['redisplay_days'],
-				'hideIfClaimed'   => (bool) $display['hide_if_claimed'],
-				'hasClaimed'      => SCP_Claim_Manager::has_browser_claimed(),
-				'requireEmail'    => (bool) $general['require_email'],
-				'collectPhone'    => (bool) $general['collect_phone'],
-				'phoneRequired'   => (bool) $general['phone_required'],
-				'showPrivacy'     => (bool) $general['show_privacy_check'],
-				'trackStats'      => (bool) $general['track_statistics'],
-				'wheelSlices'     => SCP_Discount_Engine::get_wheel_slices( $settings ),
-				'isPreview'       => false,
-				'strings'         => array(
-					'invalidEmail'   => $content['invalid_email_msg'],
-					'invalidPhone'   => $content['invalid_phone_msg'],
-					'privacyRequired'=> 'لطفاً تیک پذیرش قوانین و حریم خصوصی را فعال کنید.',
-					'loading'        => 'در حال بررسی و صدور کد تخفیف...',
-					'copyButton'     => $content['copy_button'],
-					'copiedMessage'  => $content['copied_message'],
-					'genericError'   => $content['generic_error_msg'],
-					'scratchHint'    => 'روی کارت بکشید یا دکمه خراش خودکار را بزنید',
-					'scratchAutoBtn' => 'خراش خودکار کارت (دسترس‌پذیر)',
+				'restUrl'                   => esc_url_raw( rest_url( 'smart-coupon-popup/v1/' ) ),
+				'ajaxUrl'                   => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+				'restNonce'                 => wp_create_nonce( 'wp_rest' ),
+				'ajaxNonce'                 => wp_create_nonce( 'scp_frontend_nonce' ),
+				'design'                    => $active_design,
+				'themeMode'                 => $design['theme_mode'],
+				'autoEligible'              => (bool) $auto_eligible,
+				'delaySeconds'              => (int) $display['delay_seconds'],
+				'firstVisitOnly'            => (bool) $display['first_visit_only'],
+				'frequency'                 => $display['frequency'],
+				'cooldownHours'             => (int) ( isset( $display['cooldown_hours'] ) ? $display['cooldown_hours'] : 24 ),
+				'applyCooldownAllPages'     => ! empty( $display['apply_cooldown_all_pages'] ),
+				'shortcodeRespectsCooldown' => ! empty( $display['shortcode_respect_cooldown'] ),
+				'pageKey'                   => $page_key,
+				'visitorToken'              => $visitor_id['raw'],
+				'lastDisplayedAt'           => (int) $last_disp_ts,
+				'inCooldown'                => (bool) $in_cooldown,
+				'serverNow'                 => (int) current_time( 'timestamp' ),
+				'displayResetAt'            => (int) get_option( 'scp_display_reset_at', 0 ),
+				'redisplayDays'             => (int) $display['redisplay_days'],
+				'hideIfClaimed'             => (bool) $display['hide_if_claimed'],
+				'hasClaimed'                => SCP_Claim_Manager::has_browser_claimed(),
+				'requireEmail'              => (bool) $general['require_email'],
+				'collectPhone'              => (bool) $general['collect_phone'],
+				'phoneRequired'             => (bool) $general['phone_required'],
+				'showPrivacy'               => (bool) $general['show_privacy_check'],
+				'trackStats'                => (bool) $general['track_statistics'],
+				'wheelSlices'               => SCP_Discount_Engine::get_wheel_slices( $settings ),
+				'isPreview'                 => false,
+				'strings'                   => array(
+					'invalidEmail'     => $content['invalid_email_msg'],
+					'invalidPhone'     => $content['invalid_phone_msg'],
+					'privacyRequired'  => 'لطفاً تیک پذیرش قوانین و حریم خصوصی را فعال کنید.',
+					'loading'          => 'در حال بررسی و صدور کد تخفیف...',
+					'copyButton'       => $content['copy_button'],
+					'copiedMessage'    => $content['copied_message'],
+					'genericError'     => $content['generic_error_msg'],
+					'scratchHint'      => 'روی کارت بکشید یا دکمه خراش خودکار را بزنید',
+					'scratchAutoBtn'   => 'خراش خودکار کارت (دسترس‌پذیر)',
+					'cooldownBlocked'  => 'این پیشنهاد تخفیف اخیراً به شما نمایش داده شده است. لطفاً پس از پایان زمان انتظار دوباره تلاش کنید.',
 				),
 			)
 		);

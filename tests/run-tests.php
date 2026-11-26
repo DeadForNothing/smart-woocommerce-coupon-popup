@@ -27,7 +27,8 @@ $tables = $GLOBALS['wpdb']->get_results( "SELECT name FROM sqlite_master WHERE t
 $table_names = array_map( static function ( $t ) { return $t->name; }, $tables );
 scp_assert( in_array( 'wp_scp_claims', $table_names, true ), 'Claims database table created on activation' );
 scp_assert( in_array( 'wp_scp_events', $table_names, true ), 'Events database table created on activation' );
-scp_assert( '1.0.0' === get_option( 'scp_db_version' ), 'DB version stored accurately' );
+scp_assert( in_array( 'wp_scp_visitors', $table_names, true ), 'Visitors database table created on activation' );
+scp_assert( '1.1.0' === get_option( 'scp_db_version' ), 'DB version stored accurately' );
 scp_assert( wp_next_scheduled( SCP_Cron::HOOK_NAME ) !== false, 'Cron event scheduled on activation' );
 
 // 2. Font asset inspection & selective CSS loading.
@@ -211,7 +212,131 @@ foreach ( array_keys( SCP_Admin::get_tabs() ) as $tab_slug ) {
 	scp_assert( strpos( $admin_html, '—' ) === false, "Admin tab '{$tab_slug}' contains zero em dashes" );
 }
 
-// 10. Deactivation unschedules cron.
+// 10. Scenarios A-E: Independent Coupon Usage & Email Restrictions.
+$GLOBALS['scp_test_transients'] = array();
+SCP_Settings::sanitize_section( 'advanced', array( 'rate_limit_max' => 100, 'rate_limit_window_mins' => 15 ) );
+
+// Scenario A: email=Yes, bind=No, dup=No, usage_limit=1.
+SCP_Settings::sanitize_section( 'coupon', array(
+	'require_email' => '1', 'bind_to_email' => 0, 'one_per_email' => 0, 'one_per_browser' => 0,
+	'usage_limit_mode' => 'once', 'usage_limit_per_user_mode' => 'once', 'allow_registered' => 1,
+) );
+$a1 = SCP_Claim_Manager::process_claim( array( 'email' => 'scenarioA@example.com' ) );
+$a2 = SCP_Claim_Manager::process_claim( array( 'email' => 'scenarioA@example.com' ) );
+$ca1 = new WC_Coupon( wc_get_coupon_id_by_code( $a1['coupon_code'] ) );
+scp_assert( ! is_wp_error( $a1 ) && ! is_wp_error( $a2 ), 'Scenario A: Same email can claim multiple coupons when duplicate check disabled' );
+scp_assert( 1 === $ca1->get_usage_limit() && array() === $ca1->get_email_restrictions(), 'Scenario A: Coupon has usage_limit=1 and NO email restrictions' );
+
+// Scenario B: email=Yes, bind=Yes, dup=Yes, usage_limit=100.
+SCP_Settings::sanitize_section( 'coupon', array(
+	'require_email' => '1', 'bind_to_email' => 1, 'one_per_email' => 1, 'one_per_browser' => 0,
+	'usage_limit_mode' => 'custom', 'usage_limit' => 100, 'usage_limit_per_user_mode' => 'unlimited', 'allow_registered' => 1,
+) );
+$b1 = SCP_Claim_Manager::process_claim( array( 'email' => 'scenarioB@example.com' ) );
+// Simulate another browser (no cookies) trying same email in different case.
+$_COOKIE = array();
+$b2 = SCP_Claim_Manager::process_claim( array( 'email' => 'SCENARIOB@example.com' ) );
+$cb1 = new WC_Coupon( wc_get_coupon_id_by_code( $b1['coupon_code'] ) );
+scp_assert( ! is_wp_error( $b1 ) && 100 === $cb1->get_usage_limit() && 0 === $cb1->get_usage_limit_per_user(), 'Scenario B: Coupon usage_limit=100 and per_user=unlimited' );
+scp_assert( array( 'scenariob@example.com' ) === $cb1->get_email_restrictions(), 'Scenario B: Coupon restricted to claiming email' );
+scp_assert( is_wp_error( $b2 ) && 'scp_already_claimed_email' === $b2->get_error_code(), 'Scenario B: Duplicate email blocked across browsers' );
+
+// Scenario C: email=No, bind=No, dup=No, usage_limit=Unlimited (0).
+SCP_Settings::sanitize_section( 'coupon', array(
+	'require_email' => '0', 'bind_to_email' => 0, 'one_per_email' => 0, 'one_per_browser' => 0,
+	'usage_limit_mode' => 'unlimited', 'usage_limit_per_user_mode' => 'unlimited', 'allow_registered' => 1,
+) );
+$c1 = SCP_Claim_Manager::process_claim( array( 'email' => '' ) );
+$cc1 = new WC_Coupon( wc_get_coupon_id_by_code( $c1['coupon_code'] ) );
+scp_assert( ! is_wp_error( $c1 ) && 0 === $cc1->get_usage_limit() && array() === $cc1->get_email_restrictions(), 'Scenario C: Anonymous visitor gets unlimited unrestricted coupon without email' );
+
+// Scenario D: email=Yes, bind=Yes, dup=No, usage_limit=5.
+SCP_Settings::sanitize_section( 'coupon', array(
+	'require_email' => '1', 'bind_to_email' => 1, 'one_per_email' => 0, 'one_per_browser' => 0,
+	'usage_limit_mode' => 'custom', 'usage_limit' => 5, 'usage_limit_per_user_mode' => 'custom', 'usage_limit_per_user' => 2, 'allow_registered' => 1,
+) );
+$d1 = SCP_Claim_Manager::process_claim( array( 'email' => 'scenarioD@example.com' ) );
+$d2 = SCP_Claim_Manager::process_claim( array( 'email' => 'scenarioD@example.com' ) );
+$cd1 = new WC_Coupon( wc_get_coupon_id_by_code( $d1['coupon_code'] ) );
+scp_assert( ! is_wp_error( $d1 ) && ! is_wp_error( $d2 ), 'Scenario D: Same email can claim additional coupons when dup check disabled' );
+scp_assert( 5 === $cd1->get_usage_limit() && 2 === $cd1->get_usage_limit_per_user() && array( 'scenariod@example.com' ) === $cd1->get_email_restrictions(), 'Scenario D: Coupon usage_limit=5, per_user=2, email_restrictions set' );
+
+// Scenario E: email=Yes, bind=No, dup=Yes, usage_limit=Unlimited.
+SCP_Settings::sanitize_section( 'coupon', array(
+	'require_email' => '1', 'bind_to_email' => 0, 'one_per_email' => 1, 'one_per_browser' => 0,
+	'usage_limit_mode' => 'unlimited', 'usage_limit_per_user_mode' => 'unlimited', 'allow_registered' => 1,
+) );
+$e1 = SCP_Claim_Manager::process_claim( array( 'email' => 'scenarioE@example.com' ) );
+$e2 = SCP_Claim_Manager::process_claim( array( 'email' => 'scenarioE@example.com' ) );
+$ce1 = new WC_Coupon( wc_get_coupon_id_by_code( $e1['coupon_code'] ) );
+scp_assert( ! is_wp_error( $e1 ) && 0 === $ce1->get_usage_limit() && array() === $ce1->get_email_restrictions(), 'Scenario E: Coupon is unlimited and NOT email-restricted' );
+scp_assert( is_wp_error( $e2 ) && 'scp_already_claimed_email' === $e2->get_error_code(), 'Scenario E: Duplicate email still blocked once per email' );
+
+// 11. Smart Popup Frequency & Cooldown Scheduling (Feature 2).
+$GLOBALS['scp_test_is_admin'] = false;
+$GLOBALS['scp_test_user_id']  = 0;
+$_COOKIE                      = array();
+SCP_Visitor_Tracker::reset_all_display_records();
+SCP_Settings::sanitize_section( 'display', array(
+	'auto_popup_enabled'         => '1',
+	'frequency'                  => 'cooldown_hours',
+	'cooldown_hours'             => 48,
+	'apply_cooldown_all_pages'   => 1,
+	'shortcode_respect_cooldown' => 0,
+	'enable_desktop'             => 1,
+	'enable_mobile'              => 1,
+	'targeting_mode'             => 'all',
+	'hide_if_claimed'            => 0,
+) );
+
+// Step 1: First eligible page (homepage, object_id 10) -> eligible.
+$GLOBALS['scp_test_object_id'] = 10;
+scp_assert( true === SCP_Display_Rules::should_auto_display(), 'Cooldown Step 1: Popup eligible on first page load' );
+
+// Step 2: Popup opens and records display timestamp -> coupon count does NOT change on display/dismiss.
+$claims_before_disp = count( $GLOBALS['scp_test_coupons'] );
+$disp_res = SCP_Visitor_Tracker::record_display( 'abcdef1234567890abcdef1234567890', 'obj_10' );
+$_COOKIE[ SCP_Visitor_Tracker::COOKIE_VISITOR_TOKEN ] = $disp_res['visitor_token'];
+SCP_Visitor_Tracker::record_dismissal( $disp_res['visitor_token'] );
+scp_assert( count( $GLOBALS['scp_test_coupons'] ) === $claims_before_disp, 'Displaying or dismissing popup does NOT generate a coupon' );
+
+// Step 3: Navigate to another page (object_id 25) or refresh -> blocked during 48h cooldown.
+$GLOBALS['scp_test_object_id'] = 25;
+scp_assert( false === SCP_Display_Rules::should_auto_display(), 'Cooldown Step 2: Popup blocked on another page immediately after display' );
+
+// Step 4: 24 hours pass -> still in 48h cooldown.
+$GLOBALS['scp_test_now'] += ( 24 * HOUR_IN_SECONDS );
+scp_assert( false === SCP_Display_Rules::should_auto_display(), 'Cooldown Step 3: Popup still blocked 24 hours later (< 48h)' );
+
+// Step 5: Claiming a coupon does NOT bypass cooldown.
+SCP_Claim_Manager::process_claim( array( 'email' => 'cooldown_claim@example.com', 'visitor_token' => $disp_res['visitor_token'] ) );
+scp_assert( false === SCP_Display_Rules::should_auto_display(), 'Claiming a coupon does NOT bypass active display cooldown' );
+
+// Step 6: 48 hours + 1 second have passed since display -> eligible again!
+$GLOBALS['scp_test_now'] += ( 24 * HOUR_IN_SECONDS ) + 1;
+scp_assert( true === SCP_Display_Rules::should_auto_display(), 'Cooldown Step 4: Popup becomes eligible again once full 48h cooldown expires' );
+
+// Step 7: Logged-in WordPress user cross-browser cooldown sync.
+$_COOKIE = array();
+$GLOBALS['scp_test_user_id'] = 77;
+$disp_user = SCP_Visitor_Tracker::record_display( '', 'obj_25' );
+$_COOKIE = array(); // New browser with no cookies, same logged-in user.
+scp_assert( true === SCP_Visitor_Tracker::is_in_cooldown( 'obj_99' ), 'Logged-in user cooldown syncs across browsers via WP user meta' );
+
+// Step 8: Reset visitor display records without deleting claims/coupons.
+$claims_before_reset = SCP_Database::query_claims( array( 'per_page' => 100 ) )['total'];
+SCP_Visitor_Tracker::reset_all_display_records();
+$claims_after_reset = SCP_Database::query_claims( array( 'per_page' => 100 ) )['total'];
+scp_assert( false === SCP_Visitor_Tracker::is_in_cooldown( 'obj_99' ), 'Resetting visitor display records clears cooldown immediately' );
+scp_assert( $claims_before_reset === $claims_after_reset, 'Resetting visitor display records preserves all customer claim history' );
+
+// Step 9: Upgrade migration test from 1.0.0 -> 1.1.0 preserves existing claims and settings.
+update_option( 'scp_db_version', '1.0.0' );
+SCP_Database::maybe_upgrade();
+scp_assert( '1.1.0' === get_option( 'scp_db_version' ), 'Database migration upgrades cleanly from 1.0.0 to 1.1.0' );
+scp_assert( SCP_Database::query_claims( array( 'per_page' => 100 ) )['total'] === $claims_after_reset, 'Migration preserves all existing customer claims' );
+
+// 12. Deactivation unschedules cron.
 scp_deactivate_plugin();
 scp_assert( wp_next_scheduled( SCP_Cron::HOOK_NAME ) === false, 'Cron event unscheduled on deactivation' );
 

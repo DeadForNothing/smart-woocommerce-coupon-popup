@@ -35,6 +35,16 @@ class SCP_Database {
 	}
 
 	/**
+	 * Get the visitors display-tracking table name.
+	 *
+	 * @return string
+	 */
+	public static function visitors_table() {
+		global $wpdb;
+		return $wpdb->prefix . 'scp_visitors';
+	}
+
+	/**
 	 * Create or upgrade plugin tables using dbDelta.
 	 */
 	public static function install() {
@@ -47,6 +57,7 @@ class SCP_Database {
 		$charset_collate = $wpdb->get_charset_collate();
 		$claims_table    = self::claims_table();
 		$events_table    = self::events_table();
+		$visitors_table  = self::visitors_table();
 
 		$sql_claims = "CREATE TABLE {$claims_table} (
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
@@ -91,13 +102,31 @@ class SCP_Database {
 			KEY popup_design (popup_design)
 		) {$charset_collate};";
 
+		$sql_visitors = "CREATE TABLE {$visitors_table} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			visitor_hash char(64) NOT NULL,
+			user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			last_displayed_at bigint(20) unsigned NOT NULL DEFAULT 0,
+			last_dismissed_at bigint(20) unsigned NOT NULL DEFAULT 0,
+			last_claimed_at bigint(20) unsigned NOT NULL DEFAULT 0,
+			display_count int(10) unsigned NOT NULL DEFAULT 0,
+			page_timestamps longtext DEFAULT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			UNIQUE KEY visitor_hash (visitor_hash),
+			KEY user_id (user_id),
+			KEY last_displayed_at (last_displayed_at)
+		) {$charset_collate};";
+
 		if ( function_exists( 'dbDelta' ) ) {
 			dbDelta( $sql_claims );
 			dbDelta( $sql_events );
+			dbDelta( $sql_visitors );
 		} else {
 			// Fallback for isolated test environments without wp-admin/includes/upgrade.php.
 			$wpdb->query( $sql_claims ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 			$wpdb->query( $sql_events ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->query( $sql_visitors ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		}
 
 		update_option( 'scp_db_version', SCP_DB_VERSION );

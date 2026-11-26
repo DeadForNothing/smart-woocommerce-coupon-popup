@@ -21,6 +21,9 @@ $GLOBALS['scp_test_shortcodes'] = array();
 $GLOBALS['scp_test_cron']       = array();
 $GLOBALS['scp_test_now']        = time();
 $GLOBALS['scp_test_is_admin']   = false;
+$GLOBALS['scp_test_user_id']    = 0;
+$GLOBALS['scp_test_user_meta']  = array();
+$GLOBALS['scp_test_object_id']  = 10;
 
 class WP_Error {
 	public $code;
@@ -64,7 +67,25 @@ function is_admin() { return ! empty( $GLOBALS['scp_test_is_admin'] ); }
 function wp_doing_ajax() { return false; }
 function current_user_can( $cap ) { return true; }
 function email_exists( $email ) { return 'registered@example.com' === strtolower( $email ); }
-function get_queried_object_id() { return 10; }
+function get_queried_object_id() { return (int) $GLOBALS['scp_test_object_id']; }
+function get_current_user_id() { return (int) $GLOBALS['scp_test_user_id']; }
+function get_user_meta( $user_id, $key = '', $single = false ) {
+	$val = isset( $GLOBALS['scp_test_user_meta'][ $user_id ][ $key ] ) ? $GLOBALS['scp_test_user_meta'][ $user_id ][ $key ] : '';
+	return $single ? $val : array( $val );
+}
+function update_user_meta( $user_id, $key, $value ) {
+	$GLOBALS['scp_test_user_meta'][ $user_id ][ $key ] = $value;
+	return true;
+}
+function delete_metadata( $meta_type, $object_id, $meta_key, $meta_value = '', $delete_all = false ) {
+	if ( 'user' === $meta_type && $delete_all ) {
+		foreach ( $GLOBALS['scp_test_user_meta'] as $uid => $meta ) {
+			unset( $GLOBALS['scp_test_user_meta'][ $uid ][ $meta_key ] );
+		}
+	}
+	return true;
+}
+function wp_parse_url( $url, $component = -1 ) { return parse_url( $url, $component ); }
 function admin_url( $path = '' ) { return 'https://example.test/wp-admin/' . ltrim( $path, '/' ); }
 function rest_url( $path = '' ) { return 'https://example.test/wp-json/' . ltrim( $path, '/' ); }
 function wp_create_nonce( $action = -1 ) { return 'nonce_' . $action; }
@@ -172,10 +193,12 @@ class SCP_Test_WPDB {
 		// Convert MySQL DDL/upsert/date functions to SQLite equivalents for unit testing.
 		if ( stripos( $sql, 'CREATE TABLE' ) !== false ) {
 			$sql = preg_replace( '/bigint\(\d+\)\s*unsigned/i', 'INTEGER', $sql );
+			$sql = preg_replace( '/int\(\d+\)\s*unsigned/i', 'INTEGER', $sql );
 			$sql = preg_replace( '/tinyint\(\d+\)/i', 'INTEGER', $sql );
 			$sql = preg_replace( '/decimal\([^)]+\)/i', 'REAL', $sql );
 			$sql = preg_replace( '/char\(\d+\)/i', 'TEXT', $sql );
 			$sql = preg_replace( '/varchar\(\d+\)/i', 'TEXT', $sql );
+			$sql = preg_replace( '/longtext/i', 'TEXT', $sql );
 			$sql = preg_replace( '/\bdatetime\b/i', 'TEXT', $sql );
 			$sql = preg_replace( '/\bdate\b/i', 'TEXT', $sql );
 			$sql = preg_replace( '/NOT NULL AUTO_INCREMENT/i', 'PRIMARY KEY AUTOINCREMENT', $sql );
@@ -292,6 +315,7 @@ class WC_Coupon {
 	public function set_usage_limit( $v ) { $this->data['usage_limit'] = $v; }
 	public function get_usage_limit() { return $this->data['usage_limit']; }
 	public function set_usage_limit_per_user( $v ) { $this->data['usage_limit_per_user'] = $v; }
+	public function get_usage_limit_per_user() { return $this->data['usage_limit_per_user']; }
 	public function set_individual_use( $v ) { $this->data['individual_use'] = (bool) $v; }
 	public function set_exclude_sale_items( $v ) { $this->data['exclude_sale_items'] = (bool) $v; }
 	public function set_free_shipping( $v ) { $this->data['free_shipping'] = (bool) $v; }

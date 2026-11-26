@@ -48,6 +48,98 @@
     return '';
   }
 
+  function getVisitorId(config) {
+    if (config && config.visitorToken) {
+      try { localStorage.setItem(STORAGE_PREFIX + 'visitor_token', config.visitorToken); } catch (e) {}
+      return config.visitorToken;
+    }
+    try {
+      var stored = localStorage.getItem(STORAGE_PREFIX + 'visitor_token');
+      if (stored && /^[a-f0-9]{32,64}$/.test(stored)) {
+        return stored;
+      }
+      var arr = new Uint8Array(16);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(arr);
+      } else {
+        for (var i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+      }
+      var generated = Array.prototype.map.call(arr, function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+      localStorage.setItem(STORAGE_PREFIX + 'visitor_token', generated);
+      return generated;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function getClientLastDisplayedAt(config) {
+    var resetAt = Number(config.displayResetAt || 0);
+    var serverTs = Number(config.lastDisplayedAt || 0);
+    if (serverTs > 0 && serverTs < resetAt) {
+      serverTs = 0;
+    }
+    var localTs = 0;
+    var key = config.applyCooldownAllPages
+      ? STORAGE_PREFIX + 'last_display_global'
+      : STORAGE_PREFIX + 'last_display_' + (config.pageKey || 'default');
+
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw) {
+        var parsed = Number(raw);
+        if (parsed > 0 && parsed >= resetAt) {
+          localTs = parsed;
+        } else if (parsed > 0 && parsed < resetAt) {
+          localStorage.removeItem(key);
+        }
+      }
+    } catch (e) {}
+
+    var cookieTs = 0;
+    if (config.applyCooldownAllPages) {
+      var c = Number(getCookie('scp_last_displayed') || 0);
+      if (c > 0 && c >= resetAt) {
+        cookieTs = c;
+      }
+    }
+
+    return Math.max(serverTs, localTs, cookieTs);
+  }
+
+  function setClientLastDisplayedAt(config, tsSeconds) {
+    var key = config.applyCooldownAllPages
+      ? STORAGE_PREFIX + 'last_display_global'
+      : STORAGE_PREFIX + 'last_display_' + (config.pageKey || 'default');
+    try {
+      localStorage.setItem(key, String(tsSeconds));
+    } catch (e) {}
+    if (config.applyCooldownAllPages) {
+      setCookie('scp_last_displayed', String(tsSeconds), 365);
+    }
+    config.lastDisplayedAt = tsSeconds;
+  }
+
+  function isClientInCooldown(config) {
+    if ((config.frequency || 'cooldown_hours') !== 'cooldown_hours') {
+      return false;
+    }
+    var hours = Number(config.cooldownHours || 0);
+    if (hours <= 0) {
+      return false;
+    }
+    if (config.inCooldown) {
+      return true;
+    }
+    var lastTs = getClientLastDisplayedAt(config);
+    if (lastTs <= 0) {
+      return false;
+    }
+    var nowSec = Math.floor(Date.now() / 1000);
+    return (nowSec - lastTs) < (hours * 3600);
+  }
+
   function trapFocus(modal, onClose) {
     var selector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
     var focusable = Array.prototype.slice.call(modal.querySelectorAll(selector)).filter(function (el) {
@@ -201,6 +293,7 @@
     var releaseFocusTrap = null;
     var isClaiming = false;
     var hasCompletedClaim = false;
+    var hasRecordedDisplayThisOpen = false;
     var selectedPickIndex = 1;
     var currentWheelRotation = 0;
 
@@ -299,7 +392,11 @@
       if (config.isPreview || !config.trackStats) {
         return;
       }
-      var payload = { event: eventName, design: design };
+      var payload = {
+        event: eventName,
+        design: design,
+        visitor_token: getVisitorId(config)
+      };
       if (config.restUrl) {
         fetch(config.restUrl + 'event', {
           method: 'POST',
@@ -310,6 +407,51 @@
           body: JSON.stringify(payload),
           keepalive: true
         }).catch(function () {});
+      }
+    }
+
+    function recordDisplayVisible() {
+      if (config.isPreview || hasRecordedDisplayThisOpen) {
+        return;
+      }
+      hasRecordedDisplayThisOpen = true;
+      var nowSec = Math.floor(Date.now() / 1000);
+      var visitorToken = getVisitorId(config);
+      setClientLastDisplayedAt(config, nowSec);
+      config.inCooldown = true;
+
+      var payload = {
+        visitor_token: visitorToken,
+        page_key: config.pageKey || ''
+      };
+
+      if (config.restUrl) {
+        fetch(config.restUrl + 'display', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-WP-Nonce': config.restNonce || ''
+          },
+          body: JSON.stringify(payload),
+          keepalive: true
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.success && res.data && res.data.visitor_token) {
+              config.visitorToken = res.data.visitor_token;
+              try { localStorage.setItem(STORAGE_PREFIX + 'visitor_token', res.data.visitor_token); } catch (e) {}
+            }
+          })
+          .catch(function () {
+            if (config.ajaxUrl) {
+              var fd = new FormData();
+              fd.append('action', 'scp_record_display');
+              fd.append('nonce', config.ajaxNonce || '');
+              fd.append('visitor_token', visitorToken);
+              fd.append('page_key', config.pageKey || '');
+              fetch(config.ajaxUrl, { method: 'POST', body: fd, keepalive: true }).catch(function () {});
+            }
+          });
       }
     }
 
@@ -491,6 +633,7 @@
         phone: phoneVal,
         design: design,
         trigger_source: activeTriggerSource,
+        visitor_token: getVisitorId(config),
         privacy_accepted: privacyInput ? privacyInput.checked : true
       };
 
@@ -526,6 +669,7 @@
           fd.append('phone', phoneVal);
           fd.append('design', design);
           fd.append('trigger_source', activeTriggerSource);
+          fd.append('visitor_token', getVisitorId(config));
           fd.append('privacy_accepted', privacyInput && privacyInput.checked ? '1' : '0');
 
           fetch(config.ajaxUrl, { method: 'POST', body: fd })
@@ -666,11 +810,15 @@
     }
 
     function open(source) {
+      if (!modalEl.hidden && modalEl.classList.contains('is-open')) {
+        return;
+      }
       activeTriggerSource = source || 'auto';
       previousActiveEl = document.activeElement;
       modalEl.hidden = false;
       requestAnimationFrame(function () {
         modalEl.classList.add('is-open');
+        recordDisplayVisible();
       });
       if (!config.isPreview) {
         document.documentElement.style.overflow = 'hidden';
@@ -747,8 +895,12 @@
       setCookie('scp_visited', '1', 365);
     }
 
-    var freq = config.frequency || 'once_per_session';
-    if (freq === 'once_per_session') {
+    var freq = config.frequency || 'cooldown_hours';
+    if (freq === 'cooldown_hours') {
+      if (isClientInCooldown(config)) {
+        return false;
+      }
+    } else if (freq === 'once_per_session') {
       try {
         if (sessionStorage.getItem(STORAGE_PREFIX + 'dismissed') === '1') {
           return false;
@@ -781,6 +933,20 @@
       var btn = e.target.closest ? e.target.closest('[data-scp-open]') : null;
       if (!btn) return;
       e.preventDefault();
+      if (window.SCPConfig.shortcodeRespectsCooldown && isClientInCooldown(window.SCPConfig)) {
+        var wrap = btn.closest('.scp-trigger-wrap');
+        if (wrap) {
+          var notice = wrap.querySelector('.scp-trigger-notice');
+          if (!notice) {
+            notice = document.createElement('p');
+            notice.className = 'scp-trigger-notice';
+            notice.setAttribute('role', 'status');
+            wrap.appendChild(notice);
+          }
+          notice.textContent = window.SCPConfig.strings.cooldownBlocked || 'لطفاً پس از پایان زمان انتظار دوباره تلاش کنید.';
+        }
+        return;
+      }
       controller.open(btn.getAttribute('data-scp-open') || 'shortcode');
     });
 

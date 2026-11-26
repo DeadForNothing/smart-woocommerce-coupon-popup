@@ -20,13 +20,16 @@ if ( ! $delete_on_uninstall ) {
 
 global $wpdb;
 
-$claims_table = $wpdb->prefix . 'scp_claims';
-$events_table = $wpdb->prefix . 'scp_events';
+$claims_table   = $wpdb->prefix . 'scp_claims';
+$events_table   = $wpdb->prefix . 'scp_events';
+$visitors_table = $wpdb->prefix . 'scp_visitors';
 
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
 $wpdb->query( "DROP TABLE IF EXISTS {$claims_table}" );
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
 $wpdb->query( "DROP TABLE IF EXISTS {$events_table}" );
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
+$wpdb->query( "DROP TABLE IF EXISTS {$visitors_table}" );
 
 delete_option( 'scp_settings' );
 delete_option( 'scp_db_version' );
