@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin View: Customer Claims Management (مشتریان و درخواست‌ها)
+ * Admin View: Customer Claims Management
  *
  * @package SmartCouponPopup
  */
@@ -39,6 +39,7 @@ $items       = $result['items'];
 $total       = $result['total'];
 $total_pages = max( 1, (int) ceil( $total / $per_page ) );
 $designs     = SCP_Settings::get_designs();
+$pct_sym     = SCP_Claim_Manager::is_persian_locale() ? '٪' : '%';
 
 $export_url = wp_nonce_url(
 	add_query_arg(
@@ -58,92 +59,100 @@ $export_url = wp_nonce_url(
 <section class="scp-card">
 	<div class="scp-card__head">
 		<div>
-			<h2>تاریخچه مشتریان و کدهای تخفیف صادرشده</h2>
-			<p>مجموع رکوردهای یافت‌شده: <?php echo esc_html( SCP_Claim_Manager::to_persian_digits( number_format_i18n( $total ) ) ); ?></p>
+			<h2><?php esc_html_e( 'Customer Claim History & Issued Coupons', 'smart-coupon-popup' ); ?></h2>
+			<p>
+				<?php
+				printf(
+					/* translators: %s: total matching records */
+					esc_html__( 'Total matching records: %s', 'smart-coupon-popup' ),
+					esc_html( SCP_Claim_Manager::localize_digits( number_format_i18n( $total ) ) )
+				);
+				?>
+			</p>
 		</div>
-		<a href="<?php echo esc_url( $export_url ); ?>" class="scp-btn scp-btn--secondary">خروجی اکسل (CSV)</a>
+		<a href="<?php echo esc_url( $export_url ); ?>" class="scp-btn scp-btn--secondary"><?php esc_html_e( 'Export CSV', 'smart-coupon-popup' ); ?></a>
 	</div>
 
 	<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="scp-filter-bar">
 		<input type="hidden" name="page" value="<?php echo esc_attr( SCP_Admin::MENU_SLUG ); ?>" />
 		<input type="hidden" name="tab" value="claims" />
 
-		<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="جستجو ایمیل، کد کوپن یا موبایل..." aria-label="جستجو" />
+		<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php echo esc_attr__( 'Search email, coupon code, or phone...', 'smart-coupon-popup' ); ?>" aria-label="<?php echo esc_attr__( 'Search', 'smart-coupon-popup' ); ?>" />
 
-		<select name="status" aria-label="فیلتر وضعیت">
-			<option value="">همه وضعیت‌ها</option>
-			<option value="active" <?php selected( $status, 'active' ); ?>>فعال</option>
-			<option value="used" <?php selected( $status, 'used' ); ?>>استفاده‌شده</option>
-			<option value="expired" <?php selected( $status, 'expired' ); ?>>منقضی‌شده</option>
-			<option value="revoked" <?php selected( $status, 'revoked' ); ?>>لغوشده</option>
+		<select name="status" aria-label="<?php echo esc_attr__( 'Filter by status', 'smart-coupon-popup' ); ?>">
+			<option value=""><?php esc_html_e( 'All statuses', 'smart-coupon-popup' ); ?></option>
+			<option value="active" <?php selected( $status, 'active' ); ?>><?php esc_html_e( 'Active', 'smart-coupon-popup' ); ?></option>
+			<option value="used" <?php selected( $status, 'used' ); ?>><?php esc_html_e( 'Used', 'smart-coupon-popup' ); ?></option>
+			<option value="expired" <?php selected( $status, 'expired' ); ?>><?php esc_html_e( 'Expired', 'smart-coupon-popup' ); ?></option>
+			<option value="revoked" <?php selected( $status, 'revoked' ); ?>><?php esc_html_e( 'Revoked', 'smart-coupon-popup' ); ?></option>
 		</select>
 
-		<select name="design" aria-label="فیلتر طراحی">
-			<option value="">همه طراحی‌ها</option>
+		<select name="design" aria-label="<?php echo esc_attr__( 'Filter by design', 'smart-coupon-popup' ); ?>">
+			<option value=""><?php esc_html_e( 'All designs', 'smart-coupon-popup' ); ?></option>
 			<?php foreach ( $designs as $slug => $d_info ) : ?>
 				<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $design, $slug ); ?>><?php echo esc_html( $d_info['name'] ); ?></option>
 			<?php endforeach; ?>
 		</select>
 
-		<select name="used" aria-label="فیلتر مصرف">
-			<option value="">همه وضعیت‌های مصرف</option>
-			<option value="1" <?php selected( $used, '1' ); ?>>استفاده‌شده در سفارش</option>
-			<option value="0" <?php selected( $used, '0' ); ?>>استفاده‌نشده</option>
+		<select name="used" aria-label="<?php echo esc_attr__( 'Filter by usage', 'smart-coupon-popup' ); ?>">
+			<option value=""><?php esc_html_e( 'All usage states', 'smart-coupon-popup' ); ?></option>
+			<option value="1" <?php selected( $used, '1' ); ?>><?php esc_html_e( 'Used in order', 'smart-coupon-popup' ); ?></option>
+			<option value="0" <?php selected( $used, '0' ); ?>><?php esc_html_e( 'Unused', 'smart-coupon-popup' ); ?></option>
 		</select>
 
-		<input type="date" name="date_from" value="<?php echo esc_attr( $date_from ); ?>" aria-label="از تاریخ" />
-		<input type="date" name="date_to" value="<?php echo esc_attr( $date_to ); ?>" aria-label="تا تاریخ" />
+		<input type="date" name="date_from" value="<?php echo esc_attr( $date_from ); ?>" aria-label="<?php echo esc_attr__( 'From date', 'smart-coupon-popup' ); ?>" />
+		<input type="date" name="date_to" value="<?php echo esc_attr( $date_to ); ?>" aria-label="<?php echo esc_attr__( 'To date', 'smart-coupon-popup' ); ?>" />
 
-		<select name="orderby" aria-label="مرتب‌سازی بر اساس">
-			<option value="created_at" <?php selected( $orderby, 'created_at' ); ?>>تاریخ ایجاد</option>
-			<option value="discount_percent" <?php selected( $orderby, 'discount_percent' ); ?>>درصد تخفیف</option>
-			<option value="expires_at" <?php selected( $orderby, 'expires_at' ); ?>>تاریخ انقضا</option>
-			<option value="status" <?php selected( $orderby, 'status' ); ?>>وضعیت</option>
+		<select name="orderby" aria-label="<?php echo esc_attr__( 'Sort by', 'smart-coupon-popup' ); ?>">
+			<option value="created_at" <?php selected( $orderby, 'created_at' ); ?>><?php esc_html_e( 'Created date', 'smart-coupon-popup' ); ?></option>
+			<option value="discount_percent" <?php selected( $orderby, 'discount_percent' ); ?>><?php esc_html_e( 'Discount %', 'smart-coupon-popup' ); ?></option>
+			<option value="expires_at" <?php selected( $orderby, 'expires_at' ); ?>><?php esc_html_e( 'Expiry date', 'smart-coupon-popup' ); ?></option>
+			<option value="status" <?php selected( $orderby, 'status' ); ?>><?php esc_html_e( 'Status', 'smart-coupon-popup' ); ?></option>
 		</select>
 
-		<select name="order" aria-label="ترتیب">
-			<option value="DESC" <?php selected( strtoupper( $order ), 'DESC' ); ?>>نزولی</option>
-			<option value="ASC" <?php selected( strtoupper( $order ), 'ASC' ); ?>>صعودی</option>
+		<select name="order" aria-label="<?php echo esc_attr__( 'Sort order', 'smart-coupon-popup' ); ?>">
+			<option value="DESC" <?php selected( strtoupper( $order ), 'DESC' ); ?>><?php esc_html_e( 'Descending', 'smart-coupon-popup' ); ?></option>
+			<option value="ASC" <?php selected( strtoupper( $order ), 'ASC' ); ?>><?php esc_html_e( 'Ascending', 'smart-coupon-popup' ); ?></option>
 		</select>
 
-		<button type="submit" class="scp-btn scp-btn--primary">اعمال فیلتر</button>
+		<button type="submit" class="scp-btn scp-btn--primary"><?php esc_html_e( 'Apply Filters', 'smart-coupon-popup' ); ?></button>
 	</form>
 
 	<?php if ( empty( $items ) ) : ?>
 		<div class="scp-empty-state">
-			<p>رکوردی مطابق با جستجو یا فیلترهای انتخاب‌شده پیدا نشد.</p>
-			<span>در صورتی که هنوز هیچ کد تخفیفی دریافت نشده باشد، پس از اولین ثبت درخواست این جدول تکمیل می‌شود.</span>
+			<p><?php esc_html_e( 'No records matched your search or filters.', 'smart-coupon-popup' ); ?></p>
+			<span><?php esc_html_e( 'Issued discount codes will appear here once visitors claim coupons.', 'smart-coupon-popup' ); ?></span>
 		</div>
 	<?php else : ?>
 		<div class="scp-table-wrap">
 			<table class="scp-table">
 				<thead>
 					<tr>
-						<th>ایمیل مشتری</th>
-						<th>کد کوپن</th>
-						<th>درصد</th>
-						<th>طراحی</th>
-						<th>تاریخ ایجاد</th>
-						<th>تاریخ انقضا</th>
-						<th>وضعیت کوپن</th>
-						<th>وضعیت مصرف</th>
-						<th>عملیات</th>
+						<th><?php esc_html_e( 'Customer Email', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Coupon Code', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Discount', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Design', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Created At', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Expires At', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Coupon Status', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Usage', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Actions', 'smart-coupon-popup' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
 					<?php foreach ( $items as $row ) : ?>
 						<tr data-scp-claim-row="<?php echo esc_attr( (int) $row->id ); ?>">
 							<td>
-								<div dir="ltr"><?php echo esc_html( $row->email ? $row->email : 'مهمان بدون ایمیل' ); ?></div>
+								<div dir="ltr"><?php echo esc_html( $row->email ? $row->email : __( 'Guest (no email)', 'smart-coupon-popup' ) ); ?></div>
 								<?php if ( ! empty( $row->phone ) ) : ?>
 									<small dir="ltr"><?php echo esc_html( $row->phone ); ?></small>
 								<?php endif; ?>
 							</td>
 							<td><code dir="ltr"><?php echo esc_html( $row->coupon_code ); ?></code></td>
-							<td><?php echo esc_html( SCP_Claim_Manager::to_persian_digits( (int) $row->discount_percent ) ); ?>٪</td>
+							<td><?php echo esc_html( SCP_Claim_Manager::localize_digits( (int) $row->discount_percent ) . $pct_sym ); ?></td>
 							<td><?php echo esc_html( isset( $designs[ $row->popup_design ]['name'] ) ? $designs[ $row->popup_design ]['name'] : $row->popup_design ); ?></td>
 							<td dir="ltr"><?php echo esc_html( $row->created_at ); ?></td>
-							<td dir="ltr"><?php echo esc_html( $row->expires_at ? $row->expires_at : 'نامحدود' ); ?></td>
+							<td dir="ltr"><?php echo esc_html( $row->expires_at ? $row->expires_at : __( 'No expiry', 'smart-coupon-popup' ) ); ?></td>
 							<td>
 								<span class="scp-badge scp-badge--<?php echo esc_attr( $row->status ); ?>" data-scp-status-badge="1">
 									<?php echo esc_html( SCP_Admin::translate_status( $row->status ) ); ?>
@@ -152,19 +161,19 @@ $export_url = wp_nonce_url(
 							<td>
 								<?php if ( (int) $row->is_used === 1 ) : ?>
 									<span class="scp-used-yes">
-										استفاده‌شده
+										<?php esc_html_e( 'Used', 'smart-coupon-popup' ); ?>
 										<?php if ( (int) $row->order_id > 0 ) : ?>
 											(#<?php echo esc_html( (int) $row->order_id ); ?>)
 										<?php endif; ?>
 									</span>
 								<?php else : ?>
-									<span class="scp-used-no">استفاده‌نشده</span>
+									<span class="scp-used-no"><?php esc_html_e( 'Unused', 'smart-coupon-popup' ); ?></span>
 								<?php endif; ?>
 							</td>
 							<td>
 								<div class="scp-row-actions">
 									<?php if ( (int) $row->coupon_id > 0 ) : ?>
-										<a class="scp-btn scp-btn--sm scp-btn--secondary" href="<?php echo esc_url( get_edit_post_link( (int) $row->coupon_id ) ? get_edit_post_link( (int) $row->coupon_id ) : '#' ); ?>">جزئیات کوپن</a>
+										<a class="scp-btn scp-btn--sm scp-btn--secondary" href="<?php echo esc_url( get_edit_post_link( (int) $row->coupon_id ) ? get_edit_post_link( (int) $row->coupon_id ) : '#' ); ?>"><?php esc_html_e( 'View Coupon', 'smart-coupon-popup' ); ?></a>
 									<?php endif; ?>
 									<?php if ( 'active' === $row->status && (int) $row->is_used === 0 ) : ?>
 										<button
@@ -172,7 +181,7 @@ $export_url = wp_nonce_url(
 											class="scp-btn scp-btn--sm scp-btn--danger"
 											data-scp-revoke="<?php echo esc_attr( (int) $row->id ); ?>"
 										>
-											لغو کد
+											<?php esc_html_e( 'Revoke', 'smart-coupon-popup' ); ?>
 										</button>
 									<?php endif; ?>
 								</div>
@@ -205,7 +214,7 @@ $export_url = wp_nonce_url(
 					);
 					?>
 					<a href="<?php echo esc_url( $page_url ); ?>" class="scp-page-link <?php echo $p === $paged ? 'is-current' : ''; ?>">
-						<?php echo esc_html( SCP_Claim_Manager::to_persian_digits( (string) $p ) ); ?>
+						<?php echo esc_html( SCP_Claim_Manager::localize_digits( (string) $p ) ); ?>
 					</a>
 				<?php endfor; ?>
 			</div>

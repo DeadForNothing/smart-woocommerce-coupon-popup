@@ -24,6 +24,8 @@ $GLOBALS['scp_test_is_admin']   = false;
 $GLOBALS['scp_test_user_id']    = 0;
 $GLOBALS['scp_test_user_meta']  = array();
 $GLOBALS['scp_test_object_id']  = 10;
+$GLOBALS['scp_test_locale']     = 'en_US';
+$GLOBALS['scp_test_mo_strings'] = array();
 
 class WP_Error {
 	public $code;
@@ -103,6 +105,46 @@ function wp_enqueue_style() {}
 function wp_enqueue_script() {}
 function wp_add_inline_style() {}
 function wp_localize_script() {}
+function get_locale() { return $GLOBALS['scp_test_locale']; }
+function is_rtl() { return 0 === strpos( get_locale(), 'fa' ) || 0 === strpos( get_locale(), 'ar' ); }
+function get_bloginfo( $show = '' ) { return 'language' === $show ? str_replace( '_', '-', get_locale() ) : 'Test Store'; }
+function scp_test_load_mo( $path ) {
+	if ( ! file_exists( $path ) ) {
+		return array();
+	}
+	$data = file_get_contents( $path );
+	$hdr  = unpack( 'Vmagic/Vrev/Vcount/Vorig_off/Vtrans_off', substr( $data, 0, 20 ) );
+	if ( ! $hdr || $hdr['magic'] !== 0x950412de ) {
+		return array();
+	}
+	$map = array();
+	for ( $i = 0; $i < $hdr['count']; $i++ ) {
+		$o = unpack( 'Vlen/Voff', substr( $data, $hdr['orig_off'] + $i * 8, 8 ) );
+		$t = unpack( 'Vlen/Voff', substr( $data, $hdr['trans_off'] + $i * 8, 8 ) );
+		$k = substr( $data, $o['off'], $o['len'] );
+		$v = substr( $data, $t['off'], $t['len'] );
+		$map[ $k ] = $v;
+	}
+	return $map;
+}
+function load_plugin_textdomain( $domain, $deprecated = false, $rel_path = '' ) {
+	$locale = get_locale();
+	$clean  = preg_replace( '#^' . preg_quote( $domain, '#' ) . '/#', '', trim( $rel_path, '/' ) );
+	$mo     = ABSPATH . $clean . "/{$domain}-{$locale}.mo";
+	$GLOBALS['scp_test_mo_strings'] = scp_test_load_mo( $mo );
+	return ! empty( $GLOBALS['scp_test_mo_strings'] );
+}
+function __( $text, $domain = 'default' ) {
+	if ( isset( $GLOBALS['scp_test_mo_strings'][ $text ] ) && $GLOBALS['scp_test_mo_strings'][ $text ] !== '' ) {
+		return $GLOBALS['scp_test_mo_strings'][ $text ];
+	}
+	return $text;
+}
+function _e( $text, $domain = 'default' ) { echo __( $text, $domain ); }
+function esc_html__( $text, $domain = 'default' ) { return esc_html( __( $text, $domain ) ); }
+function esc_html_e( $text, $domain = 'default' ) { echo esc_html__( $text, $domain ); }
+function esc_attr__( $text, $domain = 'default' ) { return esc_attr( __( $text, $domain ) ); }
+function esc_attr_e( $text, $domain = 'default' ) { echo esc_attr__( $text, $domain ); }
 
 function current_time( $type ) {
 	$ts = $GLOBALS['scp_test_now'];

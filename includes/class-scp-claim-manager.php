@@ -183,11 +183,11 @@ class SCP_Claim_Manager {
 		$content  = SCP_Settings::get_content_for_design( isset( $input['design'] ) ? $input['design'] : $settings['design']['active_design'] );
 
 		if ( empty( $general['enabled'] ) ) {
-			return new WP_Error( 'scp_disabled', 'در حال حاضر کمپین تخفیف فعال نیست.', array( 'status' => 403 ) );
+			return new WP_Error( 'scp_disabled', __( 'The discount campaign is currently inactive.', 'smart-coupon-popup' ), array( 'status' => 403 ) );
 		}
 
 		if ( ! class_exists( 'WC_Coupon' ) ) {
-			return new WP_Error( 'scp_wc_inactive', 'سیستم فروشگاه برای صدور کد تخفیف در دسترس نیست.', array( 'status' => 503 ) );
+			return new WP_Error( 'scp_wc_inactive', __( 'The store system is unavailable to issue discount coupons.', 'smart-coupon-popup' ), array( 'status' => 503 ) );
 		}
 
 		$ip_hash = self::get_ip_hash();
@@ -229,12 +229,12 @@ class SCP_Claim_Manager {
 		}
 
 		if ( ! empty( $general['show_privacy_check'] ) && empty( $input['privacy_accepted'] ) ) {
-			return new WP_Error( 'scp_privacy_required', 'لطفاً تیک پذیرش قوانین و حریم خصوصی را فعال کنید.', array( 'status' => 400 ) );
+			return new WP_Error( 'scp_privacy_required', __( 'Please accept the terms and privacy notice to continue.', 'smart-coupon-popup' ), array( 'status' => 400 ) );
 		}
 
 		// Check if registered emails are allowed to claim.
 		if ( '' !== $email_raw && empty( $coupon['allow_registered'] ) && email_exists( $email_raw ) ) {
-			return new WP_Error( 'scp_registered_blocked', 'این تخفیف ویژه مشتریان جدید و مهمان است.', array( 'status' => 403 ) );
+			return new WP_Error( 'scp_registered_blocked', __( 'This offer is reserved for new and guest customers.', 'smart-coupon-popup' ), array( 'status' => 403 ) );
 		}
 
 		$normalized_email = strtolower( $email_raw );
@@ -301,7 +301,7 @@ class SCP_Claim_Manager {
 
 		self::set_claim_cookies( $browser['raw'] );
 
-		$expires_display = self::format_persian_expiry( $wc_result['expires_timestamp'] );
+		$expires_display = self::format_expiry( $wc_result['expires_timestamp'] );
 
 		return array(
 			'claim_id'          => $claim_id,
@@ -309,7 +309,7 @@ class SCP_Claim_Manager {
 			'discount_percent'  => $wc_result['percent'],
 			'expires_at'        => $wc_result['expires_at'],
 			'expires_display'   => $expires_display,
-			'coupon_message'    => str_replace( '{percent}', self::to_persian_digits( (string) $wc_result['percent'] ), $content['coupon_message'] ),
+			'coupon_message'    => str_replace( '{percent}', self::localize_digits( (string) $wc_result['percent'] ), $content['coupon_message'] ),
 			'expiration_notice' => str_replace( '{expires}', $expires_display, $content['expiration_message'] ),
 		);
 	}
@@ -323,13 +323,18 @@ class SCP_Claim_Manager {
 	 */
 	public static function is_claim_reclaimable( $claim, $settings ) {
 		$coupon_cfg = isset( $settings['coupon'] ) ? $settings['coupon'] : array();
-		$now_ts     = current_time( 'timestamp' );
+		$now_ts     = SCP_Visitor_Tracker::now();
+		$tz         = function_exists( 'wp_timezone' ) ? wp_timezone() : new DateTimeZone( 'UTC' );
 
 		$is_expired = false;
 		if ( 'expired' === $claim->status ) {
 			$is_expired = true;
-		} elseif ( ! empty( $claim->expires_at ) && strtotime( $claim->expires_at ) < $now_ts && (int) $claim->is_used === 0 ) {
-			$is_expired = true;
+		} elseif ( ! empty( $claim->expires_at ) && (int) $claim->is_used === 0 ) {
+			$exp_dt = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $claim->expires_at, $tz );
+			$exp_ts = $exp_dt ? $exp_dt->getTimestamp() : strtotime( $claim->expires_at );
+			if ( $exp_ts && $exp_ts < $now_ts ) {
+				$is_expired = true;
+			}
 		}
 
 		if ( $is_expired && ! empty( $coupon_cfg['allow_after_expiry'] ) && (int) $claim->is_used === 0 ) {
@@ -338,7 +343,8 @@ class SCP_Claim_Manager {
 
 		if ( isset( $coupon_cfg['claim_frequency'] ) && 'cooldown_days' === $coupon_cfg['claim_frequency'] ) {
 			$cooldown_days = max( 1, (int) ( isset( $coupon_cfg['claim_cooldown_days'] ) ? $coupon_cfg['claim_cooldown_days'] : 30 ) );
-			$created_ts    = strtotime( $claim->created_at );
+			$created_dt    = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $claim->created_at, $tz );
+			$created_ts    = $created_dt ? $created_dt->getTimestamp() : strtotime( $claim->created_at );
 			if ( $created_ts && ( $now_ts - $created_ts ) >= ( $cooldown_days * DAY_IN_SECONDS ) ) {
 				return true;
 			}
@@ -464,16 +470,50 @@ class SCP_Claim_Manager {
 	}
 
 	/**
+	 * Determine whether the active WordPress locale is Persian (fa_*).
+	 *
+	 * @return bool
+	 */
+	public static function is_persian_locale() {
+		$locale = function_exists( 'get_locale' ) ? (string) get_locale() : 'en_US';
+		return 0 === strpos( $locale, 'fa' );
+	}
+
+	/**
+	 * Localize digits according to the active locale (Persian digits for fa_*, ASCII otherwise).
+	 *
+	 * @param string|int|float $value Input value.
+	 * @return string
+	 */
+	public static function localize_digits( $value ) {
+		if ( self::is_persian_locale() ) {
+			return self::to_persian_digits( (string) $value );
+		}
+		return (string) $value;
+	}
+
+	/**
+	 * Format an expiration timestamp according to active locale.
+	 *
+	 * @param int $timestamp UTC Unix timestamp.
+	 * @return string
+	 */
+	public static function format_expiry( $timestamp ) {
+		$format = self::is_persian_locale() ? 'Y/m/d H:i' : 'Y-m-d H:i';
+		if ( function_exists( 'wp_date' ) ) {
+			return self::localize_digits( wp_date( $format, $timestamp ) );
+		}
+		return self::localize_digits( gmdate( $format, $timestamp ) );
+	}
+
+	/**
 	 * Format an expiration timestamp for Persian display.
 	 *
-	 * @param int $timestamp Unix timestamp.
+	 * @param int $timestamp UTC Unix timestamp.
 	 * @return string
 	 */
 	public static function format_persian_expiry( $timestamp ) {
-		if ( function_exists( 'wp_date' ) ) {
-			return self::to_persian_digits( wp_date( 'Y/m/d H:i', $timestamp ) );
-		}
-		return self::to_persian_digits( gmdate( 'Y/m/d H:i', $timestamp ) );
+		return self::format_expiry( $timestamp );
 	}
 
 	/**

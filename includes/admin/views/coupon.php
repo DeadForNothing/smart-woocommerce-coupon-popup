@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin View: Coupon & Claim Restriction Settings (تنظیمات کوپن و محدودیت‌ها)
+ * Admin View: Coupon & Claim Restriction Settings
  *
  * @package SmartCouponPopup
  */
@@ -33,24 +33,24 @@ $per_user_custom = max( 1, (int) $cp['usage_limit_per_user'] );
 	<?php wp_nonce_field( 'scp_save_settings_nonce' ); ?>
 
 	<div class="scp-card__head">
-		<h2>محدودیت‌های استفاده از کوپن، ایمیل و اعتبار زمانی</h2>
-		<p>هر یک از گزینه‌های ایمیل، محدودیت استفاده و جلوگیری از دریافت تکراری کاملاً مستقل از یکدیگر عمل می‌کنند.</p>
+		<h2><?php esc_html_e( 'Coupon Usage Limits, Email & Expiry Rules', 'smart-coupon-popup' ); ?></h2>
+		<p><?php esc_html_e( 'Email requirement, coupon email restriction, duplicate claim prevention, and usage limits operate completely independently.', 'smart-coupon-popup' ); ?></p>
 	</div>
 
-	<h3>۱. کنترل مستقل ایمیل و تکرار دریافت</h3>
+	<h3><?php esc_html_e( '1. Independent Email & Duplicate Claim Controls', 'smart-coupon-popup' ); ?></h3>
 	<div class="scp-fields-stack">
 		<div class="scp-toggle-row">
 			<div>
-				<strong>آیا دریافت ایمیل مشتری پیش از نمایش تخفیف الزامی باشد؟</strong>
-				<span>در حالت «بله»، بازدیدکننده ابتدا باید ایمیل معتبر وارد کند. در حالت «خیر»، بدون وارد کردن ایمیل کد تخفیف صادر می‌شود و محدودیت ایمیل روی کوپن قرار نمی‌گیرد.</span>
+				<strong><?php esc_html_e( 'Require customer email before revealing the discount?', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'When set to Yes, visitors must provide a valid email first. When set to No, coupons are issued without email and no email restriction is attached.', 'smart-coupon-popup' ); ?></span>
 				<div class="scp-checkbox-grid">
 					<label class="scp-inline-check">
 						<input type="radio" name="scp[require_email]" value="1" <?php checked( $require_email, true ); ?> />
-						بله (دریافت ایمیل الزامی است)
+						<?php esc_html_e( 'Yes (email required)', 'smart-coupon-popup' ); ?>
 					</label>
 					<label class="scp-inline-check">
 						<input type="radio" name="scp[require_email]" value="0" <?php checked( $require_email, false ); ?> />
-						خیر (بدون نیاز به ایمیل)
+						<?php esc_html_e( 'No (no email required)', 'smart-coupon-popup' ); ?>
 					</label>
 				</div>
 			</div>
@@ -59,93 +59,93 @@ $per_user_custom = max( 1, (int) $cp['usage_limit_per_user'] );
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[bind_to_email]" value="1" <?php checked( ! empty( $cp['bind_to_email'] ) ); ?> />
 			<div>
-				<strong>محدود کردن هر کوپن به ایمیل واردشده هنگام دریافت (email_restrictions)</strong>
-				<span>اگر فعال باشد و کاربر ایمیل وارد کند، ووکامرس در تسویه‌حساب فقط به همان ایمیل اجازه استفاده می‌دهد. در صورت غیرفعال بودن، کوپن برای سایر مشتریان نیز قابل استفاده است.</span>
+				<strong><?php esc_html_e( 'Restrict each coupon to the claiming email (email_restrictions)', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'When enabled and an email is provided, WooCommerce allows redemption only for that email at checkout. When disabled, other shoppers can also use the code.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[one_per_email]" value="1" <?php checked( ! empty( $cp['one_per_email'] ) ); ?> />
 			<div>
-				<strong>جلوگیری از دریافت چندباره تخفیف با یک ایمیل تکراری</strong>
-				<span>بررسی به صورت سرورساید روی ایمیل نرمال‌سازی‌شده در تمام مرورگرها و دستگاه‌ها انجام می‌شود. در صورت غیرفعال بودن، یک ایمیل می‌تواند چندین بار کد بگیرد.</span>
+				<strong><?php esc_html_e( 'Prevent duplicate claims from the same email', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'Verified server-side using a normalized email hash across all browsers and devices. When disabled, the same email can claim multiple codes.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[one_per_browser]" value="1" <?php checked( ! empty( $cp['one_per_browser'] ) ); ?> />
 			<div>
-				<strong>جلوگیری از دریافت مجدد بر اساس شناسه مرورگر</strong>
-				<span>لایه تکمیلی مستقل بر پایه کوکی امن مرورگر برای محدود کردن دریافت‌های پیاپی از یک مرورگر.</span>
+				<strong><?php esc_html_e( 'Prevent duplicate claims per browser token', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'Optional additional layer using a secure cookie to limit repeated claims from the same browser.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 	</div>
 
 	<hr class="scp-divider" />
-	<h3>۲. محدودیت دفعات استفاده ووکامرس</h3>
+	<h3><?php esc_html_e( '2. WooCommerce Usage Limits', 'smart-coupon-popup' ); ?></h3>
 	<div class="scp-form-grid">
 		<div class="scp-field-group">
-			<label for="scp-usage-limit-mode">حداکثر دفعات مجاز استفاده از هر کوپن (usage_limit)</label>
+			<label for="scp-usage-limit-mode"><?php esc_html_e( 'Usage limit per coupon (usage_limit)', 'smart-coupon-popup' ); ?></label>
 			<select id="scp-usage-limit-mode" name="scp[usage_limit_mode]" data-scp-limit-mode="usage">
-				<option value="unlimited" <?php selected( $usage_mode, 'unlimited' ); ?>>نامحدود (بدون سقف استفاده کلی)</option>
-				<option value="once" <?php selected( $usage_mode, 'once' ); ?>>فقط ۱ بار قابل استفاده</option>
-				<option value="custom" <?php selected( $usage_mode, 'custom' ); ?>>تعداد دلخواه (عدد صحیح مثبت)</option>
+				<option value="unlimited" <?php selected( $usage_mode, 'unlimited' ); ?>><?php esc_html_e( 'Unlimited', 'smart-coupon-popup' ); ?></option>
+				<option value="once" <?php selected( $usage_mode, 'once' ); ?>><?php esc_html_e( '1 time only', 'smart-coupon-popup' ); ?></option>
+				<option value="custom" <?php selected( $usage_mode, 'custom' ); ?>><?php esc_html_e( 'Custom count', 'smart-coupon-popup' ); ?></option>
 			</select>
 		</div>
 
 		<div class="scp-field-group" data-scp-limit-custom="usage">
-			<label for="scp-usage-limit">تعداد دلخواه استفاده کلی کوپن</label>
+			<label for="scp-usage-limit"><?php esc_html_e( 'Custom total usage limit', 'smart-coupon-popup' ); ?></label>
 			<input id="scp-usage-limit" type="number" min="1" max="1000000" name="scp[usage_limit]" value="<?php echo esc_attr( $usage_custom ); ?>" />
 		</div>
 
 		<div class="scp-field-group">
-			<label for="scp-per-user-mode">محدودیت استفاده برای هر کاربر در ووکامرس (usage_limit_per_user)</label>
+			<label for="scp-per-user-mode"><?php esc_html_e( 'Usage limit per user (usage_limit_per_user)', 'smart-coupon-popup' ); ?></label>
 			<select id="scp-per-user-mode" name="scp[usage_limit_per_user_mode]" data-scp-limit-mode="per_user">
-				<option value="unlimited" <?php selected( $per_user_mode, 'unlimited' ); ?>>نامحدود برای هر کاربر</option>
-				<option value="once" <?php selected( $per_user_mode, 'once' ); ?>>۱ بار برای هر کاربر</option>
-				<option value="custom" <?php selected( $per_user_mode, 'custom' ); ?>>تعداد دلخواه برای هر کاربر</option>
+				<option value="unlimited" <?php selected( $per_user_mode, 'unlimited' ); ?>><?php esc_html_e( 'Unlimited per user', 'smart-coupon-popup' ); ?></option>
+				<option value="once" <?php selected( $per_user_mode, 'once' ); ?>><?php esc_html_e( '1 time per user', 'smart-coupon-popup' ); ?></option>
+				<option value="custom" <?php selected( $per_user_mode, 'custom' ); ?>><?php esc_html_e( 'Custom count per user', 'smart-coupon-popup' ); ?></option>
 			</select>
 		</div>
 
 		<div class="scp-field-group" data-scp-limit-custom="per_user">
-			<label for="scp-user-limit">تعداد دلخواه استفاده هر کاربر</label>
+			<label for="scp-user-limit"><?php esc_html_e( 'Custom per-user usage limit', 'smart-coupon-popup' ); ?></label>
 			<input id="scp-user-limit" type="number" min="1" max="100000" name="scp[usage_limit_per_user]" value="<?php echo esc_attr( $per_user_custom ); ?>" />
 		</div>
 	</div>
 
 	<hr class="scp-divider" />
-	<h3>۳. مدت اعتبار کوپن و قوانین تکرار</h3>
+	<h3><?php esc_html_e( '3. Coupon Validity & Repeat Claim Rules', 'smart-coupon-popup' ); ?></h3>
 	<div class="scp-form-grid">
 		<div class="scp-field-group">
-			<label for="scp-exp-preset">مدت اعتبار کوپن از لحظه صدور</label>
+			<label for="scp-exp-preset"><?php esc_html_e( 'Coupon expiration after issue', 'smart-coupon-popup' ); ?></label>
 			<select id="scp-exp-preset" name="scp[expiration_preset]">
-				<option value="1_hour" <?php selected( $cp['expiration_preset'], '1_hour' ); ?>>۱ ساعت</option>
-				<option value="6_hours" <?php selected( $cp['expiration_preset'], '6_hours' ); ?>>۶ ساعت</option>
-				<option value="12_hours" <?php selected( $cp['expiration_preset'], '12_hours' ); ?>>۱۲ ساعت</option>
-				<option value="24_hours" <?php selected( $cp['expiration_preset'], '24_hours' ); ?>>۲۴ ساعت</option>
-				<option value="3_days" <?php selected( $cp['expiration_preset'], '3_days' ); ?>>۳ روز</option>
-				<option value="7_days" <?php selected( $cp['expiration_preset'], '7_days' ); ?>>۷ روز</option>
-				<option value="14_days" <?php selected( $cp['expiration_preset'], '14_days' ); ?>>۱۴ روز</option>
-				<option value="30_days" <?php selected( $cp['expiration_preset'], '30_days' ); ?>>۳۰ روز</option>
-				<option value="custom" <?php selected( $cp['expiration_preset'], 'custom' ); ?>>مدت سفارشی (ساعت)</option>
+				<option value="1_hour" <?php selected( $cp['expiration_preset'], '1_hour' ); ?>><?php esc_html_e( '1 hour', 'smart-coupon-popup' ); ?></option>
+				<option value="6_hours" <?php selected( $cp['expiration_preset'], '6_hours' ); ?>><?php esc_html_e( '6 hours', 'smart-coupon-popup' ); ?></option>
+				<option value="12_hours" <?php selected( $cp['expiration_preset'], '12_hours' ); ?>><?php esc_html_e( '12 hours', 'smart-coupon-popup' ); ?></option>
+				<option value="24_hours" <?php selected( $cp['expiration_preset'], '24_hours' ); ?>><?php esc_html_e( '24 hours', 'smart-coupon-popup' ); ?></option>
+				<option value="3_days" <?php selected( $cp['expiration_preset'], '3_days' ); ?>><?php esc_html_e( '3 days', 'smart-coupon-popup' ); ?></option>
+				<option value="7_days" <?php selected( $cp['expiration_preset'], '7_days' ); ?>><?php esc_html_e( '7 days', 'smart-coupon-popup' ); ?></option>
+				<option value="14_days" <?php selected( $cp['expiration_preset'], '14_days' ); ?>><?php esc_html_e( '14 days', 'smart-coupon-popup' ); ?></option>
+				<option value="30_days" <?php selected( $cp['expiration_preset'], '30_days' ); ?>><?php esc_html_e( '30 days', 'smart-coupon-popup' ); ?></option>
+				<option value="custom" <?php selected( $cp['expiration_preset'], 'custom' ); ?>><?php esc_html_e( 'Custom duration (hours)', 'smart-coupon-popup' ); ?></option>
 			</select>
 		</div>
 
 		<div class="scp-field-group">
-			<label for="scp-custom-hours">مدت سفارشی به ساعت</label>
+			<label for="scp-custom-hours"><?php esc_html_e( 'Custom duration (hours)', 'smart-coupon-popup' ); ?></label>
 			<input id="scp-custom-hours" type="number" min="1" max="8760" name="scp[custom_hours]" value="<?php echo esc_attr( (int) $cp['custom_hours'] ); ?>" />
 		</div>
 
 		<div class="scp-field-group">
-			<label for="scp-claim-freq">قانون تکرار زمانی (در صورت فعال بودن محدودیت ایمیل/مرورگر)</label>
+			<label for="scp-claim-freq"><?php esc_html_e( 'Repeat claim policy (when email/browser limit is active)', 'smart-coupon-popup' ); ?></label>
 			<select id="scp-claim-freq" name="scp[claim_frequency]">
-				<option value="once" <?php selected( $cp['claim_frequency'], 'once' ); ?>>فقط یک بار برای همیشه</option>
-				<option value="cooldown_days" <?php selected( $cp['claim_frequency'], 'cooldown_days' ); ?>>امکان دریافت مجدد پس از چند روز</option>
+				<option value="once" <?php selected( $cp['claim_frequency'], 'once' ); ?>><?php esc_html_e( 'Once ever', 'smart-coupon-popup' ); ?></option>
+				<option value="cooldown_days" <?php selected( $cp['claim_frequency'], 'cooldown_days' ); ?>><?php esc_html_e( 'Allow again after cooldown days', 'smart-coupon-popup' ); ?></option>
 			</select>
 		</div>
 
 		<div class="scp-field-group">
-			<label for="scp-cooldown-days">فاصله مجاز بین دو دریافت (روز)</label>
+			<label for="scp-cooldown-days"><?php esc_html_e( 'Cooldown between claims (days)', 'smart-coupon-popup' ); ?></label>
 			<input id="scp-cooldown-days" type="number" min="1" max="365" name="scp[claim_cooldown_days]" value="<?php echo esc_attr( (int) $cp['claim_cooldown_days'] ); ?>" />
 		</div>
 	</div>
@@ -154,21 +154,21 @@ $per_user_custom = max( 1, (int) $cp['usage_limit_per_user'] );
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[allow_registered]" value="1" <?php checked( ! empty( $cp['allow_registered'] ) ); ?> />
 			<div>
-				<strong>امکان دریافت توسط ایمیل‌های دارای حساب کاربری</strong>
-				<span>در صورت غیرفعال بودن، فقط ایمیل‌های مهمان که هنوز ثبت‌نام نکرده‌اند مجاز به دریافت خواهند بود.</span>
+				<strong><?php esc_html_e( 'Allow registered account emails to claim', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'When disabled, only guest emails without an existing WordPress account can claim.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[allow_after_expiry]" value="1" <?php checked( ! empty( $cp['allow_after_expiry'] ) ); ?> />
 			<div>
-				<strong>امکان دریافت کد جدید پس از انقضای کد استفاده‌نشده قبلی</strong>
-				<span>اگر کد قبلی کاربر منقضی شده و استفاده نشده باشد، اجازه دریافت کد جدید داده می‌شود.</span>
+				<strong><?php esc_html_e( 'Allow a new code after an unused coupon expires', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'If a customer’s previous coupon expired without being used, let them claim a fresh one.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 	</div>
 
 	<div class="scp-form-footer">
-		<button type="submit" class="scp-btn scp-btn--primary">ذخیره تنظیمات کوپن و محدودیت‌ها</button>
+		<button type="submit" class="scp-btn scp-btn--primary"><?php esc_html_e( 'Save Coupon & Limit Settings', 'smart-coupon-popup' ); ?></button>
 	</div>
 </form>

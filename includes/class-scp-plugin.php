@@ -38,10 +38,11 @@ final class SCP_Plugin {
 	 */
 	public function init() {
 		SCP_Database::maybe_upgrade();
-		SCP_Settings::ensure_defaults();
+		add_action( 'init', array( 'SCP_Settings', 'ensure_defaults' ), 1 );
 
 		SCP_Cron::init();
 		SCP_Privacy::init();
+		SCP_Fonts::init();
 		SCP_Ajax_Rest::init();
 
 		if ( is_admin() && class_exists( 'SCP_Admin' ) ) {
@@ -62,14 +63,14 @@ final class SCP_Plugin {
 	}
 
 	/**
-	 * Show Persian admin notice when WooCommerce is not active.
+	 * Show admin notice when WooCommerce is not active.
 	 */
 	public function render_woocommerce_missing_notice() {
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
 		echo '<div class="notice notice-warning"><p>';
-		echo esc_html( 'افزونه «پاپ‌آپ تخفیف هوشمند ووکامرس» برای صدور خودکار کدهای تخفیف نیازمند فعال بودن ووکامرس است. لطفاً ابتدا ووکامرس را فعال کنید.' );
+		echo esc_html__( 'Smart Coupon Popup for WooCommerce requires WooCommerce to be active in order to generate automatic coupons. Please activate WooCommerce first.', 'smart-coupon-popup' );
 		echo '</p></div>';
 	}
 }

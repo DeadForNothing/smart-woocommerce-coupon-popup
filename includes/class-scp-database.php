@@ -463,7 +463,7 @@ class SCP_Database {
 		$claims_table = self::claims_table();
 		$events_table = self::events_table();
 		$days         = max( 1, min( 365, (int) $days ) );
-		$since_date   = gmdate( 'Y-m-d', strtotime( "-{$days} days", current_time( 'timestamp' ) ) );
+		$since_date   = wp_date( 'Y-m-d', SCP_Visitor_Tracker::now() - ( $days * DAY_IN_SECONDS ) );
 
 		$summary = $wpdb->get_row(
 			"SELECT

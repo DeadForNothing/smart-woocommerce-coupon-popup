@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin View: General Settings (تنظیمات عمومی)
+ * Admin View: General Settings
  *
  * @package SmartCouponPopup
  */
@@ -17,69 +17,69 @@ $g = $settings['general'];
 	<?php wp_nonce_field( 'scp_save_settings_nonce' ); ?>
 
 	<div class="scp-card__head">
-		<h2>تنظیمات عمومی افزونه</h2>
-		<p>کنترل وضعیت کلی، رفتار جمع‌آوری اطلاعات مهمان و ثبت آمار عملکرد.</p>
+		<h2><?php esc_html_e( 'General Plugin Settings', 'smart-coupon-popup' ); ?></h2>
+		<p><?php esc_html_e( 'Control overall activation, guest data collection, and analytics tracking.', 'smart-coupon-popup' ); ?></p>
 	</div>
 
 	<div class="scp-fields-stack">
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[enabled]" value="1" <?php checked( ! empty( $g['enabled'] ) ); ?> />
 			<div>
-				<strong>فعال‌سازی افزونه در سایت</strong>
-				<span>در صورت غیرفعال بودن، هیچ پاپ‌آپ خودکار یا دکمه کد کوتاه در بخش کاربری اجرا نمی‌شود.</span>
+				<strong><?php esc_html_e( 'Enable plugin on storefront', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'When disabled, neither automatic popups nor shortcode triggers will run on the frontend.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[auto_popup_enabled]" value="1" <?php checked( ! empty( $g['auto_popup_enabled'] ) ); ?> />
 			<div>
-				<strong>نمایش خودکار پاپ‌آپ هنگام ورود بازدیدکننده</strong>
-				<span>بر اساس قوانین نمایش و تاخیر تعیین‌شده اجرا می‌شود. کد کوتاه حتی در صورت خاموش بودن این گزینه به صورت دستی کار می‌کند.</span>
+				<strong><?php esc_html_e( 'Enable automatic popup on visitor arrival', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'Runs according to configured display rules and delay. Shortcode buttons continue to work manually even when this is off.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[require_email]" value="1" <?php checked( ! empty( $g['require_email'] ) ); ?> />
 			<div>
-				<strong>الزام وارد کردن ایمیل پیش از دریافت کد تخفیف</strong>
-				<span>توصیه می‌شود فعال بماند تا کد تخفیف به ایمیل خریدار مهمان متصل شده و از دریافت تکراری جلوگیری شود.</span>
+				<strong><?php esc_html_e( 'Require email address before issuing coupon', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'Recommended so coupons can be linked to the guest shopper email and duplicate claims can be blocked.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[collect_phone]" value="1" <?php checked( ! empty( $g['collect_phone'] ) ); ?> />
 			<div>
-				<strong>نمایش فیلد شماره موبایل</strong>
-				<span>در صورت نیاز می‌توانید شماره موبایل بازدیدکننده را همراه ایمیل دریافت کنید.</span>
+				<strong><?php esc_html_e( 'Show phone number field', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'Optionally collect the visitor phone number alongside email.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[phone_required]" value="1" <?php checked( ! empty( $g['phone_required'] ) ); ?> />
 			<div>
-				<strong>اجباری بودن شماره موبایل</strong>
-				<span>فقط زمانی اعمال می‌شود که گزینه نمایش شماره موبایل فعال باشد.</span>
+				<strong><?php esc_html_e( 'Make phone number required', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'Applies only when the phone number field is enabled above.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[show_privacy_check]" value="1" <?php checked( ! empty( $g['show_privacy_check'] ) ); ?> />
 			<div>
-				<strong>نمایش چک‌باکس تایید حریم خصوصی</strong>
-				<span>بازدیدکننده پیش از ثبت درخواست باید تیک پذیرش شرایط را فعال کند.</span>
+				<strong><?php esc_html_e( 'Show privacy consent checkbox', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'Visitors must check the consent box before submitting their claim.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 
 		<label class="scp-toggle-row">
 			<input type="checkbox" name="scp[track_statistics]" value="1" <?php checked( ! empty( $g['track_statistics'] ) ); ?> />
 			<div>
-				<strong>ثبت آمار نمایش، تعامل و تبدیل</strong>
-				<span>تنها شمارنده تجمیعی روزانه برای هر طراحی ذخیره می‌شود و اطلاعات اضافی کاربر ثبت نمی‌گردد.</span>
+				<strong><?php esc_html_e( 'Track impressions, interactions, and conversions', 'smart-coupon-popup' ); ?></strong>
+				<span><?php esc_html_e( 'Stores daily aggregate counters per design without collecting extra personal data.', 'smart-coupon-popup' ); ?></span>
 			</div>
 		</label>
 	</div>
 
 	<div class="scp-form-footer">
-		<button type="submit" class="scp-btn scp-btn--primary">ذخیره تنظیمات عمومی</button>
+		<button type="submit" class="scp-btn scp-btn--primary"><?php esc_html_e( 'Save General Settings', 'smart-coupon-popup' ); ?></button>
 	</div>
 </form>

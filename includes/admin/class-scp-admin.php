@@ -30,24 +30,41 @@ class SCP_Admin {
 		add_action( 'admin_post_scp_reset_settings', array( __CLASS__, 'handle_reset_settings' ) );
 		add_action( 'admin_post_scp_reset_visitors', array( __CLASS__, 'handle_reset_visitors' ) );
 		add_action( 'admin_post_scp_reset_appearance', array( __CLASS__, 'handle_reset_appearance' ) );
+		add_action( 'admin_post_scp_save_custom_font', array( __CLASS__, 'handle_save_custom_font' ) );
+		add_action( 'admin_post_scp_delete_custom_font', array( __CLASS__, 'handle_delete_custom_font' ) );
+		add_filter( 'plugin_action_links_' . SCP_PLUGIN_BASENAME, array( __CLASS__, 'add_plugin_action_links' ) );
 	}
 
 	/**
-	 * Return all nine navigation tabs in Persian.
+	 * Add quick Settings link on the WordPress Plugins screen.
+	 *
+	 * @param array<int, string> $links Existing plugin action links.
+	 * @return array<int, string>
+	 */
+	public static function add_plugin_action_links( $links ) {
+		$settings_url = admin_url( 'admin.php?page=' . self::MENU_SLUG );
+		$settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Settings', 'smart-coupon-popup' ) . '</a>';
+		array_unshift( $links, $settings_link );
+		return $links;
+	}
+
+	/**
+	 * Return all nine navigation tabs.
 	 *
 	 * @return array<string, string>
 	 */
 	public static function get_tabs() {
 		return array(
-			'dashboard'  => 'پیشخوان',
-			'general'    => 'تنظیمات عمومی',
-			'design'     => 'طراحی پاپ‌آپ',
-			'discount'   => 'پیکربندی تخفیف',
-			'coupon'     => 'تنظیمات کوپن',
-			'display'    => 'قوانین نمایش',
-			'claims'     => 'مشتریان و درخواست‌ها',
-			'statistics' => 'آمار و گزارش‌ها',
-			'advanced'   => 'تنظیمات پیشرفته',
+			'dashboard'  => __( 'Dashboard', 'smart-coupon-popup' ),
+			'general'    => __( 'General', 'smart-coupon-popup' ),
+			'design'     => __( 'Popup Design', 'smart-coupon-popup' ),
+			'fonts'      => __( 'Fonts', 'smart-coupon-popup' ),
+			'discount'   => __( 'Discount Setup', 'smart-coupon-popup' ),
+			'coupon'     => __( 'Coupon Limits', 'smart-coupon-popup' ),
+			'display'    => __( 'Display Rules', 'smart-coupon-popup' ),
+			'claims'     => __( 'Customers & Claims', 'smart-coupon-popup' ),
+			'statistics' => __( 'Statistics', 'smart-coupon-popup' ),
+			'advanced'   => __( 'Advanced', 'smart-coupon-popup' ),
 		);
 	}
 
@@ -58,8 +75,8 @@ class SCP_Admin {
 		$capability = current_user_can( 'manage_woocommerce' ) ? 'manage_woocommerce' : 'manage_options';
 
 		add_menu_page(
-			'پاپ‌آپ تخفیف هوشمند',
-			'پاپ‌آپ تخفیف',
+			__( 'Smart Coupon Popup', 'smart-coupon-popup' ),
+			__( 'Coupon Popup', 'smart-coupon-popup' ),
 			$capability,
 			self::MENU_SLUG,
 			array( __CLASS__, 'render_page' ),
@@ -81,29 +98,46 @@ class SCP_Admin {
 		wp_enqueue_style( 'scp-admin', SCP_PLUGIN_URL . 'assets/css/scp-admin.css', array(), SCP_VERSION );
 		wp_enqueue_style( 'scp-frontend-preview', SCP_PLUGIN_URL . 'assets/css/scp-frontend.css', array(), SCP_VERSION );
 
-		$admin_font_css = SCP_Fonts::build_font_face_css( 'irsansx', array( 400, 500, 700 ) );
+		$settings       = SCP_Settings::get_all();
+		$admin_font     = isset( $settings['fonts']['admin_font_family'] ) ? $settings['fonts']['admin_font_family'] : 'default';
+		$admin_font_css = SCP_Fonts::build_admin_ui_css( $admin_font );
 		$preview_fonts  = SCP_Fonts::build_admin_preview_css();
 		wp_add_inline_style( 'scp-admin', $admin_font_css . "\n" . $preview_fonts );
+
+		$current_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'dashboard'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( 'fonts' === $current_tab && function_exists( 'wp_enqueue_media' ) ) {
+			wp_enqueue_media();
+		}
 
 		wp_enqueue_script( 'scp-frontend-preview', SCP_PLUGIN_URL . 'assets/js/scp-frontend.js', array(), SCP_VERSION, true );
 		wp_enqueue_script( 'scp-admin', SCP_PLUGIN_URL . 'assets/js/scp-admin.js', array( 'scp-frontend-preview' ), SCP_VERSION, true );
 
-		$settings = SCP_Settings::get_all();
 		wp_localize_script(
 			'scp-admin',
 			'SCPAdminConfig',
 			array(
-				'ajaxUrl'    => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
-				'nonce'      => wp_create_nonce( 'scp_admin_nonce' ),
-				'fonts'      => SCP_Fonts::get_families(),
-				'wheelSlices'=> SCP_Discount_Engine::get_wheel_slices( $settings ),
-				'strings'    => array(
-					'confirmRevoke'  => 'آیا از لغو این کد تخفیف اطمینان دارید؟ پس از لغو، امکان استفاده از این کد در فروشگاه وجود نخواهد داشت.',
-					'confirmReset'   => 'آیا مطمئن هستید که می‌خواهید تمام تنظیمات را به حالت پیش‌فرض بازگردانید؟',
-					'shortcodeCopied'=> 'کد کوتاه کپی شد',
-					'revoking'       => 'در حال لغو...',
-					'revoked'        => 'لغو شده',
-					'previewError'   => 'بارگذاری پیش‌نمایش ناموفق بود. لطفاً دوباره تلاش کنید.',
+				'ajaxUrl'     => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+				'nonce'       => wp_create_nonce( 'scp_admin_nonce' ),
+				'fonts'       => SCP_Fonts::get_families(),
+				'wheelSlices' => SCP_Discount_Engine::get_wheel_slices( $settings ),
+				'isPersian'   => SCP_Claim_Manager::is_persian_locale(),
+				'strings'     => array(
+					'confirmRevoke'        => __( 'Are you sure you want to revoke this coupon code? Once revoked, it can no longer be redeemed in your store.', 'smart-coupon-popup' ),
+					'confirmReset'         => __( 'Are you sure you want to reset all settings to their default values?', 'smart-coupon-popup' ),
+					'confirmVisitorsReset' => __( 'Are you sure you want to clear all visitor display-cooldown records? This will not affect customer coupon claims.', 'smart-coupon-popup' ),
+					'confirmAppearanceReset' => __( 'Reset popup appearance (colors, font, and dimensions) to defaults? Saved text content will be preserved.', 'smart-coupon-popup' ),
+					'confirmDeleteFont'    => __( 'Delete this custom font? Any active selector using it will fall back to the default font.', 'smart-coupon-popup' ),
+					'mediaTitle'           => __( 'Select or upload font file', 'smart-coupon-popup' ),
+					'mediaButton'          => __( 'Use this font file', 'smart-coupon-popup' ),
+					'shortcodeCopied'      => __( 'Shortcode copied', 'smart-coupon-popup' ),
+					'revoking'             => __( 'Revoking...', 'smart-coupon-popup' ),
+					'revokeLabel'          => __( 'Revoke', 'smart-coupon-popup' ),
+					'revokeError'          => __( 'Error revoking coupon.', 'smart-coupon-popup' ),
+					'revoked'              => __( 'Revoked', 'smart-coupon-popup' ),
+					'previewError'         => __( 'Failed to load preview. Please try again.', 'smart-coupon-popup' ),
+					'previewLoading'       => __( 'Preparing live preview...', 'smart-coupon-popup' ),
+					'previewPrefix'        => __( 'Preview:', 'smart-coupon-popup' ),
+					'copied'               => __( 'Copied', 'smart-coupon-popup' ),
 				),
 			)
 		);
@@ -114,7 +148,7 @@ class SCP_Admin {
 	 */
 	public static function render_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) && ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html( 'شما دسترسی لازم برای مشاهده این صفحه را ندارید.' ) );
+			wp_die( esc_html__( 'You do not have permission to view this page.', 'smart-coupon-popup' ) );
 		}
 
 		$tabs        = self::get_tabs();
@@ -123,41 +157,47 @@ class SCP_Admin {
 			$current_tab = 'dashboard';
 		}
 
-		$settings = SCP_Settings::get_all();
-		$notice   = isset( $_GET['scp_notice'] ) ? sanitize_key( wp_unslash( $_GET['scp_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$err_msg  = isset( $_GET['scp_error'] ) ? sanitize_text_field( wp_unslash( $_GET['scp_error'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$settings  = SCP_Settings::get_all();
+		$notice    = isset( $_GET['scp_notice'] ) ? sanitize_key( wp_unslash( $_GET['scp_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$err_msg   = isset( $_GET['scp_error'] ) ? sanitize_text_field( wp_unslash( $_GET['scp_error'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$dir       = is_rtl() ? 'rtl' : 'ltr';
+		$lang_attr = function_exists( 'get_bloginfo' ) ? get_bloginfo( 'language' ) : ( SCP_Claim_Manager::is_persian_locale() ? 'fa-IR' : 'en-US' );
 		?>
-		<div class="wrap scp-admin-wrap" dir="rtl" lang="fa">
+		<div class="wrap scp-admin-wrap" dir="<?php echo esc_attr( $dir ); ?>" lang="<?php echo esc_attr( $lang_attr ); ?>">
 			<header class="scp-admin-header">
 				<div class="scp-admin-header__title-group">
-					<h1>پاپ‌آپ تخفیف هوشمند ووکامرس</h1>
-					<p>مدیریت پاپ‌آپ‌های تعاملی، تولید کد تخفیف درصدی و پیگیری مشتریان مهمان</p>
+					<h1><?php esc_html_e( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup' ); ?></h1>
+					<p><?php esc_html_e( 'Manage interactive popups, percentage coupon generation, and guest customer claims', 'smart-coupon-popup' ); ?></p>
 				</div>
 				<div class="scp-admin-header__status">
 					<span class="scp-status-pill <?php echo ! empty( $settings['general']['enabled'] ) ? 'is-active' : 'is-paused'; ?>">
 						<span class="scp-status-dot" aria-hidden="true"></span>
-						<?php echo ! empty( $settings['general']['enabled'] ) ? 'کمپین فعال است' : 'کمپین متوقف است'; ?>
+						<?php echo ! empty( $settings['general']['enabled'] ) ? esc_html__( 'Campaign Active', 'smart-coupon-popup' ) : esc_html__( 'Campaign Paused', 'smart-coupon-popup' ); ?>
 					</span>
 				</div>
 			</header>
 
 			<?php if ( 'saved' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status">تنظیمات با موفقیت ذخیره شد.</div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Settings saved successfully.', 'smart-coupon-popup' ); ?></div>
 			<?php elseif ( 'cleaned' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status">پاکسازی دوره‌ای با موفقیت اجرا شد.</div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Scheduled cleanup completed successfully.', 'smart-coupon-popup' ); ?></div>
 			<?php elseif ( 'imported' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status">تنظیمات با موفقیت درون‌ریزی و اعمال شد.</div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Settings imported and applied successfully.', 'smart-coupon-popup' ); ?></div>
 			<?php elseif ( 'reset' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status">تمامی تنظیمات به مقادیر پیش‌فرض بازگردانی شد.</div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'All settings have been reset to defaults.', 'smart-coupon-popup' ); ?></div>
 			<?php elseif ( 'visitors_reset' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status">سوابق زمان انتظار نمایش بازدیدکنندگان با موفقیت بازنشانی شد.</div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Visitor display-cooldown records have been reset successfully.', 'smart-coupon-popup' ); ?></div>
 			<?php elseif ( 'appearance_reset' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status">تنظیمات ظاهری و استایل پاپ‌آپ با موفقیت به حالت پیش‌فرض بازگردانی شد (متن‌ها حفظ شدند).</div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Popup appearance reset to defaults (text content preserved).', 'smart-coupon-popup' ); ?></div>
+			<?php elseif ( 'font_saved' === $notice ) : ?>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Custom font saved successfully.', 'smart-coupon-popup' ); ?></div>
+			<?php elseif ( 'font_deleted' === $notice ) : ?>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Custom font deleted successfully.', 'smart-coupon-popup' ); ?></div>
 			<?php elseif ( '' !== $err_msg ) : ?>
 				<div class="scp-alert scp-alert--error" role="alert"><?php echo esc_html( $err_msg ); ?></div>
 			<?php endif; ?>
 
-			<nav class="scp-admin-nav" aria-label="بخش‌های مدیریت افزونه">
+			<nav class="scp-admin-nav" aria-label="<?php echo esc_attr__( 'Plugin management sections', 'smart-coupon-popup' ); ?>">
 				<?php foreach ( $tabs as $slug => $label ) : ?>
 					<?php
 					$url = add_query_arg(
@@ -184,6 +224,7 @@ class SCP_Admin {
 					'dashboard'  => 'dashboard.php',
 					'general'    => 'general.php',
 					'design'     => 'design.php',
+					'fonts'      => 'fonts.php',
 					'discount'   => 'discount.php',
 					'coupon'     => 'coupon.php',
 					'display'    => 'display-rules.php',
@@ -206,7 +247,7 @@ class SCP_Admin {
 	 */
 	public static function handle_save_settings() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html( 'شما مجوز ذخیره تنظیمات را ندارید.' ) );
+			wp_die( esc_html__( 'You do not have permission to save settings.', 'smart-coupon-popup' ) );
 		}
 		check_admin_referer( 'scp_save_settings_nonce' );
 
@@ -231,11 +272,25 @@ class SCP_Admin {
 	}
 
 	/**
-	 * Export filtered claims list to UTF-8 CSV with BOM for Persian Excel compatibility.
+	 * Neutralize potential CSV formula injection for spreadsheet applications.
+	 *
+	 * @param mixed $value Cell value.
+	 * @return string
+	 */
+	private static function escape_csv_cell( $value ) {
+		$str = (string) $value;
+		if ( '' !== $str && in_array( $str[0], array( '=', '+', '-', '@', "\t", "\r" ), true ) ) {
+			return "'" . $str;
+		}
+		return $str;
+	}
+
+	/**
+	 * Export filtered claims list to UTF-8 CSV with BOM for Excel compatibility.
 	 */
 	public static function handle_export_csv() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
 		}
 		check_admin_referer( 'scp_export_csv_nonce' );
 
@@ -257,9 +312,24 @@ class SCP_Admin {
 		header( 'Content-Disposition: attachment; filename="scp-claims-' . gmdate( 'Y-m-d' ) . '.csv"' );
 
 		$output = fopen( 'php://output', 'w' );
-		// UTF-8 BOM so Excel opens Persian headers cleanly.
+		// UTF-8 BOM so Excel opens non-ASCII headers cleanly.
 		fwrite( $output, "\xEF\xBB\xBF" );
-		fputcsv( $output, array( 'شناسه', 'ایمیل مشتری', 'موبایل', 'کد تخفیف', 'درصد تخفیف', 'طراحی پاپ‌آپ', 'وضعیت', 'استفاده‌شده', 'شماره سفارش', 'تاریخ ایجاد', 'تاریخ انقضا' ) );
+		fputcsv(
+			$output,
+			array(
+				__( 'ID', 'smart-coupon-popup' ),
+				__( 'Customer Email', 'smart-coupon-popup' ),
+				__( 'Phone', 'smart-coupon-popup' ),
+				__( 'Coupon Code', 'smart-coupon-popup' ),
+				__( 'Discount %', 'smart-coupon-popup' ),
+				__( 'Popup Design', 'smart-coupon-popup' ),
+				__( 'Status', 'smart-coupon-popup' ),
+				__( 'Used', 'smart-coupon-popup' ),
+				__( 'Order ID', 'smart-coupon-popup' ),
+				__( 'Created At', 'smart-coupon-popup' ),
+				__( 'Expires At', 'smart-coupon-popup' ),
+			)
+		);
 
 		foreach ( $result['items'] as $row ) {
 			$design_name = isset( $designs[ $row->popup_design ]['name'] ) ? $designs[ $row->popup_design ]['name'] : $row->popup_design;
@@ -267,13 +337,13 @@ class SCP_Admin {
 				$output,
 				array(
 					$row->id,
-					$row->email,
-					$row->phone,
-					$row->coupon_code,
+					self::escape_csv_cell( $row->email ),
+					self::escape_csv_cell( $row->phone ),
+					self::escape_csv_cell( $row->coupon_code ),
 					$row->discount_percent . '%',
-					$design_name,
+					self::escape_csv_cell( $design_name ),
 					self::translate_status( $row->status ),
-					(int) $row->is_used === 1 ? 'بله' : 'خیر',
+					(int) $row->is_used === 1 ? __( 'Yes', 'smart-coupon-popup' ) : __( 'No', 'smart-coupon-popup' ),
 					$row->order_id ? $row->order_id : '',
 					$row->created_at,
 					(string) $row->expires_at,
@@ -290,7 +360,7 @@ class SCP_Admin {
 	 */
 	public static function handle_manual_cleanup() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
 		}
 		check_admin_referer( 'scp_manual_cleanup_nonce' );
 
@@ -314,7 +384,7 @@ class SCP_Admin {
 	 */
 	public static function handle_export_settings() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
 		}
 		check_admin_referer( 'scp_export_settings_nonce' );
 
@@ -330,7 +400,7 @@ class SCP_Admin {
 	 */
 	public static function handle_import_settings() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
 		}
 		check_admin_referer( 'scp_import_settings_nonce' );
 
@@ -343,7 +413,7 @@ class SCP_Admin {
 					array(
 						'page'      => self::MENU_SLUG,
 						'tab'       => 'advanced',
-						'scp_error' => 'فایل یا متن JSON واردشده معتبر نیست.',
+						'scp_error' => __( 'The imported JSON text is invalid.', 'smart-coupon-popup' ),
 					),
 					admin_url( 'admin.php' )
 				)
@@ -351,7 +421,7 @@ class SCP_Admin {
 			exit;
 		}
 
-		foreach ( array( 'general', 'design', 'discount', 'coupon', 'display', 'advanced' ) as $sec ) {
+		foreach ( array( 'general', 'design', 'fonts', 'discount', 'coupon', 'display', 'advanced' ) as $sec ) {
 			if ( isset( $decoded[ $sec ] ) && is_array( $decoded[ $sec ] ) ) {
 				SCP_Settings::sanitize_section( $sec, $decoded[ $sec ] );
 			}
@@ -375,7 +445,7 @@ class SCP_Admin {
 	 */
 	public static function handle_reset_settings() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
 		}
 		check_admin_referer( 'scp_reset_settings_nonce' );
 
@@ -399,7 +469,7 @@ class SCP_Admin {
 	 */
 	public static function handle_reset_visitors() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
 		}
 		check_admin_referer( 'scp_reset_visitors_nonce' );
 
@@ -423,7 +493,7 @@ class SCP_Admin {
 	 */
 	public static function handle_reset_appearance() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html( 'دسترسی غیرمجاز.' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
 		}
 		check_admin_referer( 'scp_reset_appearance_nonce' );
 
@@ -453,17 +523,69 @@ class SCP_Admin {
 	}
 
 	/**
-	 * Translate internal claim status slug to Persian label.
+	 * Handle saving a new or edited custom font family.
+	 */
+	public static function handle_save_custom_font() {
+		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+		}
+		check_admin_referer( 'scp_save_custom_font_nonce' );
+
+		$raw    = isset( $_POST['scp_font'] ) && is_array( $_POST['scp_font'] ) ? $_POST['scp_font'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$result = SCP_Settings::save_custom_font( $raw );
+
+		$redirect_args = array(
+			'page' => self::MENU_SLUG,
+			'tab'  => 'fonts',
+		);
+
+		if ( is_wp_error( $result ) ) {
+			$redirect_args['scp_error'] = $result->get_error_message();
+		} else {
+			$redirect_args['scp_notice'] = 'font_saved';
+		}
+
+		wp_safe_redirect( add_query_arg( $redirect_args, admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+	/**
+	 * Handle deleting a custom font family.
+	 */
+	public static function handle_delete_custom_font() {
+		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+		}
+		check_admin_referer( 'scp_delete_custom_font_nonce' );
+
+		$font_id = isset( $_POST['font_id'] ) ? sanitize_key( wp_unslash( $_POST['font_id'] ) ) : '';
+		SCP_Settings::delete_custom_font( $font_id );
+
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'       => self::MENU_SLUG,
+					'tab'        => 'fonts',
+					'scp_notice' => 'font_deleted',
+				),
+				admin_url( 'admin.php' )
+			)
+		);
+		exit;
+	}
+
+	/**
+	 * Translate internal claim status slug to localized label.
 	 *
 	 * @param string $status Status slug.
 	 * @return string
 	 */
 	public static function translate_status( $status ) {
 		$map = array(
-			'active'  => 'فعال',
-			'used'    => 'استفاده‌شده',
-			'expired' => 'منقضی‌شده',
-			'revoked' => 'لغوشده',
+			'active'  => __( 'Active', 'smart-coupon-popup' ),
+			'used'    => __( 'Used', 'smart-coupon-popup' ),
+			'expired' => __( 'Expired', 'smart-coupon-popup' ),
+			'revoked' => __( 'Revoked', 'smart-coupon-popup' ),
 		);
 		return isset( $map[ $status ] ) ? $map[ $status ] : $status;
 	}

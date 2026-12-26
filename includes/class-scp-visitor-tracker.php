@@ -24,6 +24,18 @@ class SCP_Visitor_Tracker {
 	const USER_META_PAGES       = '_scp_page_displayed_map';
 
 	/**
+	 * Return current UTC Unix timestamp (compatible with standalone CLI tests).
+	 *
+	 * @return int
+	 */
+	public static function now() {
+		if ( defined( 'SCP_TESTING' ) && SCP_TESTING && isset( $GLOBALS['scp_test_now'] ) ) {
+			return (int) $GLOBALS['scp_test_now'];
+		}
+		return time();
+	}
+
+	/**
 	 * Resolve existing visitor token from cookie or request without regenerating on every page load.
 	 *
 	 * @param string $fallback_token Optional client-supplied token.
@@ -135,7 +147,7 @@ class SCP_Visitor_Tracker {
 		// 3. Check lightweight first-party fallback cookie (useful if DB insert failed or user just logged out).
 		if ( $global_scope && isset( $_COOKIE[ self::COOKIE_LAST_DISPLAYED ] ) ) {
 			$cookie_ts = (int) sanitize_text_field( wp_unslash( $_COOKIE[ self::COOKIE_LAST_DISPLAYED ] ) );
-			if ( $cookie_ts > 0 && $cookie_ts <= time() + 60 ) {
+			if ( $cookie_ts > 0 && $cookie_ts <= self::now() + 60 ) {
 				$timestamps[] = $cookie_ts;
 			}
 		}
@@ -166,7 +178,7 @@ class SCP_Visitor_Tracker {
 			return false;
 		}
 
-		$now_ts = current_time( 'timestamp' );
+		$now_ts = self::now();
 		return ( $now_ts - $last_ts ) < ( $cooldown_hours * HOUR_IN_SECONDS );
 	}
 
@@ -182,7 +194,7 @@ class SCP_Visitor_Tracker {
 	public static function record_display( $fallback_token = '', $page_key = '' ) {
 		global $wpdb;
 
-		$now_ts   = current_time( 'timestamp' );
+		$now_ts   = self::now();
 		$now_sql  = current_time( 'mysql' );
 		$user_id  = function_exists( 'get_current_user_id' ) ? (int) get_current_user_id() : 0;
 		$identity = self::get_visitor_identity( $fallback_token, true );
@@ -273,7 +285,7 @@ class SCP_Visitor_Tracker {
 		$wpdb->update(
 			SCP_Database::visitors_table(),
 			array(
-				'last_dismissed_at' => current_time( 'timestamp' ),
+				'last_dismissed_at' => self::now(),
 				'updated_at'        => current_time( 'mysql' ),
 			),
 			array( 'id' => (int) $existing->id ),
@@ -300,7 +312,7 @@ class SCP_Visitor_Tracker {
 		$wpdb->update(
 			SCP_Database::visitors_table(),
 			array(
-				'last_claimed_at' => current_time( 'timestamp' ),
+				'last_claimed_at' => self::now(),
 				'updated_at'      => current_time( 'mysql' ),
 			),
 			array( 'id' => (int) $existing->id ),
@@ -318,7 +330,7 @@ class SCP_Visitor_Tracker {
 		global $wpdb;
 		$table          = SCP_Database::visitors_table();
 		$cooldown_hours = max( 1, (int) SCP_Settings::get( 'display', 'cooldown_hours', 24 ) );
-		$cutoff         = current_time( 'timestamp' ) - ( $cooldown_hours * HOUR_IN_SECONDS );
+		$cutoff         = self::now() - ( $cooldown_hours * HOUR_IN_SECONDS );
 
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
@@ -354,7 +366,7 @@ class SCP_Visitor_Tracker {
 			delete_metadata( 'user', 0, self::USER_META_PAGES, '', true );
 		}
 
-		update_option( 'scp_display_reset_at', current_time( 'timestamp' ) );
+		update_option( 'scp_display_reset_at', self::now() );
 		return $count;
 	}
 

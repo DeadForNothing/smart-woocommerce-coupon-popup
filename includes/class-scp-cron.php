@@ -53,7 +53,7 @@ class SCP_Cron {
 		// Optional automated cleanup of expired and unused coupons only.
 		if ( ! empty( $adv['auto_cleanup_expired'] ) ) {
 			$grace_days  = max( 0, (int) $adv['cleanup_grace_days'] );
-			$cutoff_date = gmdate( 'Y-m-d H:i:s', current_time( 'timestamp' ) - ( $grace_days * DAY_IN_SECONDS ) );
+			$cutoff_date = wp_date( 'Y-m-d H:i:s', SCP_Visitor_Tracker::now() - ( $grace_days * DAY_IN_SECONDS ) );
 			$table       = SCP_Database::claims_table();
 
 			$rows = $wpdb->get_results(
@@ -91,7 +91,7 @@ class SCP_Cron {
 
 		// Prune old aggregated event stats according to retention setting.
 		$retention_days = max( 7, (int) $adv['stats_retention_days'] );
-		$stats_cutoff   = gmdate( 'Y-m-d', current_time( 'timestamp' ) - ( $retention_days * DAY_IN_SECONDS ) );
+		$stats_cutoff   = wp_date( 'Y-m-d', SCP_Visitor_Tracker::now() - ( $retention_days * DAY_IN_SECONDS ) );
 		$events_table   = SCP_Database::events_table();
 
 		$wpdb->query(

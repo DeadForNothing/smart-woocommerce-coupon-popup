@@ -34,5 +34,11 @@ $wpdb->query( "DROP TABLE IF EXISTS {$visitors_table}" );
 delete_option( 'scp_settings' );
 delete_option( 'scp_db_version' );
 delete_option( 'scp_last_cleanup' );
+delete_option( 'scp_display_reset_at' );
+
+if ( function_exists( 'delete_metadata' ) ) {
+	delete_metadata( 'user', 0, '_scp_last_displayed_at', '', true );
+	delete_metadata( 'user', 0, '_scp_page_displayed_map', '', true );
+}
 
 wp_clear_scheduled_hook( 'scp_hourly_maintenance' );

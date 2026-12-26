@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin View: Dashboard (پیشخوان)
+ * Admin View: Dashboard
  *
  * @package SmartCouponPopup
  */
@@ -14,80 +14,113 @@ $recent_claims = SCP_Database::query_claims( array( 'per_page' => 8, 'page' => 1
 $designs       = SCP_Settings::get_designs();
 $popular_label = ( ! empty( $stats['popular_design'] ) && isset( $designs[ $stats['popular_design'] ] ) )
 	? $designs[ $stats['popular_design'] ]['name']
-	: 'هنوز ثبت نشده';
+	: __( 'Not recorded yet', 'smart-coupon-popup' );
+$pct_sym       = SCP_Claim_Manager::is_persian_locale() ? '٪' : '%';
 ?>
 <section class="scp-panel-section">
 	<div class="scp-section-head">
 		<div>
-			<h2>نمای کلی عملکرد کمپین تخفیف</h2>
-			<p>تمامی شاخص‌ها مستقیماً از پایگاه داده و سفارش‌های واقعی ووکامرس محاسبه می‌شوند.</p>
+			<h2><?php esc_html_e( 'Campaign Performance Overview', 'smart-coupon-popup' ); ?></h2>
+			<p><?php esc_html_e( 'All metrics are calculated directly from the database and real WooCommerce orders.', 'smart-coupon-popup' ); ?></p>
 		</div>
 		<div class="scp-section-actions">
 			<a class="scp-btn scp-btn--secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=' . SCP_Admin::MENU_SLUG . '&tab=design' ) ); ?>">
-				طراحی و پیش‌نمایش پاپ‌آپ
+				<?php esc_html_e( 'Design & Preview Popup', 'smart-coupon-popup' ); ?>
 			</a>
 			<a class="scp-btn scp-btn--primary" href="<?php echo esc_url( admin_url( 'admin.php?page=' . SCP_Admin::MENU_SLUG . '&tab=claims' ) ); ?>">
-				مدیریت مشتریان
+				<?php esc_html_e( 'Manage Customers', 'smart-coupon-popup' ); ?>
 			</a>
 		</div>
 	</div>
 
 	<div class="scp-kpi-grid">
 		<article class="scp-kpi-card scp-kpi-card--featured">
-			<span class="scp-kpi-card__label">کل کدهای تولید و دریافت‌شده</span>
-			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::to_persian_digits( number_format_i18n( $stats['total_generated'] ) ) ); ?></strong>
-			<span class="scp-kpi-card__sub">نرخ تبدیل ۳۰ روزه: <?php echo esc_html( SCP_Claim_Manager::to_persian_digits( $stats['conversion_rate'] ) ); ?>٪</span>
+			<span class="scp-kpi-card__label"><?php esc_html_e( 'Total Coupons Issued', 'smart-coupon-popup' ); ?></span>
+			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::localize_digits( number_format_i18n( $stats['total_generated'] ) ) ); ?></strong>
+			<span class="scp-kpi-card__sub">
+				<?php
+				printf(
+					/* translators: %s: conversion rate value */
+					esc_html__( '30-day conversion rate: %s', 'smart-coupon-popup' ),
+					esc_html( SCP_Claim_Manager::localize_digits( $stats['conversion_rate'] ) . $pct_sym )
+				);
+				?>
+			</span>
 		</article>
 
 		<article class="scp-kpi-card">
-			<span class="scp-kpi-card__label">کوپن‌های استفاده‌شده در سفارش‌ها</span>
-			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::to_persian_digits( number_format_i18n( $stats['used_coupons'] ) ) ); ?></strong>
-			<span class="scp-kpi-card__sub">نرخ مصرف: <?php echo esc_html( SCP_Claim_Manager::to_persian_digits( $stats['usage_rate'] ) ); ?>٪</span>
+			<span class="scp-kpi-card__label"><?php esc_html_e( 'Coupons Used in Orders', 'smart-coupon-popup' ); ?></span>
+			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::localize_digits( number_format_i18n( $stats['used_coupons'] ) ) ); ?></strong>
+			<span class="scp-kpi-card__sub">
+				<?php
+				printf(
+					/* translators: %s: usage rate value */
+					esc_html__( 'Redemption rate: %s', 'smart-coupon-popup' ),
+					esc_html( SCP_Claim_Manager::localize_digits( $stats['usage_rate'] ) . $pct_sym )
+				);
+				?>
+			</span>
 		</article>
 
 		<article class="scp-kpi-card">
-			<span class="scp-kpi-card__label">کوپن‌های فعال (استفاده‌نشده)</span>
-			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::to_persian_digits( number_format_i18n( $stats['unused_coupons'] ) ) ); ?></strong>
-			<span class="scp-kpi-card__sub">منقضی‌شده: <?php echo esc_html( SCP_Claim_Manager::to_persian_digits( number_format_i18n( $stats['expired_coupons'] ) ) ); ?></span>
+			<span class="scp-kpi-card__label"><?php esc_html_e( 'Active Coupons (Unused)', 'smart-coupon-popup' ); ?></span>
+			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::localize_digits( number_format_i18n( $stats['unused_coupons'] ) ) ); ?></strong>
+			<span class="scp-kpi-card__sub">
+				<?php
+				printf(
+					/* translators: %s: expired coupons count */
+					esc_html__( 'Expired: %s', 'smart-coupon-popup' ),
+					esc_html( SCP_Claim_Manager::localize_digits( number_format_i18n( $stats['expired_coupons'] ) ) )
+				);
+				?>
+			</span>
 		</article>
 
 		<article class="scp-kpi-card">
-			<span class="scp-kpi-card__label">مجموع درصد تخفیف توزیع‌شده</span>
-			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::to_persian_digits( (string) $stats['total_discount_percent'] ) ); ?>٪</strong>
-			<span class="scp-kpi-card__sub">میانگین هر کد: <?php echo esc_html( SCP_Claim_Manager::to_persian_digits( (string) $stats['avg_discount_percent'] ) ); ?>٪</span>
+			<span class="scp-kpi-card__label"><?php esc_html_e( 'Total Discount % Distributed', 'smart-coupon-popup' ); ?></span>
+			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::localize_digits( (string) $stats['total_discount_percent'] ) . $pct_sym ); ?></strong>
+			<span class="scp-kpi-card__sub">
+				<?php
+				printf(
+					/* translators: %s: average discount percentage */
+					esc_html__( 'Average per code: %s', 'smart-coupon-popup' ),
+					esc_html( SCP_Claim_Manager::localize_digits( (string) $stats['avg_discount_percent'] ) . $pct_sym )
+				);
+				?>
+			</span>
 		</article>
 	</div>
 
 	<div class="scp-two-col-grid">
 		<div class="scp-card">
 			<div class="scp-card__head">
-				<h3>آخرین درخواست‌های کد تخفیف</h3>
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . SCP_Admin::MENU_SLUG . '&tab=claims' ) ); ?>">مشاهده همه</a>
+				<h3><?php esc_html_e( 'Recent Coupon Claims', 'smart-coupon-popup' ); ?></h3>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . SCP_Admin::MENU_SLUG . '&tab=claims' ) ); ?>"><?php esc_html_e( 'View All', 'smart-coupon-popup' ); ?></a>
 			</div>
 
 			<?php if ( empty( $recent_claims['items'] ) ) : ?>
 				<div class="scp-empty-state">
-					<p>هنوز هیچ درخواستی از سوی بازدیدکنندگان ثبت نشده است.</p>
-					<span>پس از فعال‌سازی پاپ‌آپ یا درج کد کوتاه در صفحات سایت، کدهای صادرشده در این جدول نمایش داده می‌شوند.</span>
+					<p><?php esc_html_e( 'No claims have been submitted by visitors yet.', 'smart-coupon-popup' ); ?></p>
+					<span><?php esc_html_e( 'Once the popup is enabled or the shortcode is placed on a page, issued codes will appear here.', 'smart-coupon-popup' ); ?></span>
 				</div>
 			<?php else : ?>
 				<div class="scp-table-wrap">
 					<table class="scp-table">
 						<thead>
 							<tr>
-								<th>ایمیل مشتری</th>
-								<th>کد کوپن</th>
-								<th>تخفیف</th>
-								<th>وضعیت</th>
-								<th>تاریخ ثبت</th>
+								<th><?php esc_html_e( 'Customer Email', 'smart-coupon-popup' ); ?></th>
+								<th><?php esc_html_e( 'Coupon Code', 'smart-coupon-popup' ); ?></th>
+								<th><?php esc_html_e( 'Discount', 'smart-coupon-popup' ); ?></th>
+								<th><?php esc_html_e( 'Status', 'smart-coupon-popup' ); ?></th>
+								<th><?php esc_html_e( 'Created At', 'smart-coupon-popup' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
 							<?php foreach ( $recent_claims['items'] as $row ) : ?>
 								<tr>
-									<td dir="ltr"><?php echo esc_html( $row->email ? $row->email : 'مهمان بدون ایمیل' ); ?></td>
+									<td dir="ltr"><?php echo esc_html( $row->email ? $row->email : __( 'Guest (no email)', 'smart-coupon-popup' ) ); ?></td>
 									<td><code dir="ltr"><?php echo esc_html( $row->coupon_code ); ?></code></td>
-									<td><?php echo esc_html( SCP_Claim_Manager::to_persian_digits( (int) $row->discount_percent ) ); ?>٪</td>
+									<td><?php echo esc_html( SCP_Claim_Manager::localize_digits( (int) $row->discount_percent ) . $pct_sym ); ?></td>
 									<td>
 										<span class="scp-badge scp-badge--<?php echo esc_attr( $row->status ); ?>">
 											<?php echo esc_html( SCP_Admin::translate_status( $row->status ) ); ?>
@@ -104,32 +137,36 @@ $popular_label = ( ! empty( $stats['popular_design'] ) && isset( $designs[ $stat
 
 		<div class="scp-card">
 			<div class="scp-card__head">
-				<h3>خلاصه وضعیت طراحی و کد کوتاه</h3>
+				<h3><?php esc_html_e( 'Design & Shortcode Summary', 'smart-coupon-popup' ); ?></h3>
 			</div>
 			<dl class="scp-summary-list">
 				<div>
-					<dt>طراحی فعال کنونی</dt>
+					<dt><?php esc_html_e( 'Active design', 'smart-coupon-popup' ); ?></dt>
 					<dd><?php echo esc_html( $designs[ $settings['design']['active_design'] ]['name'] ); ?></dd>
 				</div>
 				<div>
-					<dt>محبوب‌ترین طراحی بر اساس دریافت</dt>
+					<dt><?php esc_html_e( 'Top design by claims', 'smart-coupon-popup' ); ?></dt>
 					<dd><?php echo esc_html( $popular_label ); ?></dd>
 				</div>
 				<div>
-					<dt>حالت نمایش رنگ</dt>
+					<dt><?php esc_html_e( 'Color mode', 'smart-coupon-popup' ); ?></dt>
 					<dd>
 						<?php
-						$theme_labels = array( 'light' => 'روشن', 'dark' => 'تاریک', 'auto' => 'خودکار (بر اساس سیستم کاربر)' );
+						$theme_labels = array(
+							'light' => __( 'Light', 'smart-coupon-popup' ),
+							'dark'  => __( 'Dark', 'smart-coupon-popup' ),
+							'auto'  => __( 'Auto (system preference)', 'smart-coupon-popup' ),
+						);
 						echo esc_html( $theme_labels[ $settings['design']['theme_mode'] ] );
 						?>
 					</dd>
 				</div>
 				<div>
-					<dt>کد کوتاه آماده استفاده</dt>
+					<dt><?php esc_html_e( 'Ready-to-use shortcode', 'smart-coupon-popup' ); ?></dt>
 					<dd>
 						<div class="scp-inline-copy">
 							<code dir="ltr">[smart_coupon_popup]</code>
-							<button type="button" class="scp-btn scp-btn--sm scp-btn--secondary" data-scp-copy-text="[smart_coupon_popup]">کپی</button>
+							<button type="button" class="scp-btn scp-btn--sm scp-btn--secondary" data-scp-copy-text="[smart_coupon_popup]"><?php esc_html_e( 'Copy', 'smart-coupon-popup' ); ?></button>
 						</div>
 					</dd>
 				</div>

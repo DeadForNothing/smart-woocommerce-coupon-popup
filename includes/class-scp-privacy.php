@@ -30,7 +30,7 @@ class SCP_Privacy {
 	 */
 	public static function register_exporter( $exporters ) {
 		$exporters['smart-coupon-popup'] = array(
-			'exporter_friendly_name' => 'پاپ‌آپ تخفیف هوشمند ووکامرس',
+			'exporter_friendly_name' => __( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup' ),
 			'callback'               => array( __CLASS__, 'export_personal_data' ),
 		);
 		return $exporters;
@@ -44,7 +44,7 @@ class SCP_Privacy {
 	 */
 	public static function register_eraser( $erasers ) {
 		$erasers['smart-coupon-popup'] = array(
-			'eraser_friendly_name' => 'پاپ‌آپ تخفیف هوشمند ووکامرس',
+			'eraser_friendly_name' => __( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup' ),
 			'callback'             => array( __CLASS__, 'erase_personal_data' ),
 		);
 		return $erasers;
@@ -64,16 +64,16 @@ class SCP_Privacy {
 		foreach ( $claims as $claim ) {
 			$export_items[] = array(
 				'group_id'    => 'scp-coupon-claims',
-				'group_label' => 'سوابق دریافت کد تخفیف',
+				'group_label' => __( 'Discount Coupon Claims', 'smart-coupon-popup' ),
 				'item_id'     => 'scp-claim-' . $claim->id,
 				'data'        => array(
-					array( 'name' => 'ایمیل', 'value' => $claim->email ),
-					array( 'name' => 'تلفن', 'value' => $claim->phone ),
-					array( 'name' => 'کد تخفیف', 'value' => $claim->coupon_code ),
-					array( 'name' => 'درصد تخفیف', 'value' => $claim->discount_percent . '%' ),
-					array( 'name' => 'تاریخ دریافت', 'value' => $claim->created_at ),
-					array( 'name' => 'تاریخ انقضا', 'value' => (string) $claim->expires_at ),
-					array( 'name' => 'وضعیت', 'value' => $claim->status ),
+					array( 'name' => __( 'Email', 'smart-coupon-popup' ), 'value' => $claim->email ),
+					array( 'name' => __( 'Phone', 'smart-coupon-popup' ), 'value' => $claim->phone ),
+					array( 'name' => __( 'Coupon Code', 'smart-coupon-popup' ), 'value' => $claim->coupon_code ),
+					array( 'name' => __( 'Discount Percentage', 'smart-coupon-popup' ), 'value' => $claim->discount_percent . '%' ),
+					array( 'name' => __( 'Claimed At', 'smart-coupon-popup' ), 'value' => $claim->created_at ),
+					array( 'name' => __( 'Expires At', 'smart-coupon-popup' ), 'value' => (string) $claim->expires_at ),
+					array( 'name' => __( 'Status', 'smart-coupon-popup' ), 'value' => $claim->status ),
 				),
 			);
 		}

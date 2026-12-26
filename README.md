@@ -1,334 +1,215 @@
-# پاپ‌آپ تخفیف هوشمند ووکامرس (`smart-coupon-popup`)
+# Smart Coupon Popup for WooCommerce
 
-افزونه مستقل وردپرس و ووکامرس برای نمایش پاپ‌آپ‌های تعاملی تخفیف و تولید خودکار کوپن‌های درصدی تصادفی واقعی در ووکامرس، همراه با کنترل مستقل محدودیت‌های کوپن، مدیریت هوشمند زمان انتظار نمایش (Cooldown) برای مهمانان و کاربران واردشده، هشت طراحی تعاملی متمایز، سیستم سفارشی‌سازی جامع ظاهر و متن، پنج فونت فارسی محلی و پنل مدیریت تمام‌فارسی (RTL).
+[![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759B?logo=wordpress&logoColor=white)](https://wordpress.org/)
+[![WooCommerce](https://img.shields.io/badge/WooCommerce-7.0%E2%80%939.6-96588A?logo=woocommerce&logoColor=white)](https://woocommerce.com/)
+[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![License](https://img.shields.io/badge/License-GPL--2.0--or--later-green.svg)](LICENSE)
+[![i18n](https://img.shields.io/badge/i18n-EN%20%7C%20FA%20(RTL)-0A7E8C)](languages/)
 
----
+**Smart Coupon Popup for WooCommerce** is an interactive discount popup plugin that issues **real WooCommerce percentage coupons** (`WC_Coupon`) — with **8 game-style designs**, **independent email & usage restrictions**, **smart hourly cooldown tracking**, **full English (LTR) + Persian (RTL) localization**, and **HPOS compatibility**.
 
-## ۱. معرفی پروژه (Project Overview)
-
-این افزونه با هدف افزایش تعامل بازدیدکنندگان و تبدیل خریداران مهمان بدون نیاز به ثبت‌نام در سایت طراحی شده است. در بسیاری از فروشگاه‌های ووکامرس، مدیران به جای نمایش کدهای عمومی تکراری، نیاز به صدور کدهای تخفیف یکتا، زمان‌دار و کنترل‌شده دارند تا از سوءاستفاده جلوگیری شود و هم‌زمان تجربه کاربری مزاحم برای بازدیدکنندگان ایجاد نشود.
-
-**مسائل اصلی که این افزونه حل می‌کند:**
-- تولید کوپن‌های درصدی واقعی از طریق API بومی ووکامرس (`WC_Coupon`) به جای تخفیف‌های نمایشی جاوااسکریپت.
-- پشتیبانی کامل از خرید مهمان (Guest Checkout) با امکان اتصال کوپن به ایمیل خریدار در تسویه‌حساب.
-- تفکیک کامل میان **تنظیمات دریافت ایمیل**، **محدودیت ایمیل روی کوپن**، **جلوگیری از دریافت تکراری** و **تعداد دفعات مجاز استفاده کوپن**.
-- جلوگیری از نمایش مزاحم و تکراری پاپ‌آپ در پیمایش صفحات یا تازه‌سازی صفحه با ثبت دقیق زمان دیده شدن پاپ‌آپ (`Cooldown`).
-- ارائه آمار واقعی نمایش، تعامل، نرخ تبدیل، مصرف کوپن در سفارش‌ها و مدیریت کامل درخواست‌ها در پنل فارسی.
+> [مستندات فارسی (Persian Documentation)](README.fa.md)
 
 ---
 
-## ۲. امکانات (Features)
+## Features
 
-### هشت طراحی پاپ‌آپ تعاملی و متمایز
-هر هشت طراحی دارای چیدمان، منطق تعامل و انیمیشن اختصاصی در [class-scp-display-rules.php](includes/class-scp-display-rules.php)، [scp-frontend.css](assets/css/scp-frontend.css) و [scp-frontend.js](assets/js/scp-frontend.js) هستند:
-1. **گردونه شانس (`lucky_wheel`)**: گردونه SVG پویا بر اساس درصدهای مجاز یا بازه پیکربندی‌شده، چرخش نرم با شتاب کاهشی، توقف روی برش برنده و نمایش کد تخفیف.
-2. **کشف تخفیف مرموز (`mystery_reveal`)**: کارت مهروموم‌شده مینیمال با افکت بازگشایی و نمایش درصد و کد کوپن.
-3. **کارت خراشیدنی (`scratch_card`)**: لایه خراش HTML5 `<canvas>` با پشتیبانی از ماوس و لمس موبایل، تشخیص تکمیل خراش (بالای ۴۲٪) و دکمه دسترس‌پذیر صفحه‌کلید (`خراش خودکار کارت (دسترس‌پذیر)`).
-4. **جعبه هدیه اسرارآمیز (`gift_box`)**: جعبه هدیه روبان‌دار با انیمیشن باز شدن درب جعبه و نمایش نشان درصد تخفیف.
-5. **انتخاب هدیه دلخواه (`pick_gift`)**: نمایش سه کارت متمایز («کارت اول»، «کارت دوم»، «کارت سوم») برای انتخاب توسط بازدیدکننده و نمایش درصد تصادفی روی کارت برگزیده.
-6. **گاوصندوق اسرارآمیز (`mystery_vault`)**: درب گاوصندوق فلزی با قفل چرخشی و زبانه‌های قفل متحرک که با چرخش رمز باز شده و تخفیف درون محفظه را نمایان می‌کند.
-7. **پاکت شانس (`lucky_envelope`)**: سه پاکت هدیه رنگارنگ با درپوش متحرک و مهروموم اختصاصی که با انتخاب هر پاکت، کارت تخفیف از درون آن خارج می‌شود.
-8. **پازل تخفیف (`discount_puzzle`)**: پازل کاشی‌های ۲×۲ تعاملی با پشتیبانی از لمس و صفحه‌کلید (همراه با دکمه تکمیل خودکار دسترس‌پذیر) که پس از مرتب‌سازی قطعات ۱ تا ۴ کد تخفیف را صادر می‌کند.
+### 8 Interactive Popup Designs
+| Slug | Style | Highlights |
+| --- | --- | --- |
+| `lucky_wheel` | Lucky Wheel | Dynamic SVG slices from configured values/range, smooth spin, winning slice highlight |
+| `mystery_reveal` | Mystery Reveal | Sealed card with reveal animation showing discount & code |
+| `scratch_card` | Scratch Card | HTML5 `<canvas>` foil (mouse & touch) + accessible keyboard auto-scratch button |
+| `gift_box` | Mystery Gift Box | Ribboned gift box opening animation revealing percentage badge |
+| `pick_gift` | Pick a Gift | Three selectable gift cards with randomized percentage reveal |
+| `mystery_vault` | Mystery Vault | Metallic vault door with spinning dial unlock animation |
+| `lucky_envelope` | Lucky Envelope | Three sealed colorful envelopes revealing a discount voucher |
+| `discount_puzzle` | Discount Puzzle | Lightweight 2x2 tile swap puzzle + accessible keyboard auto-complete button |
 
-> تمام هشت طراحی در زبانه **طراحی پاپ‌آپ** دارای دکمه اختصاصی **«پیشنمایش پاپآپ»** هستند که پنجره واقعی فروشگاه را همراه با تغییرات ذخیره‌نشده و تغییر اندازه نمایشگر (دسکتاپ، تبلت، موبایل) بدون تولید کوپن یا ثبت محدودیت Cooldown نمایش می‌دهد.
+### Real WooCommerce Coupon Engine
+- Two mutually exclusive percentage selection modes:
+  - **Method A (`specific`)**: Random pick from an explicit list (e.g. `5, 10, 15, 20, 25`).
+  - **Method B (`range`)**: Random integer within `[min, max]` (e.g. `5%` to `30%`).
+- Cryptographically random unique codes (`random_int()`) with custom prefix, length (`4–20`), and format (`alphanumeric`, `alphabetic`, `numeric`).
+- Full native `WC_Coupon` options: expiry in `wp_timezone()`, minimum spend, individual use, exclude sale items, free shipping, product & category include/exclude lists.
+- **Maximum discount cap (`_scp_max_discount_amount`)** enforced on percentage coupons via `woocommerce_coupon_get_discount_amount`.
+- **Automatic order sync** for classic checkout, Store API / Block checkout, and order status transitions (HPOS-safe).
 
-### تولید و مصرف کوپن در ووکامرس
-- انتخاب درصد تخفیف تصادفی با دو روش انحصاری:
-  - **روش الف (`specific`)**: انتخاب تصادفی از فهرست مقادیر مشخص (مثلاً `5, 10, 15, 20, 25`).
-  - **روش ب (`range`)**: انتخاب عدد صحیح تصادفی در بازه حداقل تا حداکثر (مثلاً `5` تا `30` درصد).
-- تولید کد یکتا با پیشوند دلخواه، طول `4` تا `20` کاراکتر و فرمت قابل انتخاب (`alphanumeric`، `alphabetic` یا `numeric`) و بررسی تداخل کد پیش از ذخیره.
-- اعمال ویژگی‌های بومی `WC_Coupon`: نوع تخفیف درصدی (`percent`)، تاریخ انقضا بر اساس `wp_timezone()`، حداقل مبلغ سبد خرید (`minimum_amount`)، استفاده انفرادی (`individual_use`)، حذف کالاهای حراج (`exclude_sale_items`)، ارسال رایگان (`free_shipping`)، محدودیت محصولات و دسته‌بندی‌ها و مستثنیات.
-- **سقف مبلغ تخفیف (`_scp_max_discount_amount`)**: از آنجا که ووکامرس به صورت پیش‌فرض سقف ریالی/تومانی برای کوپن درصدی ندارد، افزونه از طریق فیلتر `woocommerce_coupon_get_discount_amount` سقف تخفیف را در محاسبه سبد خرید اعمال می‌کند.
-- **همگام‌سازی خودکار مصرف کوپن**: ثبت استفاده شدن کوپن و شماره سفارش در جدول `scp_claims` از طریق هوک‌های `woocommerce_checkout_order_processed`، `woocommerce_store_api_checkout_order_processed` و `woocommerce_order_status_changed`.
+### Independent Email & Claim Restrictions
+Every restriction operates independently:
+- `general.require_email` — Require or skip email collection before issuing a coupon.
+- `coupon.bind_to_email` — Lock each coupon to the claiming email (`email_restrictions`).
+- `coupon.one_per_email` — Server-side duplicate check using normalized email SHA-256 hash across browsers and devices.
+- `coupon.one_per_browser` — Optional cookie-backed browser claim limit.
+- `coupon.usage_limit` & `coupon.usage_limit_per_user` — Independent modes: **Unlimited (`0`)**, **Once (`1`)**, or **Custom**.
 
-### محدودیت‌های مستقل کوپن و ایمیل
-تمام محدودیت‌های زیر به صورت کاملاً مستقل از هم پیکربندی می‌شوند:
-- **الزام دریافت ایمیل (`general.require_email`)**: بله یا خیر. در حالت «خیر»، بازدیدکننده بدون وارد کردن ایمیل کد می‌گیرد و هیچ محدودیت ایمیلی روی کوپن ثبت نمی‌شود.
-- **محدودیت ایمیل روی کوپن (`coupon.bind_to_email`)**: در صورت فعال بودن و وجود ایمیل، آدرس ایمیل نرمال‌سازی‌شده در `email_restrictions` کوپن ذخیره شده و ووکامرس آن را در تسویه‌حساب کنترل می‌کند.
-- **جلوگیری از دریافت تکراری با یک ایمیل (`coupon.one_per_email`)**: بررسی سرورساید با `email_hash` روی تمام مرورگرها و دستگاه‌ها (مستقل از کوکی).
-- **جلوگیری بر اساس مرورگر (`coupon.one_per_browser`)**: کنترل تکمیلی مستقل با کوکی رمزنگاری‌شده.
-- **سقف استفاده کل کوپن (`usage_limit`)** و **سقف استفاده هر کاربر (`usage_limit_per_user`)**: هر دو از سه حالت **نامحدود (`0`)**، **۱ بار (`1`)** و **تعداد دلخواه (عدد صحیح مثبت)** پشتیبانی می‌کنند.
+### Smart Display Cooldown Scheduling
+- Tracks **actual visible display timestamps** per visitor (`wp_scp_visitors` + cookie + WP user meta sync for logged-in accounts) using UTC Unix timestamps so PHP and JS agree in every timezone.
+- Displaying or dismissing the popup never generates a coupon.
+- Claiming a coupon never bypasses an active display cooldown.
+- Global (`apply_cooldown_all_pages`) or per-page scope, plus optional cooldown enforcement on manual shortcode triggers (`shortcode_respect_cooldown`).
 
-### نمایش خودکار، Cooldown هوشمند و دکمه دستی
-- نمایش خودکار پاپ‌آپ با تاخیر قابل تنظیم برای مهمانان و کاربران واردشده.
-- زمان انتظار ساعتی (`cooldown_hours`) که از **زمان واقعی باز شدن و دیده شدن پاپ‌آپ** محاسبه می‌شود (نه نیمه‌شب یا زمان بارگذاری HTML).
-- تفکیک کامل وضعیت‌های نمایش، بستن پاپ‌آپ و دریافت کوپن: بستن پاپ‌آپ کوپن نمی‌سازد و دریافت کوپن نیز زمان انتظار نمایش را دور نمی‌زند.
-- پشتیبانی از اعمال سراسری روی تمام صفحات (`apply_cooldown_all_pages`) یا ردیابی بر اساس صفحه، به همراه گزینه اعمال یا عدم اعمال Cooldown روی دکمه دستی کد کوتاه (`shortcode_respect_cooldown`).
+### Appearance, Themes, Preview & i18n
+- **Light**, **Dark**, and **Auto** (`prefers-color-scheme`) modes.
+- Full global appearance customization: solid/gradient/image background, custom text/accent/backdrop colors & opacity, button styling & hover colors, radius, shadow, width, padding, spacing, typography, animation style/duration, and close button style/size.
+- Scoped button CSS isolation (`.scp-root .scp-modal-dialog button`) prevents theme style bleed.
+- Hierarchical global + per-design text overrides with automatic inheritance for empty fields.
+- Fullscreen responsive **Live Preview** overlay (Desktop, Tablet `768px`, Mobile `375px`) rendering unsaved form values with zero database or coupon side effects.
+- **Bilingual out of the box**: English source strings (`smart-coupon-popup`), complete `languages/smart-coupon-popup-fa_IR.po` & `.mo`, `languages/smart-coupon-popup.pot`, automatic LTR/RTL direction, and locale-aware digits (`20%` vs `۲۰٪`).
+- **Accessibility**: Focus trap, `Escape` close, `aria-live` announcements, `prefers-reduced-motion`, and keyboard-accessible alternatives for interactive widgets.
 
-### ظاهر، تم‌ها، ایزوله‌سازی استایل و فونت‌های محلی
-- سه حالت رنگ: **روشن (`light`)**، **تاریک (`dark`)** و **خودکار (`auto`)** هماهنگ با `prefers-color-scheme` سیستم کاربر، به علاوه کنترل جامع توکن‌های ظاهری سراسری (`design.appearance`): پس‌زمینه تک‌رنگ، گرادیانت خطی با زاویه دلخواه یا تصویر، رنگ‌های متن، رنگ پس‌زمینه و شفافیت لایه تیره، استایل دکمه‌های اصلی/ثانویه و حالت hover، شعاع گوشه، سایه، عرض، فاصله‌گذاری، اندازه فونت تیتر/بدنه، سبک و مدت انیمیشن، و استایل/اندازه دکمه بستن (`۴۴px` پیش‌فرض).
-- ایزوله‌سازی CSS دکمه‌ها درون `.scp-root .scp-modal-dialog button` برای جلوگیری از تداخل استایل‌های قالب وردپرس و ارائه دکمه **«بازگردانی ظاهر پیش‌فرض»** بدون از بین رفتن متون ذخیره‌شده.
-- مدیریت سلسله‌مراتبی متن‌ها (`design.content`): متن‌های مشترک عمومی همراه با فیلدهای اختصاصی پویا برای هر سبک (`per_design`) با ارث‌بری خودکار فیلدهای خالی از مقادیر سراسری و حفظ مقادیر سبک‌های دیگر هنگام جابه‌جایی.
-- پنج فونت فارسی محلی بدون وابستگی به سرویس‌های خارجی (فقط فونت و وزن‌های انتخاب‌شده در فرانت‌اند بارگذاری می‌شوند):
-  - **دانا (`dana`)**: فرمت‌های `WOFF2` و `WOFF`
-  - **استعداد (`estedad`)**: فرمت `WOFF2`
-  - **ایران‌سنس X (`irsansx`)**: فرمت‌های `WOFF2` و `WOFF`
-  - **ایران‌یکان (`iryekan`)**: فرمت `WOFF`
-  - **پیدا (`peyda`)**: فرمت‌های `WOFF2` و `WOFF`
-- پشتیبانی از موبایل و دسکتاپ، تله فوکوس مودال، بستن با کلید `Escape`، و احترام به `prefers-reduced-motion`.
+### Open-Source Typography & Custom Font Manager
+- **100% GPL/OFL compatible**: All commercial fonts were removed. Includes official **Vazirmatn** (`SIL OFL 1.1`, default for Persian) and **Estedad** (`SIL OFL 1.1`), plus **System / WordPress Default** (default for English/LTR — zero extra font downloads).
+- **Custom Fonts tab**: Add, edit, and delete custom font families directly inside the plugin:
+  - Upload/select via the **WordPress Media Library** or paste a **direct URL**.
+  - Optional format fields: `WOFF2`, `WOFF`, `TTF`, `OTF`, `EOT`, and `SVG` (at least one format per variant is required).
+  - Full variant management for **weight (`100–900`)** and **style (`normal`, `italic`, `oblique`)**.
+- **Separate font assignment** for the plugin **Admin Panel** and the **Frontend Popup**, with live preview samples.
 
----
-
-## ۳. نیازمندی‌ها و سازگاری (Requirements and Compatibility)
-
-بر اساس هدر اصلی افزونه در [smart-coupon-popup.php](smart-coupon-popup.php):
-- **WordPress**: حداقل نسخه `6.2`
-- **PHP**: حداقل نسخه `7.4` (آزمایش‌شده با CLI نسخه `PHP 8.5.5`)
-- **WooCommerce**: حداقل نسخه `7.0`، آزمایش‌شده تا `9.6` (`Requires Plugins: woocommerce`)
-- **سازگاری HPOS (High-Performance Order Storage)**:
-  - در هوک `before_woocommerce_init` از طریق `Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true )` اعلام شده است.
-  - همگام‌سازی سفارش‌ها از آبجکت `WC_Order` و متدهای بومی `wc_get_order()`، `$order->get_coupon_codes()` و `$order->get_id()` استفاده می‌کند.
-  - *توجه:* سازگاری در سطح کد و استاب `WC_Order` بررسی شده است و در یک نصب زنده ووکامرس با HPOS فعال تست میدانی نشده است.
-- **وابستگی خارجی**: ندارد (تمام منطق فرانت‌اند با JavaScript خالص و بدون کتابخانه‌های سنگین نوشته شده است).
-
-> در صورت غیرفعال بودن ووکامرس، افزونه خطای مهلک (Fatal Error) ایجاد نمی‌کند، بخش کاربری پاپ‌آپ غیرفعال می‌ماند و یک اعلان هشدار فارسی در پیشخوان وردپرس نمایش داده می‌شود.
+### Admin Dashboard, Security & Privacy
+- 10 admin tabs: Dashboard, General, Popup Design, **Fonts**, Discount Setup, Coupon Limits, Display Rules, Customers & Claims, Statistics, Advanced.
+- UTF-8 BOM CSV export with spreadsheet formula-injection protection.
+- JSON settings export/import, manual cleanup trigger, visitor cooldown reset, appearance reset (preserves texts), and factory reset.
+- Nonce verification, capability checks (`manage_woocommerce` / `manage_options`), prepared SQL statements, salted HMAC-SHA256 hashes, and sliding-window transient rate limiting.
+- WordPress Personal Data Exporter & Eraser integration (anonymizes PII while preserving aggregate analytics).
+- Quick **Settings** action link on the Plugins screen.
 
 ---
 
-## ۴. نصب و راه‌اندازی (Installation)
+## Requirements & Compatibility
 
-1. پوشه پروژه (`wp-wc-auto-cuppopn`) را در مسیر `wp-content/plugins/` قرار دهید یا به صورت فایل `.zip` از مسیر **پیشخوان وردپرس > افزونه‌ها > افزودن** بارگذاری کنید.
-2. از فعال بودن افزونه **WooCommerce** اطمینان حاصل کنید.
-3. افزونه **«پاپ‌آپ تخفیف هوشمند ووکامرس»** را فعال کنید. هنگام فعال‌سازی:
-   - جداول `wp_scp_claims`، `wp_scp_events` و `wp_scp_visitors` ایجاد می‌شوند.
-   - گزینه `scp_settings` با مقادیر پیش‌فرض فارسی مقداردهی می‌شود.
-   - رویداد زمان‌بندی‌شده `scp_hourly_maintenance` (ساعتی) در WP-Cron ثبت می‌شود.
-4. از منوی پیشخوان وارد بخش **«پاپ‌آپ تخفیف»** شوید و تنظیمات دلخواه را بررسی یا ذخیره کنید.
+- **WordPress**: `6.2+` (tested up to `6.7`)
+- **PHP**: `7.4+` (syntax & unit tests verified on `PHP 8.5.5`)
+- **WooCommerce**: `7.0+` (declared tested up to `9.6`, `Requires Plugins: woocommerce`)
+- **HPOS**: Explicitly declared compatible (`custom_order_tables`)
 
----
-
-## ۵. راهنمای پیکربندی (Configuration Guide)
-
-پنل مدیریت افزونه دارای ۹ زبانه اصلی با چیدمان RTL فارسی است:
-
-1. **پیشخوان (`dashboard`)**: نمایش آمار واقعی کل کدهای تولیدشده، کوپن‌های استفاده‌شده، فعال، منقضی‌شده، مجموع/میانگین درصد تخفیف، طراحی محبوب، آخرین درخواست‌ها و کپی سریع کد کوتاه.
-2. **تنظیمات عمومی (`general`)**:
-   - `enabled`: فعال‌سازی کل افزونه
-   - `auto_popup_enabled`: فعال‌سازی نمایش خودکار پاپ‌آپ
-   - `require_email`: الزام دریافت ایمیل پیش از نمایش تخفیف
-   - `collect_phone` و `phone_required`: دریافت و اجباری بودن شماره موبایل
-   - `show_privacy_check`: نمایش چک‌باکس تایید حریم خصوصی
-   - `track_statistics`: ثبت آمار تجمیعی روزانه
-3. **طراحی پاپ‌آپ (`design`)**:
-   - انتخاب یکی از ۸ طراحی تعاملی (`active_design`) با کارت‌های دارای پیش‌نمایش برداری و سه‌تنظیمی وضعیت متن
-   - انتخاب حالت رنگ (`theme_mode`: روشن، تاریک، خودکار) و کنترل کامل توکن‌های ظاهری (`design.appearance`: رنگ‌ها، گرادیانت/تصویر پس‌زمینه، دکمه‌ها، شعاع، سایه، عرض کانتینر، فاصله‌گذاری، تایپوگرافی، انیمیشن و دکمه بستن) همراه با دکمه «بازگردانی ظاهر پیش‌فرض»
-   - انتخاب فونت فارسی (`font_family`)، وزن متن (`font_body_weight`) و وزن تیتر (`font_heading_weight`)
-   - ویرایش متن‌های مشترک سراسری و فیلدهای اختصاصی پویا برای سبک انتخاب‌شده (`use_per_design` و `per_design`) با ارث‌بری خودکار مقادیر خالی
-   - دکمه «پیشنمایش پاپآپ» تمام‌صفحه روی فروشگاه شبیه‌سازی‌شده با تغییر نمای دسکتاپ/تبلت/موبایل بدون صدور کوپن واقعی یا ثبت Cooldown
-4. **پیکربندی تخفیف (`discount`)**:
-   - روش انتخاب درصد (`method`: `specific` یا `range`)
-   - پیشوند (`prefix`)، طول بخش تصادفی (`code_length`) و فرمت کد (`code_format`)
-   - حداقل مبلغ سبد خرید (`min_cart_amount`) و سقف مبلغ تخفیف (`max_discount_amount`)
-   - شناسه‌های محصولات و دسته‌های مجاز/مستثنی، استفاده انفرادی، حذف کالاهای حراج و ارسال رایگان
-5. **تنظیمات کوپن (`coupon`)**:
-   - کنترل مستقل الزام ایمیل (`require_email`)، اتصال کوپن به ایمیل (`bind_to_email`)، جلوگیری از ایمیل تکراری (`one_per_email`) و کنترل مرورگر (`one_per_browser`)
-   - محدودیت استفاده کل (`usage_limit_mode` + `usage_limit`) و محدودیت هر کاربر (`usage_limit_per_user_mode` + `usage_limit_per_user`) با گزینه‌های نامحدود، ۱ بار و دلخواه
-   - مدت اعتبار کوپن (`expiration_preset`: ۱، ۶، ۱۲، ۲۴ ساعت، ۳، ۷، ۱۴، ۳۰ روز یا `custom` به ساعت)
-   - قانون تکرار (`claim_frequency`: یک بار برای همیشه یا پس از `claim_cooldown_days` روز)، مجوز کاربران ثبت‌نام‌شده (`allow_registered`) و مجوز پس از انقضای کد استفاده‌نشده (`allow_after_expiry`)
-6. **قوانین نمایش (`display`)**:
-   - زمان‌بندی نمایش خودکار (`auto_popup_enabled`)، الگوی تناوب (`frequency` با پیش‌فرض `cooldown_hours`)، مدت زمان انتظار به ساعت (`cooldown_hours`) و تاخیر نمایش (`delay_seconds`)
-   - اعمال Cooldown روی همه صفحات (`apply_cooldown_all_pages`) و روی دکمه کد کوتاه (`shortcode_respect_cooldown`)
-   - نمایش فقط در بازدید اول (`first_visit_only`)، مخفی‌سازی پس از دریافت (`hide_if_claimed`)، موبایل/دسکتاپ، هدف‌گذاری شناسه‌های برگه (`targeting_mode` و `target_page_ids`) و صفحات ووکامرس (`shop`, `product`, `cart`, `checkout`, `account`)
-   - وضعیت ردیابی بازدیدکنندگان و دکمه بازنشانی سوابق نمایش (`scp_reset_visitors`)
-   - تنظیمات پیش‌فرض دکمه کد کوتاه
-7. **مشتریان و درخواست‌ها (`claims`)**:
-   - جستجو روی ایمیل، کد کوپن و موبایل؛ فیلتر وضعیت، طراحی، وضعیت مصرف و بازه تاریخ؛ مرتب‌سازی و صفحه‌بندی
-   - مشاهده لینک ویرایش کوپن در ووکامرس، لغو دستی کد تخفیف (`scp_admin_revoke_claim`) و خروجی CSV با UTF-8 BOM
-8. **آمار و گزارش‌ها (`statistics`)**:
-   - گزارش بازه ۷، ۳۰ و ۹۰ روزه شامل نمایش، تعامل، دریافت موفق، نرخ تبدیل، نرخ مصرف، نمودار SVG روزانه، جدول ماهانه و مقایسه عملکرد ۸ طراحی پاپ‌آپ
-9. **تنظیمات پیشرفته (`advanced`)**:
-   - پاکسازی خودکار کوپن‌های منقضی استفاده‌نشده (`auto_cleanup_expired` و `cleanup_grace_days`)
-   - گزینه‌های حفاظتی برای عدم حذف کوپن‌های مصرف‌شده (`delete_used_coupons`) و تاریخچه درخواست‌ها (`delete_claim_history`)
-   - نگهداری آمار (`stats_retention_days`) و محدودیت نرخ درخواست (`rate_limit_max` و `rate_limit_window_mins`)
-   - اجرای دستی پاکسازی، برون‌ریزی و درون‌ریزی JSON تنظیمات، بازگردانی پیش‌فرض و حذف کامل داده‌ها هنگام حذف افزونه (`delete_data_on_uninstall`)
+If WooCommerce is inactive, the plugin safely disables frontend popups and coupon creation and displays an admin notice instead of throwing a fatal error.
 
 ---
 
-## ۶. کد کوتاه و یکپارچه‌سازی (Shortcodes and Integration)
+## Installation
 
-افزونه یک کد کوتاه با نام `[smart_coupon_popup]` ثبت می‌کند (`SCP_Display_Rules::render_shortcode`).
+1. Copy the plugin folder into `wp-content/plugins/` (or upload the release `.zip` under **Plugins > Add New > Upload Plugin**).
+2. Ensure **WooCommerce** is active.
+3. Activate **Smart Coupon Popup for WooCommerce**.
+4. Open **Coupon Popup** in the WordPress admin menu (or click **Settings** on the Plugins list).
 
-### نمونه استفاده
+On activation, the plugin creates `wp_scp_claims`, `wp_scp_events`, and `wp_scp_visitors`, saves default settings in your site's active language, and schedules the hourly `scp_hourly_maintenance` WP-Cron job.
+
+---
+
+## Shortcode Usage
+
 ```text
 [smart_coupon_popup]
 ```
 
-```text
-[smart_coupon_popup text="دریافت کد تخفیف ویژه" style="outline" size="lg" align="center" icon="ticket" bg_color="#1F4E5F" text_color="#FFFFFF" class="hero-coupon-btn"]
-```
+Supported attributes:
 
-### ویژگی‌های پشتیبانی‌شده و مقادیر پیش‌فرض
-در صورت وارد نکردن هر ویژگی، مقدار آن از تنظیمات ذخیره شده در `scp_settings['display']['shortcode']` خوانده می‌شود:
+| Attribute | Default | Values |
+| --- | --- | --- |
+| `text` | Configured button text | Any text string |
+| `style` | `solid` | `solid`, `outline`, `soft` |
+| `size` | `md` | `sm`, `md`, `lg` |
+| `align` | `center` | `right`, `center`, `left` |
+| `bg_color` | `#B93822` | Hex color |
+| `text_color` | `#FFFFFF` | Hex color |
+| `icon` | `gift` | `gift`, `ticket`, `wheel`, `percent`, `none` |
+| `class` | *(empty)* | Space-separated CSS classes |
 
-| ویژگی (`attribute`) | مقادیر مجاز | پیش‌فرض افزونه |
-|---|---|---|
-| `text` | متن دلخواه | `دریافت کد تخفیف شانس` |
-| `style` | `solid`، `outline`، `soft` | `solid` |
-| `size` | `sm`، `md`، `lg` | `md` |
-| `align` | `right`، `center`، `left` | `center` |
-| `bg_color` | کد رنگ Hex معتبر | `#B93822` |
-| `text_color` | کد رنگ Hex معتبر | `#FFFFFF` |
-| `icon` | `none`، `gift`، `ticket`، `wheel`، `percent` | `gift` |
-| `class` | نام کلاس CSS دلخواه | `''` |
-| `design` | اسلاگ طراحی معتبر | `''` (در کد کوتاه صفت `data-scp-design` چاپ می‌شود، اما باز شدن مودال از کانتینر طراحی فعال در فوتر انجام می‌شود) |
-
----
-
-## ۷. معماری و ساختار پروژه (Architecture and Project Structure)
+Example:
 
 ```text
-wp-wc-auto-cuppopn/
-├── smart-coupon-popup.php          # بوت‌استرپ افزونه، ثبت HPOS و هوک‌های فعال/غیرفعال‌سازی
-├── uninstall.php                   # پاک‌سازی انتخابی جداول و گزینه‌ها هنگام حذف افزونه
-├── assets/
-│   ├── css/
-│   │   ├── scp-admin.css           # استایل پنل مدیریت RTL و قاب پیش‌نمایش تمام‌صفحه
-│   │   └── scp-frontend.css        # استایل ۸ طراحی پاپ‌آپ، ایزوله‌سازی دکمه‌ها و متغیرهای ظاهری
-│   └── js/
-│       ├── scp-admin.js            # کنترل پیش‌نمایش تمام‌صفحه با تغییرات ذخیره‌نشده، بازگردانی ظاهر و فرم‌ها
-│       └── scp-frontend.js         # منطق مودال، ۸ طراحی، Cooldown و ارسال درخواست
-├── fonts/                          # فایل‌های محلی WOFF و WOFF2 برای ۵ خانواده فونت فارسی
-├── includes/
-│   ├── class-scp-plugin.php        # هماهنگ‌کننده اصلی ماژول‌ها و بررسی وجود ووکامرس
-│   ├── class-scp-database.php      # تعریف جداول، ارتقای طرح و کوئری‌های پایگاه داده
-│   ├── class-scp-settings.php      # پیش‌فرض‌ها، ادغام تنظیمات و اعتبارسنجی بخش‌ها
-│   ├── class-scp-fonts.php         # نگاشت دقیق فایل‌های فونت و تولید CSS انتخابی
-│   ├── class-scp-discount-engine.php # انتخاب درصد تصادفی، کد یکتا و ساخت WC_Coupon
-│   ├── class-scp-visitor-tracker.php # ردیابی بازدیدکننده، Cooldown ساعتی و user_meta
-│   ├── class-scp-claim-manager.php # پردازش درخواست، ضدتکرار، rate limit و همگام‌سازی سفارش
-│   ├── class-scp-display-rules.php # شروط نمایش خودکار، بارگذاری شرطی دارایی‌ها و کد کوتاه
-│   ├── class-scp-ajax-rest.php     # مسیرهای REST و AJAX عمومی و مدیریتی
-│   ├── class-scp-cron.php          # همگام‌سازی انقضا و پاک‌سازی زمان‌بندی‌شده
-│   ├── class-scp-privacy.php       # پیاده‌سازی Exporter و Eraser حریم خصوصی وردپرس
-│   └── admin/
-│       ├── class-scp-admin.php     # منو، بارگذاری اسکریپت‌های مدیریت و اکشن‌های POST
-│       └── views/                  # ۹ فایل قالب نمایش زبانه‌های مدیریت
-└── tests/
-    ├── bootstrap.php               # شبیه‌ساز SQLite wpdb و کلاس‌های WC_Coupon / WC_Order
-    └── run-tests.php               # مجموعه تست‌های خودکار واحد و یکپارچه‌سازی
+[smart_coupon_popup text="Spin for a Discount" style="outline" size="lg" align="center" icon="wheel"]
 ```
 
-**جریان اجرای درخواست تخفیف و نمایش:**
-1. در بارگذاری صفحه، `SCP_Display_Rules::maybe_enqueue_assets()` بررسی می‌کند آیا پاپ‌آپ خودکار مجاز است یا برگه دارای `[smart_coupon_popup]` است؛ در غیر این صورت هیچ فایل CSS/JS در فرانت‌اند بارگذاری نمی‌شود.
-2. هنگام باز شدن واقعی پاپ‌آپ در مرورگر، `scp-frontend.js` درخواست `POST /smart-coupon-popup/v1/display` (با fallback ایجکس `scp_record_display`) را ارسال و زمان `last_displayed_at` را در `wp_scp_visitors`، کوکی و `localStorage` ذخیره می‌کند.
-3. هنگام ثبت درخواست توسط کاربر، `SCP_Claim_Manager::process_claim()` محدودیت نرخ، اعتبار ایمیل/موبایل، قوانین تکراری و `allow_registered` را بررسی کرده و در صورت تایید، از `SCP_Discount_Engine` برای انتخاب درصد و ساخت `WC_Coupon` استفاده می‌کند.
-4. در صورت موفقیت ساخت کوپن، رکورد در `wp_scp_claims` ثبت می‌شود (و در صورت خطای درج دیتابیس، کوپن ساخته‌شده rollback و حذف می‌شود).
+---
+
+## Internationalization (i18n) & Translations
+
+- **Text domain**: `smart-coupon-popup`
+- **Domain path**: `/languages`
+- **Included files**:
+  - `languages/smart-coupon-popup.pot` — template containing all translatable strings
+  - `languages/smart-coupon-popup-fa_IR.po` — complete Persian (Iran) translation source
+  - `languages/smart-coupon-popup-fa_IR.mo` — compiled binary translation loaded automatically on `fa_IR` sites
+
+The text domain is loaded on `init` (priority `0`), compatible with WordPress `6.7+`. Default popup texts are initialized in the active locale when activated or first run.
 
 ---
 
-## ۸. امنیت (Security)
+## REST API & AJAX Endpoints
 
-بررسی کد نشان می‌دهد مکانیزم‌های امنیتی زیر در لایه‌های مختلف پیاده‌سازی شده‌اند:
-- **Nonce Verification**:
-  - مسیرهای REST عمومی (`/claim`، `/event`، `/display`) هدر `X-WP-Nonce` را با `wp_verify_nonce( $nonce, 'wp_rest' )` بررسی می‌کنند.
-  - مسیرهای AJAX عمومی از `check_ajax_referer( 'scp_frontend_nonce', 'nonce' )` و مسیرهای AJAX مدیریتی از `check_ajax_referer( 'scp_admin_nonce', 'nonce' )` استفاده می‌کنند.
-  - تمام فرم‌های `admin-post.php` با `check_admin_referer()` محافظت شده‌اند.
-- **Capability Checks**:
-  - عملیات مدیریت، خروجی CSV، پیش‌نمایش و لغو کوپن توسط `SCP_Ajax_Rest::can_manage_plugin()` (`manage_woocommerce` یا `manage_options`) محدود شده‌اند.
-- **Input Sanitization & Validation**:
-  - استفاده از `sanitize_email()`، `is_email()`، `sanitize_key()`، `sanitize_text_field()`، `sanitize_textarea_field()`، `sanitize_hex_color()`، `sanitize_html_class()` و اعتبارسنجی سرورساید شماره موبایل (`SCP_Claim_Manager::is_valid_phone()`).
-- **Output Escaping**:
-  - خروجی HTML در پنل مدیریت و فرانت‌اند با `esc_html()`، `esc_attr()`، `esc_textarea()`، `esc_url()` و `esc_url_raw()` ایمن‌سازی شده است.
-- **SQL Injection Protection**:
-  - تمام کوئری‌های دارای ورودی متغیر در `SCP_Database` و `SCP_Visitor_Tracker` با `$wpdb->prepare()`، `$wpdb->insert()` و `$wpdb->update()` اجرا می‌شوند.
-- **Rate Limiting & Hashed Identifiers**:
-  - محدودیت تعداد درخواست در بازه زمانی بر پایه transient (`scp_rl_<hash>`) با استفاده از `hash_hmac( 'sha256', ..., wp_salt( 'auth' ) )` روی IP و شناسه مرورگر.
-  - کوکی‌های `scp_browser_token` و `scp_visitor_token` با پرچم‌های `httponly => true` و `samesite => 'Lax'` تنظیم می‌شوند.
+REST namespace: `smart-coupon-popup/v1`
+
+| Method | Route / AJAX Action | Purpose | Auth |
+| --- | --- | --- | --- |
+| `POST` | `/claim` / `scp_claim_coupon` | Validate & claim random WC coupon | `wp_rest` / `scp_frontend_nonce` + rate limit |
+| `POST` | `/event` / `scp_track_event` | Record `impression`, `interaction`, `dismissal` | `wp_rest` / `scp_frontend_nonce` |
+| `POST` | `/display` / `scp_record_display` | Record visible popup timestamp for cooldown | `wp_rest` / `scp_frontend_nonce` |
+| `GET` | `/admin/claims` | Paginated admin claims query | `manage_woocommerce` / `manage_options` |
+| `POST` | `wp_ajax_scp_admin_revoke_claim` | Revoke active claim & trash WC coupon | Admin nonce + capability |
+| `POST` | `wp_ajax_scp_admin_preview_html` | Render safe live preview (no side effects) | Admin nonce + capability |
 
 ---
 
-## ۹. پایگاه داده و مدیریت داده‌ها (Database and Data Management)
+## Database & Uninstall Behavior
 
-### جداول سفارشی
-1. **`{$wpdb->prefix}scp_claims`**: ذخیره تاریخچه دریافت کوپن شامل `email`، `email_hash`، `phone`، `browser_hash`، `ip_hash`، `coupon_id`، `coupon_code` (یکتا)، `discount_percent`، `popup_design`، `trigger_source`، `status`، `is_used`، `order_id`، `used_at`، `created_at` و `expires_at` با ایندکس روی ستون‌های کلیدی.
-2. **`{$wpdb->prefix}scp_events`**: آمار تجمیعی روزانه (`event_date`, `popup_design` به عنوان کلید یکتا) برای `impressions`، `interactions`، `claims` و `dismissals`.
-3. **`{$wpdb->prefix}scp_visitors`**: ردیابی نمایش پاپ‌آپ شامل `visitor_hash` (یکتا)، `user_id`، `last_displayed_at`، `last_dismissed_at`، `last_claimed_at`، `display_count`، `page_timestamps` (JSON برای حالت برگه-محور) و `updated_at`.
+- **Custom tables**: `wp_scp_claims`, `wp_scp_events`, `wp_scp_visitors`
+- **Options**: `scp_settings`, `scp_db_version`, `scp_last_cleanup`, `scp_display_reset_at`
+- **User meta**: `_scp_last_displayed_at`, `_scp_page_displayed_map`
+- **Coupon meta**: `_scp_generated`, `_scp_popup_design`, `_scp_max_discount_amount`, `_scp_revoked`
 
-### گزینه‌ها، متاها و مهاجرت
-- گزینه‌های وردپرس: `scp_settings`، `scp_db_version` (در حال حاضر `1.2.0`)، `scp_last_cleanup` و `scp_display_reset_at`.
-- متای کاربر وردپرس: `_scp_last_displayed_at` و `_scp_page_displayed_map`.
-- متای کوپن ووکامرس: `_scp_generated`، `_scp_popup_design`، `_scp_max_discount_amount` و `_scp_revoked`.
-- مهاجرت خودکار: در `SCP_Plugin::init()` تابع `SCP_Database::maybe_upgrade()` نسخه `scp_db_version` را بررسی کرده و تغییرات طرح جدول را به صورت غیرمخرب با `dbDelta()` اعمال می‌کند.
-- حریم خصوصی: کلاس `SCP_Privacy` به ابزارهای استاندارد **برون‌ریزی و پاک‌سازی اطلاعات شخصی وردپرس** متصل است و هنگام درخواست پاک‌سازی، فیلدهای `email`، `email_hash`، `phone`، `browser_hash` و `ip_hash` را بی‌نام (Anonymize) می‌کند.
-
-### رفتار هنگام غیرفعال‌سازی و حذف
-- **غیرفعال‌سازی (`scp_deactivate_plugin`)**: فقط زمان‌بندی `scp_hourly_maintenance` را لغو می‌کند و داده‌های تنظیمات، کوپن‌ها و تاریخچه را دست‌نخورده باقی می‌گذارد.
-- **حذف افزونه (`uninstall.php`)**: تنها در صورتی که گزینه `delete_data_on_uninstall` در تنظیمات پیشرفته فعال شده باشد، جداول `scp_claims`، `scp_events` و `scp_visitors` را حذف، گزینه‌های `scp_settings`، `scp_db_version` و `scp_last_cleanup` را پاک و کرون را حذف می‌کند. (نکته: گزینه `scp_display_reset_at` و متاهای `_scp_last_displayed_at` / `_scp_page_displayed_map` در `uninstall.php` فعلی پاک‌سازی نمی‌شوند.)
+Deactivating the plugin only clears the hourly cron event. Uninstalling removes tables, options, user meta, and cron hooks **only** when **Delete all plugin tables and settings on uninstall** is enabled in **Advanced**.
 
 ---
 
-## ۱۰. توسعه و تست (Development and Testing)
+## Project Structure
 
-این پروژه شامل یک مجموعه تست مستقل PHP با شبیه‌ساز SQLite برای `$wpdb` و استاب‌های `WC_Coupon` و `WC_Order` در مسیر `tests/` است.
-
-### دستورات بررسی نحو و اجرای تست‌ها
-بررسی نحو تمام فایل‌های PHP:
-```powershell
-Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
+```text
+smart-coupon-popup.php        # Main plugin bootstrap & headers
+uninstall.php                 # Opt-in uninstall cleanup
+readme.txt                    # WordPress.org Plugin Directory readme
+README.md / README.fa.md      # English & Persian GitHub docs
+CHANGELOG.md                  # Release history
+LICENSE                       # GPL-2.0-or-later license text
+languages/                    # .pot, fa_IR .po/.mo translations
+assets/css/                   # Scoped admin & frontend styles (RTL + LTR)
+assets/js/                    # Vanilla JS admin & frontend controllers
+fonts/                        # Bundled local Persian font assets
+includes/                     # Core classes (DB, settings, engine, tracker, rules, REST, cron, privacy, fonts)
+includes/admin/               # Admin controller & 9 tab views
+tests/                        # Standalone CLI PHP + SQLite test suite
 ```
 
-بررسی نحو فایل‌های JavaScript:
-```powershell
+---
+
+## Development & Testing
+
+```bash
+# PHP syntax check
+find . -name '*.php' -not -path './.git/*' -exec php -l {} \;
+
+# JavaScript syntax check
 node --check assets/js/scp-frontend.js
 node --check assets/js/scp-admin.js
-```
 
-اجرای مجموعه تست‌های واحد و یکپارچه‌سازی:
-```powershell
+# Run standalone automated test suite (SQLite-backed wpdb + WC stubs)
 php tests/run-tests.php
 ```
 
-### پوشش تست واقعی اجراشده
-در آخرین اجرای تاییدشده با PHP 8.5.5 و Node.js:
-- بررسی نحو PHP: **۰ خطا** در تمام ۲۸ فایل PHP پروژه.
-- بررسی نحو JS: **موفق** (`scp-frontend.js` و `scp-admin.js`).
-- اجرای [run-tests.php](tests/run-tests.php): **۱۵۹ تست موفق، ۰ شکست** شامل:
-  - نصب جداول `scp_claims`، `scp_events` و `scp_visitors`، ثبت ۸ طراحی، و ارتقای نسخه `1.1.0` به `1.2.0` با حفظ سوابق.
-  - وجود فیزیکی تمام فایل‌های `WOFF` و `WOFF2` با نام‌گذاری حساس به حروف و بارگذاری انتخابی فونت.
-  - انتخاب تصادفی درصد در روش‌های `specific` و `range` و رد بازه نامعتبر.
-  - ساخت `WC_Coupon` واقعی با نوع `percent`، محدودیت ایمیل، سقف مبلغ تخفیف (`50,000`) و همگام‌سازی سفارش `WC_Order`.
-  - تمام ۵ سناریوی مستقل محدودیت کوپن و ایمیل (A، B، C، D، E)، جلوگیری از تکرار ایمیل در مرورگر دیگر و محدودیت نرخ درخواست.
-  - رفتار Cooldown ساعتی در پیمایش صفحات، عدم تولید کوپن هنگام نمایش/بستن، حفظ Cooldown پس از دریافت کوپن، باز شدن پس از اتمام دوره ۴۸ ساعته، همگام‌سازی کاربر واردشده و بازنشانی سوابق نمایش بدون حذف تاریخچه.
-  - تولید متغیرهای CSS سفارشی (`build_appearance_css`)، ارث‌بری سلسله‌مراتبی متن‌ها (`get_content_for_design`)، بازگردانی ظاهر پیش‌فرض با حفظ متون، پیش‌نمایش بدون صدور کوپن/ثبت درخواست، و رندر هر ۸ طراحی پاپ‌آپ در ۳ حالت رنگ، کد کوتاه و ۹ صفحه مدیریت.
+---
 
-*محدودیت تست:* اجرای تعاملی درون مرورگر روی یک نصب زنده WordPress + WooCommerce (شامل اعمال واقعی کوپن در برگه Checkout و سازگاری با افزونه‌های کش خاص) در این محیط انجام نشده است.
+## Bundled Open-Source Fonts
+
+All bundled fonts are licensed under **SIL Open Font License 1.1** (fully compatible with public distribution and WordPress.org):
+
+- **Vazirmatn** (`fonts/vazirmatn/`, `OFL.txt`) — default for Persian (`fa_*`)
+- **Estedad** (`fonts/estedad/`, `OFL.txt`) — optional open-source Persian font
+- **System / WordPress Default** — default for English and other locales
 
 ---
 
-## ۱۱. عیب‌یابی (Troubleshooting)
+## License
 
-- **هشدار نبود ووکامرس در پیشخوان**: اطمینان حاصل کنید افزونه WooCommerce نصب و فعال است؛ بدون آن بخش صدور کوپن و نمایش پاپ‌آپ به صورت امن متوقف می‌شود.
-- **پاپ‌آپ به صورت خودکار باز نمی‌شود**:
-  - بررسی کنید گزینه‌های `فعال‌سازی افزونه در سایت` و `نمایش خودکار پاپ‌آپ` فعال باشند.
-  - در بخش **قوانین نمایش** بررسی کنید که بازدیدکننده در دوره `cooldown_hours` نباشد (برای تست مجدد می‌توانید دکمه «بازنشانی سوابق نمایش بازدیدکنندگان» را بزنید یا کوکی و `localStorage` مرورگر را پاک کنید).
-  - تنظیمات دستگاه (`enable_desktop` / `enable_mobile`) و هدف‌گذاری برگه‌ها/صفحات ووکامرس را بررسی کنید.
-- **دکمه کد کوتاه `[smart_coupon_popup]` پاپ‌آپ را باز نمی‌کند**:
-  - اگر گزینه `shortcode_respect_cooldown` فعال باشد و بازدیدکننده در دوره انتظار باشد، پیامی مبنی بر لزوم صبر تا پایان زمان انتظار زیر دکمه نمایش داده می‌شود.
-  - مطمئن شوید خطای جاوااسکریپت در قالب سایت وجود ندارد و مسیر REST یا AJAX توسط افزونه امنیتی مسدود نشده است.
-- **فونت انتخاب‌شده در لینوکس یا هاست اعمال نمی‌شود**: نام مسیر فایل‌های فونت در `SCP_Fonts` به حروف بزرگ و کوچک حساس است (`Woff2` برای `irsansx` و `peydaWeb-light.woff2` برای `peyda`). از انتقال کامل پوشه `fonts/` همراه با ساختار زیرپوشه‌های آن مطمئن شوید.
-
----
-
-## ۱۲. تاریخچه تغییرات (Changelog)
-
-### نسخه `1.2.0`
-- افزودن سه طراحی تعاملی جدید (**گاوصندوق اسرارآمیز `mystery_vault`**، **پاکت شانس `lucky_envelope`** و **پازل تخفیف `discount_puzzle`**) برای رساندن مجموعه به ۸ سبک پاپ‌آپ.
-- پیاده‌سازی دکمه اختصاصی **«پیشنمایش پاپآپ»** با محیط تمام‌صفحه شبیه‌سازی‌شده فروشگاه و تغییر نمای دسکتاپ، تبلت و موبایل با نمایش فوری تغییرات ذخیره‌نشده و بدون ایجاد کوپن واقعی یا محدودیت Cooldown.
-- افزودن سیستم جامع سفارشی‌سازی ظاهر سراسری (`design.appearance`) همراه با ایزوله‌سازی CSS دکمه‌ها در برابر قالب وردپرس و دکمه **«بازگردانی ظاهر پیش‌فرض»** با حفظ متون.
-- ارتقای مدیریت محتوای سلسله‌مراتبی (`design.content`) با ارث‌بری خودکار فیلدهای خالی از مقادیر سراسری و نمایش پویا و اختصاصی فیلدهای هر سبک.
-
-### نسخه `1.1.0`
-- افزودن جدول `wp_scp_visitors` و کلاس `SCP_Visitor_Tracker` برای مدیریت زمان انتظار نمایش (Cooldown) بر اساس ساعت واقعی و همگام‌سازی `user_meta` برای کاربران واردشده.
-- تفکیک کامل و مستقل محدودیت‌های دریافت ایمیل (`require_email`)، محدودیت ایمیل روی کوپن (`bind_to_email`)، جلوگیری از تکرار ایمیل (`one_per_email`) و سقف استفاده کل و هر کاربر (`usage_limit` و `usage_limit_per_user` شامل حالت نامحدود `0`).
-- افزودن مسیر REST (`/display`) و اکشن AJAX (`scp_record_display`) برای ثبت دقیق زمان دیده شدن پاپ‌آپ و کنترل Cooldown روی کد کوتاه.
-- بروزرسانی پنل مدیریت فارسی و افزودن قابلیت بازنشانی سوابق نمایش بازدیدکنندگان.
-
-### نسخه `1.0.0`
-- انتشار اولیه با ۵ طراحی پاپ‌آپ تعاملی، حالت‌های روشن/تاریک/خودکار، ۵ فونت فارسی محلی، تولید کوپن درصدی ووکامرس، پیش‌نمایش زنده، داشبورد، گزارش‌ها، خروجی CSV، کرون پاک‌سازی و ابزارهای حریم خصوصی وردپرس.
-
----
-
-## ۱۳. مجوز و اعتبار (License and Credits)
-
-- **مجوز**: بر اساس هدر فایل [smart-coupon-popup.php](smart-coupon-popup.php)، این افزونه تحت مجوز `GPL-2.0-or-later` ([متن مجوز](https://www.gnu.org/licenses/gpl-2.0.html)) منتشر شده است. فایل متنی مجزا (`LICENSE`) در ریشه مخزن قرار داده نشده است.
-- **دارایی‌های فونت**: پنج خانواده فونت فارسی (`Dana FaNum`، `Estedad FD`، `IRANSansX FaNum`، `IRANYekan FaNum` و `PeydaWeb`) در پوشه `fonts/` همراه پروژه بسته‌بندی شده‌اند؛ پیش از انتشار تجاری یا عمومی، از داشتن مجوز معتبر برای فونت‌های اختصاصی در وب‌سایت هدف اطمینان حاصل کنید.
+Licensed under the [GPL-2.0-or-later](LICENSE) license.

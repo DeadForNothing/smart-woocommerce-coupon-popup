@@ -11,13 +11,20 @@
   --scp-adm-accent-ink: #FFFFFF;
   --scp-adm-teal: #1F4E5F;
 
-  font-family: 'SCP-IRANSansX', Tahoma, sans-serif;
+  font-family: var(--scp-adm-font-family, Tahoma, sans-serif);
   color: var(--scp-adm-ink);
   max-width: 1320px;
-  margin: 18px 0 32px 20px;
+  margin-block: 18px 32px;
+  margin-inline: 0 20px;
   direction: rtl;
-  text-align: right;
+  text-align: start;
   box-sizing: border-box;
+}
+
+.scp-admin-wrap[dir="ltr"] {
+  font-family: var(--scp-adm-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif);
+  direction: ltr;
+  text-align: start;
 }
 
 .scp-admin-wrap *,
@@ -817,7 +824,7 @@
 .scp-table td {
   padding: 11px 12px;
   border-bottom: 1px solid var(--scp-adm-border);
-  text-align: right;
+  text-align: start;
   vertical-align: middle;
 }
 
@@ -934,7 +941,7 @@
   width: 12px;
   height: 12px;
   border-radius: 2px;
-  margin-left: 6px;
+  margin-inline-end: 6px;
   vertical-align: middle;
 }
 
@@ -950,6 +957,87 @@
 .scp-muted-text {
   color: var(--scp-adm-muted);
   font-size: 13px;
+}
+
+/* Custom Font Manager */
+.scp-font-preview-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background-color: var(--scp-adm-bg);
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 8px;
+}
+
+.scp-font-sample {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--scp-adm-ink);
+}
+
+.scp-font-variants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.scp-font-variant-card {
+  padding: 16px;
+  background-color: var(--scp-adm-bg);
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 8px;
+}
+
+.scp-font-variant-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.scp-font-variant-meta {
+  flex: 1;
+}
+
+.scp-font-files-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scp-font-file-row label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.scp-font-file-input-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.scp-font-file-input-group input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--scp-adm-border);
+  border-radius: 6px;
+  background-color: var(--scp-adm-surface);
+  font-family: inherit;
+}
+
+@media (max-width: 900px) {
+  .scp-font-preview-box,
+  .scp-font-files-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Responsive Admin Breakpoints */

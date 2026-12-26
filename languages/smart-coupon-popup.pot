@@ -1,0 +1,3126 @@
+# Copyright (C) 2026 AliReza Jafari
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Smart Coupon Popup for WooCommerce 1.3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/DeadForNothing/smart-woocommerce-coupon-popup/issues\n"
+"POT-Creation-Date: 2026-12-26 03:35+0330\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: smart-coupon-popup\n"
+
+
+#. translators: 1: date, 2: impressions count, 3: claims count
+#: includes/admin/views/statistics.php:105
+#, php-format
+msgid "%1$s | Impressions: %2$d | Claims: %3$d"
+msgstr ""
+
+#: includes/class-scp-settings.php:349
+msgid "09123456789"
+msgstr ""
+
+#: includes/admin/views/coupon.php:122
+msgid "1 hour"
+msgstr ""
+
+#: includes/admin/views/coupon.php:91
+msgid "1 time only"
+msgstr ""
+
+#: includes/admin/views/coupon.php:105
+msgid "1 time per user"
+msgstr ""
+
+#: includes/admin/views/design.php:58
+msgid "1. Choose Popup Style (8 Interactive Designs)"
+msgstr ""
+
+#: includes/admin/views/coupon.php:40
+msgid "1. Independent Email & Duplicate Claim Controls"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:43
+msgid "1. Smart Scheduling & Display Frequency"
+msgstr ""
+
+#: includes/admin/views/fonts.php:37
+msgid "100 - Thin"
+msgstr ""
+
+#: includes/admin/views/coupon.php:124
+msgid "12 hours"
+msgstr ""
+
+#: includes/admin/views/coupon.php:128
+msgid "14 days"
+msgstr ""
+
+#: includes/admin/views/design.php:81
+msgid "2. Global Appearance Settings (Optional)"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:155
+msgid "2. Shortcode Button Settings"
+msgstr ""
+
+#: includes/admin/views/coupon.php:85
+msgid "2. WooCommerce Usage Limits"
+msgstr ""
+
+#: includes/admin/views/fonts.php:38
+msgid "200 - ExtraLight"
+msgstr ""
+
+#: includes/admin/views/coupon.php:125
+msgid "24 hours"
+msgstr ""
+
+#: includes/admin/views/coupon.php:126
+msgid "3 days"
+msgstr ""
+
+#: includes/admin/views/coupon.php:117
+msgid "3. Coupon Validity & Repeat Claim Rules"
+msgstr ""
+
+#: includes/admin/views/design.php:361
+msgid "3. Global & Per-Design Content Management"
+msgstr ""
+
+#: includes/admin/views/statistics.php:18
+msgid "30 Days"
+msgstr ""
+
+#: includes/admin/views/coupon.php:129
+msgid "30 days"
+msgstr ""
+
+#. translators: %s: conversion rate value
+#: includes/admin/views/dashboard.php:44
+#, php-format
+msgid "30-day conversion rate: %s"
+msgstr ""
+
+#: includes/admin/views/fonts.php:39
+msgid "300 - Light"
+msgstr ""
+
+#: includes/admin/views/fonts.php:40
+msgid "400 - Regular"
+msgstr ""
+
+#: includes/admin/views/fonts.php:41
+msgid "500 - Medium"
+msgstr ""
+
+#: includes/admin/views/coupon.php:123
+msgid "6 hours"
+msgstr ""
+
+#: includes/admin/views/fonts.php:42
+msgid "600 - SemiBold"
+msgstr ""
+
+#: includes/admin/views/statistics.php:17
+msgid "7 Days"
+msgstr ""
+
+#: includes/admin/views/coupon.php:127
+msgid "7 days"
+msgstr ""
+
+#: includes/admin/views/fonts.php:43
+msgid "700 - Bold"
+msgstr ""
+
+#: includes/admin/views/fonts.php:44
+msgid "800 - ExtraBold"
+msgstr ""
+
+#: includes/admin/views/statistics.php:19
+msgid "90 Days"
+msgstr ""
+
+#: includes/admin/views/fonts.php:45
+msgid "900 - Black"
+msgstr ""
+
+#: includes/class-scp-settings.php:266
+msgid "A percentage discount code is waiting inside"
+msgstr ""
+
+#: includes/class-scp-settings.php:316
+msgid "A quick challenge for a real discount code"
+msgstr ""
+
+#: includes/class-scp-settings.php:343
+msgid "A special discount is waiting for you"
+msgstr ""
+
+#: includes/admin/views/design.php:85
+msgid "A) Colors, Background & Backdrop Overlay"
+msgstr ""
+
+#: includes/class-scp-settings.php:150
+msgid "Accessible keyboard button label"
+msgstr ""
+
+#: includes/admin/views/claims.php:139
+#: includes/admin/views/fonts.php:146
+msgid "Actions"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:585
+#: includes/admin/views/claims.php:84
+msgid "Active"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:66
+msgid "Active Coupons (Unused)"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:144
+msgid "Active design"
+msgstr ""
+
+#: includes/admin/views/fonts.php:217
+msgid "Add Custom Font"
+msgstr ""
+
+#: includes/admin/views/fonts.php:256
+msgid "Add Variant (Weight / Style)"
+msgstr ""
+
+#: includes/admin/views/fonts.php:69
+msgid "Admin panel font"
+msgstr ""
+
+#: includes/admin/views/fonts.php:105
+msgid "Admin preview:"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:67
+msgid "Advanced"
+msgstr ""
+
+#: includes/admin/views/advanced.php:22
+msgid "Advanced Settings, Auto Cleanup & Security"
+msgstr ""
+
+#: includes/class-scp-settings.php:255
+msgid "After submitting your details, scratch the gold foil with your mouse or finger."
+msgstr ""
+
+#. translators: %s: number of days
+#: includes/admin/views/statistics.php:30
+#, php-format
+msgid "Aggregated report from real database records over the last %s days."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:178
+msgid "Alignment"
+msgstr ""
+
+#: includes/admin/views/claims.php:91
+msgid "All designs"
+msgstr ""
+
+#: includes/admin/views/fonts.php:220
+msgid "All font file formats are optional: provide at least one format per variant (for example, WOFF2 or WOFF only). You can paste a direct URL or select/upload files from the WordPress Media Library."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:24
+msgid "All metrics are calculated directly from the database and real WooCommerce orders."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:96
+msgid "All pages except specific IDs"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:187
+msgid "All settings have been reset to defaults."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:94
+msgid "All site pages"
+msgstr ""
+
+#: includes/admin/views/claims.php:83
+msgid "All statuses"
+msgstr ""
+
+#: includes/admin/views/claims.php:98
+msgid "All usage states"
+msgstr ""
+
+#: includes/admin/views/coupon.php:165
+msgid "Allow a new code after an unused coupon expires"
+msgstr ""
+
+#: includes/admin/views/coupon.php:143
+msgid "Allow again after cooldown days"
+msgstr ""
+
+#: includes/admin/views/advanced.php:38
+msgid "Allow deleting used coupons (off by default)"
+msgstr ""
+
+#: includes/admin/views/discount.php:127
+msgid "Allow free shipping"
+msgstr ""
+
+#: includes/admin/views/coupon.php:157
+msgid "Allow registered account emails to claim"
+msgstr ""
+
+#: includes/admin/views/discount.php:97
+msgid "Allowed category IDs (optional)"
+msgstr ""
+
+#: includes/admin/views/discount.php:43
+msgid "Allowed percentages (comma or space separated, 1 to 99)"
+msgstr ""
+
+#: includes/admin/views/discount.php:87
+msgid "Allowed product IDs (optional, comma separated)"
+msgstr ""
+
+#: includes/admin/views/discount.php:70
+msgid "Alphanumeric (readable letters & digits)"
+msgstr ""
+
+#: includes/class-scp-settings.php:244
+msgid "An exclusive discount percentage is hidden behind this card"
+msgstr ""
+
+#: includes/admin/views/design.php:354
+msgid "Animation duration (100 to 600ms)"
+msgstr ""
+
+#: includes/admin/views/general.php:61
+msgid "Applies only when the phone number field is enabled above."
+msgstr ""
+
+#: includes/admin/views/claims.php:118
+msgid "Apply Filters"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:110
+msgid "Apply cooldown globally across all pages"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:118
+msgid "Apply cooldown to manual shortcode buttons ([smart_coupon_popup])"
+msgstr ""
+
+#: includes/admin/views/discount.php:120
+msgid "Apply the discount only to full-priced items."
+msgstr ""
+
+#: includes/class-scp-settings.php:353
+msgid "Apply this code on the WooCommerce checkout page."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:127
+msgid "Are you sure you want to clear all visitor display-cooldown records? This will not affect customer coupon claims."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:126
+msgid "Are you sure you want to reset all settings to their default values?"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:125
+msgid "Are you sure you want to revoke this coupon code? Once revoked, it can no longer be redeemed in your store."
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:349
+#: includes/class-scp-display-rules.php:265
+msgid "Arrange the puzzle tiles from 1 to 4 or click the auto-complete button."
+msgstr ""
+
+#: includes/class-scp-settings.php:313
+msgid "Arrange tiles 1 to 4 in order to unlock your percentage coupon"
+msgstr ""
+
+#: includes/admin/views/claims.php:115
+msgid "Ascending"
+msgstr ""
+
+#: includes/admin/views/design.php:247
+#: includes/admin/views/fonts.php:72
+#: includes/admin/views/fonts.php:89
+msgid "Auto (Vazirmatn for Persian / System for English)"
+msgstr ""
+
+#: includes/admin/views/design.php:92
+msgid "Auto (follow system preference)"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:158
+msgid "Auto (system preference)"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:65
+msgid "Auto display frequency"
+msgstr ""
+
+#: includes/class-scp-settings.php:215
+msgid "Auto-complete button label (accessible)"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:704
+#: includes/class-scp-settings.php:318
+msgid "Auto-complete puzzle (accessible)"
+msgstr ""
+
+#. translators: 1: discount percentage, 2: customer email or guest label
+#: includes/class-scp-discount-engine.php:302
+#, php-format
+msgid "Auto-generated %1$d%% discount coupon (%2$s)"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:340
+#: includes/class-scp-display-rules.php:256
+#: includes/class-scp-display-rules.php:597
+#: includes/class-scp-settings.php:260
+msgid "Auto-scratch card (accessible)"
+msgstr ""
+
+#: includes/admin/views/advanced.php:30
+msgid "Automatically delete expired unused coupons"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:47
+msgid "Automatically show popup on site arrival"
+msgstr ""
+
+#. translators: %s: average discount percentage
+#: includes/admin/views/dashboard.php:86
+#, php-format
+msgid "Average per code: %s"
+msgstr ""
+
+#: includes/admin/views/design.php:157
+msgid "B) Buttons & Close Button Style (Isolated from Theme CSS)"
+msgstr ""
+
+#: includes/admin/views/design.php:150
+msgid "Backdrop opacity (0 to 95%)"
+msgstr ""
+
+#: includes/admin/views/design.php:145
+msgid "Backdrop overlay color"
+msgstr ""
+
+#: includes/admin/views/design.php:130
+msgid "Background image URL (optional)"
+msgstr ""
+
+#: includes/admin/views/advanced.php:110
+msgid "Backup & Transfer Settings"
+msgstr ""
+
+#: includes/class-scp-fonts.php:146
+#: includes/class-scp-fonts.php:166
+msgid "Black"
+msgstr ""
+
+#: includes/admin/views/design.php:285
+msgid "Black (900)"
+msgstr ""
+
+#: includes/admin/views/design.php:300
+msgid "Body font size (12 to 20px)"
+msgstr ""
+
+#: includes/admin/views/design.php:261
+msgid "Body font weight"
+msgstr ""
+
+#: includes/class-scp-fonts.php:144
+#: includes/class-scp-fonts.php:164
+msgid "Bold"
+msgstr ""
+
+#: includes/admin/views/design.php:211
+#: includes/admin/views/design.php:283
+msgid "Bold (700)"
+msgstr ""
+
+#: includes/class-scp-settings.php:161
+msgid "Box opening message"
+msgstr ""
+
+#: includes/class-scp-settings.php:249
+msgid "Breaking the card seal..."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:200
+msgid "Button background / border color"
+msgstr ""
+
+#: includes/admin/views/design.php:185
+msgid "Button border color (optional Hex)"
+msgstr ""
+
+#: includes/admin/views/design.php:190
+msgid "Button border radius (0 to 32px)"
+msgstr ""
+
+#: includes/admin/views/design.php:204
+msgid "Button font weight"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:186
+msgid "Button icon"
+msgstr ""
+
+#: includes/admin/views/design.php:195
+#: includes/admin/views/display-rules.php:170
+msgid "Button size"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:162
+msgid "Button style"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:158
+msgid "Button text"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:204
+msgid "Button text color"
+msgstr ""
+
+#: includes/admin/views/design.php:238
+msgid "C) Typography, Container Dimensions, Shadow & Animation"
+msgstr ""
+
+#: includes/admin/views/fonts.php:143
+msgid "CSS Family"
+msgstr ""
+
+#: includes/admin/views/fonts.php:236
+msgid "CSS font-family name (optional)"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:175
+msgid "Campaign Active"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:175
+msgid "Campaign Paused"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:23
+msgid "Campaign Performance Overview"
+msgstr ""
+
+#: includes/admin/views/fonts.php:224
+msgid "Cancel Edit"
+msgstr ""
+
+#: includes/class-scp-settings.php:173
+msgid "Card 1 badge/label"
+msgstr ""
+
+#: includes/class-scp-settings.php:172
+msgid "Card 1 title"
+msgstr ""
+
+#: includes/class-scp-settings.php:175
+msgid "Card 2 badge/label"
+msgstr ""
+
+#: includes/class-scp-settings.php:174
+msgid "Card 2 title"
+msgstr ""
+
+#: includes/class-scp-settings.php:177
+msgid "Card 3 badge/label"
+msgstr ""
+
+#: includes/class-scp-settings.php:176
+msgid "Card 3 title"
+msgstr ""
+
+#: includes/class-scp-settings.php:133
+msgid "Card description"
+msgstr ""
+
+#: includes/class-scp-settings.php:261
+msgid "Card scratched successfully!"
+msgstr ""
+
+#: includes/class-scp-settings.php:135
+msgid "Card seal label"
+msgstr ""
+
+#: includes/class-scp-settings.php:132
+#: includes/class-scp-settings.php:144
+msgid "Card subtitle"
+msgstr ""
+
+#: includes/admin/views/design.php:588
+msgid "Cart"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:148
+msgid "Cart page"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:181
+msgid "Center"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:250
+#: includes/class-scp-settings.php:363
+msgid "Checking and generating your coupon..."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:149
+msgid "Checkout page"
+msgstr ""
+
+#: includes/admin/views/discount.php:21
+msgid "Choose how discount percentages are picked and define WooCommerce coupon restrictions. Only one method is active at a time."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:671
+msgid "Choose one of the lucky envelopes"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:617
+msgid "Choose one of three gift cards"
+msgstr ""
+
+#: includes/admin/views/fonts.php:63
+msgid "Choose separate fonts for the plugin admin panel and the storefront popup. Persian defaults to open-source Vazirmatn; English defaults to the WordPress system font."
+msgstr ""
+
+#: includes/class-scp-settings.php:277
+msgid "Claim selected card"
+msgstr ""
+
+#: includes/class-scp-settings.php:344
+msgid "Claim your exclusive coupon code right now"
+msgstr ""
+
+#: includes/class-scp-privacy.php:74
+msgid "Claimed At"
+msgstr ""
+
+#: includes/admin/views/statistics.php:124
+#: includes/admin/views/statistics.php:173
+msgid "Claims"
+msgstr ""
+
+#: includes/admin/views/fonts.php:305
+msgid "Clear URL"
+msgstr ""
+
+#: includes/class-scp-settings.php:294
+msgid "Click the dial or press the unlock button to open the vault."
+msgstr ""
+
+#: includes/admin/views/design.php:577
+msgid "Close Preview"
+msgstr ""
+
+#: includes/admin/views/design.php:460
+msgid "Close button aria-label"
+msgstr ""
+
+#: includes/admin/views/design.php:231
+msgid "Close button size (36 to 52px)"
+msgstr ""
+
+#: includes/admin/views/design.php:222
+msgid "Close button style (×)"
+msgstr ""
+
+#: includes/class-scp-settings.php:365
+msgid "Close dialog"
+msgstr ""
+
+#: includes/admin/views/discount.php:68
+msgid "Code character format"
+msgstr ""
+
+#: includes/class-scp-settings.php:356
+msgid "Code copied successfully"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:152
+msgid "Color mode"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:78
+msgid "Common values: 6, 12, 24, 48, 72, or 168 hours (any positive integer)."
+msgstr ""
+
+#: includes/admin/views/design.php:317
+msgid "Compact"
+msgstr ""
+
+#: includes/admin/views/statistics.php:164
+msgid "Comparison of All 8 Popup Designs"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:594
+msgid "Complete the form below to unlock the card"
+msgstr ""
+
+#: includes/class-scp-settings.php:245
+msgid "Complete the form below to unseal the card and generate your coupon code."
+msgstr ""
+
+#: includes/admin/views/advanced.php:23
+msgid "Configure expired coupon cleanup, stats retention, and anti-abuse rate limiting."
+msgstr ""
+
+#: includes/class-scp-settings.php:178
+msgid "Confirm choice button label"
+msgstr ""
+
+#: includes/class-scp-settings.php:352
+msgid "Congratulations! Your code is ready"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:29
+msgid "Control exact redisplay cooldowns for both guests and logged-in users based on real elapsed hours."
+msgstr ""
+
+#: includes/admin/views/general.php:21
+msgid "Control overall activation, guest data collection, and analytics tracking."
+msgstr ""
+
+#: includes/admin/views/statistics.php:62
+msgid "Conversion / Redemption Rate"
+msgstr ""
+
+#: includes/admin/views/statistics.php:174
+msgid "Conversion Rate"
+msgstr ""
+
+#: includes/admin/views/coupon.php:148
+msgid "Cooldown between claims (days)"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:76
+msgid "Cooldown duration (hours from actual popup view)"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:140
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/views/design.php:424
+msgid "Copied confirmation message"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:169
+msgid "Copy"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:39
+msgid "Copy Shortcode"
+msgstr ""
+
+#: includes/admin/views/design.php:420
+msgid "Copy button text"
+msgstr ""
+
+#: includes/class-scp-settings.php:355
+msgid "Copy code"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:264
+msgid "Could not connect to the server. Please try again."
+msgstr ""
+
+#: includes/class-scp-settings.php:362
+msgid "Could not generate your discount code. Please try again."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:323
+#: includes/admin/views/claims.php:132
+#: includes/admin/views/dashboard.php:112
+#: includes/class-scp-privacy.php:72
+msgid "Coupon Code"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:63
+msgid "Coupon Limits"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:79
+msgid "Coupon Popup"
+msgstr ""
+
+#: includes/admin/views/claims.php:137
+msgid "Coupon Status"
+msgstr ""
+
+#: includes/admin/views/coupon.php:36
+msgid "Coupon Usage Limits, Email & Expiry Rules"
+msgstr ""
+
+#: includes/admin/views/discount.php:58
+msgid "Coupon code prefix"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:267
+msgid "Coupon code revoked successfully."
+msgstr ""
+
+#: includes/admin/views/coupon.php:120
+msgid "Coupon expiration after issue"
+msgstr ""
+
+#: includes/class-scp-settings.php:127
+#: includes/class-scp-settings.php:140
+#: includes/class-scp-settings.php:153
+#: includes/class-scp-settings.php:164
+#: includes/class-scp-settings.php:180
+#: includes/class-scp-settings.php:192
+#: includes/class-scp-settings.php:206
+#: includes/class-scp-settings.php:218
+msgid "Coupon intro text ({percent})"
+msgstr ""
+
+#: includes/admin/views/design.php:416
+msgid "Coupon message (variable {percent})"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:189
+msgid "Coupon ticket"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:52
+msgid "Coupons Used in Orders"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:329
+#: includes/admin/views/claims.php:135
+#: includes/admin/views/dashboard.php:115
+msgid "Created At"
+msgstr ""
+
+#: includes/admin/views/claims.php:107
+msgid "Created date"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:196
+msgid "Custom CSS class"
+msgstr ""
+
+#: includes/admin/views/design.php:110
+msgid "Custom background color (optional Hex)"
+msgstr ""
+
+#: includes/admin/views/coupon.php:92
+msgid "Custom count"
+msgstr ""
+
+#: includes/admin/views/coupon.php:106
+msgid "Custom count per user"
+msgstr ""
+
+#: includes/admin/views/coupon.php:130
+#: includes/admin/views/coupon.php:135
+msgid "Custom duration (hours)"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:195
+msgid "Custom font deleted successfully."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:193
+msgid "Custom font saved successfully."
+msgstr ""
+
+#: includes/admin/views/coupon.php:111
+msgid "Custom per-user usage limit"
+msgstr ""
+
+#. translators: %s: popup design name
+#: includes/admin/views/design.php:497
+#, php-format
+msgid "Custom text for: %s"
+msgstr ""
+
+#: includes/admin/views/coupon.php:97
+msgid "Custom total usage limit"
+msgstr ""
+
+#: includes/class-scp-fonts.php:219
+msgid "Custom user font"
+msgstr ""
+
+#: includes/admin/views/claims.php:62
+msgid "Customer Claim History & Issued Coupons"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:321
+#: includes/admin/views/claims.php:131
+#: includes/admin/views/dashboard.php:111
+msgid "Customer Email"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:65
+msgid "Customers & Claims"
+msgstr ""
+
+#. translators: %s: number of days
+#: includes/admin/views/statistics.php:74
+#, php-format
+msgid "Daily Impressions & Claims (Last %s Days)"
+msgstr ""
+
+#: includes/admin/views/advanced.php:66
+msgid "Daily analytics retention (days)"
+msgstr ""
+
+#: includes/admin/views/statistics.php:97
+msgid "Daily impressions and claims bar chart"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:157
+msgid "Dark"
+msgstr ""
+
+#: includes/admin/views/design.php:91
+msgid "Dark Mode"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:58
+msgid "Dashboard"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:87
+msgid "Days before redisplay (for daily mode)"
+msgstr ""
+
+#: includes/admin/views/design.php:88
+msgid "Default color mode"
+msgstr ""
+
+#: includes/class-scp-fonts.php:134
+msgid "Default open-source Persian typeface (SIL OFL 1.1) with crisp Persian numerals."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:82
+msgid "Delay after page load (seconds)"
+msgstr ""
+
+#: includes/admin/views/fonts.php:191
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/views/advanced.php:54
+msgid "Delete all plugin tables and settings on uninstall"
+msgstr ""
+
+#: includes/admin/views/advanced.php:46
+msgid "Delete claim history rows during auto cleanup (off by default)"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:129
+msgid "Delete this custom font? Any active selector using it will fall back to the default font."
+msgstr ""
+
+#: includes/admin/views/claims.php:114
+msgid "Descending"
+msgstr ""
+
+#: includes/class-scp-settings.php:145
+msgid "Description before scratching"
+msgstr ""
+
+#: includes/admin/views/claims.php:134
+msgid "Design"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:28
+msgid "Design & Preview Popup"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:140
+msgid "Design & Shortcode Summary"
+msgstr ""
+
+#: includes/admin/views/design.php:573
+msgid "Desktop"
+msgstr ""
+
+#: includes/class-scp-settings.php:187
+msgid "Dial turn instructions"
+msgstr ""
+
+#: includes/admin/views/design.php:329
+msgid "Dialog border color (optional Hex)"
+msgstr ""
+
+#: includes/admin/views/design.php:324
+msgid "Dialog border radius (0 to 36px)"
+msgstr ""
+
+#: includes/admin/views/design.php:334
+msgid "Dialog shadow"
+msgstr ""
+
+#: includes/admin/views/discount.php:72
+msgid "Digits only"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:56
+msgid "Disabled"
+msgstr ""
+
+#: includes/admin/views/claims.php:133
+#: includes/admin/views/dashboard.php:113
+msgid "Discount"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:324
+#: includes/admin/views/claims.php:108
+msgid "Discount %"
+msgstr ""
+
+#: includes/class-scp-privacy.php:67
+msgid "Discount Coupon Claims"
+msgstr ""
+
+#: includes/class-scp-privacy.php:73
+msgid "Discount Percentage"
+msgstr ""
+
+#: includes/class-scp-settings.php:63
+msgid "Discount Puzzle"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:62
+msgid "Discount Setup"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:654
+msgid "Discount inside the vault"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:567
+msgid "Discount percentage wheel"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:696
+msgid "Discount puzzle tiles from 1 to 4"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:592
+msgid "Discount scratch card area"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:64
+msgid "Display Rules"
+msgstr ""
+
+#: includes/admin/views/advanced.php:115
+msgid "Download Settings JSON"
+msgstr ""
+
+#: includes/admin/views/design.php:440
+msgid "Duplicate claim message"
+msgstr ""
+
+#: includes/class-scp-settings.php:275
+msgid "Each card holds a random percentage discount"
+msgstr ""
+
+#: includes/admin/views/fonts.php:186
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/views/fonts.php:216
+msgid "Edit Custom Font"
+msgstr ""
+
+#: includes/class-scp-privacy.php:70
+msgid "Email"
+msgstr ""
+
+#: includes/class-scp-settings.php:346
+msgid "Email address"
+msgstr ""
+
+#: includes/admin/views/design.php:392
+msgid "Email field label"
+msgstr ""
+
+#: includes/admin/views/design.php:396
+msgid "Email placeholder"
+msgstr ""
+
+#: includes/admin/views/coupon.php:37
+msgid "Email requirement, coupon email restriction, duplicate claim prevention, and usage limits operate completely independently."
+msgstr ""
+
+#: includes/admin/views/design.php:171
+msgid "Empty = auto"
+msgstr ""
+
+#. translators: %s: truncated global text value
+#: includes/admin/views/design.php:520
+#, php-format
+msgid "Empty = inherit global (%s...)"
+msgstr ""
+
+#: includes/admin/views/design.php:186
+msgid "Empty = no border"
+msgstr ""
+
+#: includes/admin/views/design.php:136
+#: includes/admin/views/design.php:141
+#: includes/admin/views/design.php:181
+#: includes/admin/views/design.php:330
+msgid "Empty = theme default"
+msgstr ""
+
+#: includes/admin/views/design.php:111
+msgid "Empty = theme default (e.g. #FAF8F5)"
+msgstr ""
+
+#: includes/admin/views/general.php:36
+msgid "Enable automatic popup on visitor arrival"
+msgstr ""
+
+#: includes/admin/views/advanced.php:55
+msgid "Enable only if you want all plugin records wiped when deleting the plugin from WordPress."
+msgstr ""
+
+#: includes/admin/views/design.php:474
+msgid "Enable per-design text overrides for the active style"
+msgstr ""
+
+#: includes/admin/views/general.php:28
+msgid "Enable plugin on storefront"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:52
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-scp-settings.php:762
+msgid "Enter at least one valid discount percentage between 1 and 99 for specific values mode."
+msgstr ""
+
+#: includes/class-scp-settings.php:267
+msgid "Enter your email and click the button to open your gift box."
+msgstr ""
+
+#: includes/class-scp-settings.php:301
+msgid "Enter your email and pick an envelope to claim your discount."
+msgstr ""
+
+#: includes/class-scp-settings.php:234
+msgid "Enter your email and spin the wheel. Your percentage discount code activates right away."
+msgstr ""
+
+#: includes/class-scp-settings.php:276
+msgid "Enter your email and tap your favorite card to generate your coupon code."
+msgstr ""
+
+#: includes/class-scp-settings.php:345
+msgid "Enter your email to generate a random percentage discount code just for you."
+msgstr ""
+
+#: includes/class-scp-settings.php:200
+msgid "Envelope 1 label"
+msgstr ""
+
+#: includes/class-scp-settings.php:201
+msgid "Envelope 2 label"
+msgstr ""
+
+#: includes/class-scp-settings.php:202
+msgid "Envelope 3 label"
+msgstr ""
+
+#: includes/class-scp-settings.php:203
+msgid "Envelope opening message"
+msgstr ""
+
+#: includes/class-scp-settings.php:205
+msgid "Envelope prize heading"
+msgstr ""
+
+#: includes/class-scp-settings.php:199
+msgid "Envelope selection hint"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-scp-discount-engine.php:365
+#, php-format
+msgid "Error creating WooCommerce coupon: %s"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:135
+msgid "Error revoking coupon."
+msgstr ""
+
+#: includes/class-scp-fonts.php:153
+msgid "Estedad (Open Source, FD)"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:71
+msgid "Every page load"
+msgstr ""
+
+#: includes/admin/views/discount.php:119
+msgid "Exclude sale items"
+msgstr ""
+
+#: includes/admin/views/discount.php:102
+msgid "Excluded category IDs (optional)"
+msgstr ""
+
+#: includes/admin/views/discount.php:92
+msgid "Excluded product IDs (optional)"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:582
+msgid "Exclusive discount"
+msgstr ""
+
+#: includes/admin/views/design.php:428
+msgid "Expiration message (variable {expires})"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:587
+#: includes/admin/views/claims.php:86
+msgid "Expired"
+msgstr ""
+
+#. translators: %s: expired coupons count
+#: includes/admin/views/dashboard.php:72
+#, php-format
+msgid "Expired: %s"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:330
+#: includes/admin/views/claims.php:136
+#: includes/class-scp-privacy.php:75
+msgid "Expires At"
+msgstr ""
+
+#: includes/admin/views/claims.php:109
+msgid "Expiry date"
+msgstr ""
+
+#: includes/admin/views/claims.php:73
+msgid "Export CSV"
+msgstr ""
+
+#: includes/class-scp-fonts.php:145
+#: includes/class-scp-fonts.php:165
+msgid "ExtraBold"
+msgstr ""
+
+#: includes/admin/views/design.php:212
+#: includes/admin/views/design.php:284
+msgid "ExtraBold (800)"
+msgstr ""
+
+#: includes/class-scp-fonts.php:139
+#: includes/class-scp-fonts.php:159
+msgid "ExtraLight"
+msgstr ""
+
+#: includes/admin/views/advanced.php:100
+msgid "Factory Reset"
+msgstr ""
+
+#: includes/admin/views/design.php:347
+msgid "Fade"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:137
+msgid "Failed to load preview. Please try again."
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:264
+msgid "Failed to revoke coupon code."
+msgstr ""
+
+#: includes/class-scp-discount-engine.php:350
+msgid "Failed to save the coupon in WooCommerce."
+msgstr ""
+
+#: includes/admin/views/fonts.php:241
+msgid "Fallback font stack"
+msgstr ""
+
+#: includes/class-scp-settings.php:279
+msgid "Fill in the form first, then choose one of the three cards."
+msgstr ""
+
+#: includes/admin/views/design.php:225
+msgid "Filled high contrast"
+msgstr ""
+
+#: includes/admin/views/claims.php:90
+msgid "Filter by design"
+msgstr ""
+
+#: includes/admin/views/claims.php:82
+msgid "Filter by status"
+msgstr ""
+
+#: includes/admin/views/claims.php:97
+msgid "Filter by usage"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:621
+#: includes/class-scp-settings.php:280
+msgid "First card"
+msgstr ""
+
+#: includes/class-scp-settings.php:148
+msgid "Foil overlay text"
+msgstr ""
+
+#: includes/admin/views/fonts.php:142
+msgid "Font Name"
+msgstr ""
+
+#: includes/admin/views/fonts.php:254
+msgid "Font Variants (Weight & Style)"
+msgstr ""
+
+#: includes/admin/views/fonts.php:231
+msgid "Font display name (required)"
+msgstr ""
+
+#: includes/admin/views/fonts.php:274
+msgid "Font style"
+msgstr ""
+
+#: includes/admin/views/fonts.php:266
+msgid "Font weight"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:61
+msgid "Fonts"
+msgstr ""
+
+#: includes/admin/views/fonts.php:145
+msgid "Formats"
+msgstr ""
+
+#: includes/admin/views/claims.php:103
+msgid "From date"
+msgstr ""
+
+#: includes/admin/views/fonts.php:86
+msgid "Frontend popup font"
+msgstr ""
+
+#: includes/admin/views/fonts.php:111
+msgid "Frontend popup preview:"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:59
+msgid "General"
+msgstr ""
+
+#: includes/admin/views/general.php:20
+msgid "General Plugin Settings"
+msgstr ""
+
+#: includes/admin/views/design.php:456
+msgid "Generic error message"
+msgstr ""
+
+#: includes/class-scp-fonts.php:154
+msgid "Geometric open-source Persian typeface (SIL OFL 1.1) with balanced Persian and Latin numerals."
+msgstr ""
+
+#: includes/class-scp-settings.php:425
+#: includes/class-scp-settings.php:890
+msgid "Get Lucky Discount"
+msgstr ""
+
+#: includes/class-scp-settings.php:350
+msgid "Get discount code"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:188
+msgid "Gift box"
+msgstr ""
+
+#: includes/class-scp-settings.php:158
+msgid "Gift box description"
+msgstr ""
+
+#: includes/class-scp-settings.php:157
+msgid "Gift box subtitle"
+msgstr ""
+
+#: includes/class-scp-settings.php:156
+msgid "Gift box title"
+msgstr ""
+
+#: includes/admin/views/design.php:365
+msgid "Global Popup Content (Shared Default)"
+msgstr ""
+
+#: includes/admin/views/design.php:376
+msgid "Global description"
+msgstr ""
+
+#: includes/admin/views/design.php:368
+msgid "Global main title"
+msgstr ""
+
+#: includes/admin/views/design.php:372
+msgid "Global subtitle"
+msgstr ""
+
+#: includes/admin/views/design.php:362
+msgid "Global values act as defaults across every style. Any empty per-design field automatically inherits from the global value."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:676
+#: includes/class-scp-settings.php:307
+msgid "Gold Envelope"
+msgstr ""
+
+#: includes/class-scp-settings.php:39
+msgid "Gold foil scratch card supporting mouse, touch, and keyboard accessibility"
+msgstr ""
+
+#: includes/admin/views/advanced.php:62
+msgid "Grace period before deleting expired coupons (days)"
+msgstr ""
+
+#: includes/admin/views/design.php:125
+msgid "Gradient angle (0 to 360 deg)"
+msgstr ""
+
+#: includes/admin/views/design.php:120
+msgid "Gradient end color"
+msgstr ""
+
+#: includes/admin/views/design.php:115
+msgid "Gradient start color"
+msgstr ""
+
+#: includes/admin/views/discount.php:128
+msgid "Grant free shipping when a WooCommerce coupon-based free shipping method is enabled."
+msgstr ""
+
+#: includes/class-scp-discount-engine.php:304
+msgid "Guest"
+msgstr ""
+
+#: includes/admin/views/claims.php:146
+#: includes/admin/views/dashboard.php:121
+msgid "Guest (no email)"
+msgstr ""
+
+#: includes/admin/views/design.php:295
+msgid "Heading font size (16 to 34px)"
+msgstr ""
+
+#: includes/admin/views/design.php:278
+msgid "Heading font weight"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:578
+#: includes/class-scp-settings.php:248
+msgid "Hidden discount"
+msgstr ""
+
+#: includes/admin/views/design.php:586
+msgid "Home"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:320
+msgid "ID"
+msgstr ""
+
+#: includes/admin/views/coupon.php:166
+msgid "If a customer’s previous coupon expired without being used, let them claim a fresh one."
+msgstr ""
+
+#: includes/admin/views/advanced.php:126
+msgid "Import Settings"
+msgstr ""
+
+#: includes/admin/views/advanced.php:123
+msgid "Import settings (paste JSON below)"
+msgstr ""
+
+#: includes/admin/views/statistics.php:123
+#: includes/admin/views/statistics.php:171
+msgid "Impressions"
+msgstr ""
+
+#: includes/admin/views/discount.php:111
+msgid "Individual use only"
+msgstr ""
+
+#: includes/admin/views/design.php:310
+msgid "Inner padding (14 to 48px)"
+msgstr ""
+
+#: includes/admin/views/statistics.php:172
+msgid "Interactions"
+msgstr ""
+
+#: includes/admin/views/statistics.php:54
+msgid "Interactions (Claim Attempts)"
+msgstr ""
+
+#: includes/class-scp-settings.php:44
+msgid "Interactive ribboned gift box that opens on click to reveal the discount code"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:260
+msgid "Invalid claim ID."
+msgstr ""
+
+#: includes/class-scp-discount-engine.php:282
+msgid "Invalid discount percentage."
+msgstr ""
+
+#: includes/admin/views/design.php:444
+msgid "Invalid email message"
+msgstr ""
+
+#: includes/class-scp-settings.php:989
+msgid "Invalid font data."
+msgstr ""
+
+#: includes/admin/views/design.php:448
+msgid "Invalid phone message"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:132
+#: includes/class-scp-ajax-rest.php:154
+msgid "Invalid security session."
+msgstr ""
+
+#: includes/admin/views/claims.php:124
+msgid "Issued discount codes will appear here once visitors claim coupons."
+msgstr ""
+
+#: includes/admin/views/fonts.php:49
+msgid "Italic"
+msgstr ""
+
+#: includes/admin/views/design.php:199
+#: includes/admin/views/display-rules.php:174
+msgid "Large"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:244
+msgid "Last manual display reset"
+msgstr ""
+
+#: includes/admin/views/advanced.php:90
+msgid "Last scheduled cleanup run:"
+msgstr ""
+
+#: includes/admin/views/design.php:82
+msgid "Leave custom color fields empty to use the built-in Light or Dark theme defaults automatically."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:182
+msgid "Left"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:156
+#: includes/class-scp-fonts.php:140
+#: includes/class-scp-fonts.php:160
+msgid "Light"
+msgstr ""
+
+#: includes/admin/views/design.php:265
+msgid "Light (300)"
+msgstr ""
+
+#: includes/admin/views/design.php:90
+msgid "Light Mode"
+msgstr ""
+
+#: includes/class-scp-settings.php:64
+msgid "Lightweight interactive tile puzzle with touch and keyboard support that unlocks a coupon when solved"
+msgstr ""
+
+#: includes/admin/views/design.php:105
+msgid "Linear gradient"
+msgstr ""
+
+#: includes/admin/views/design.php:564
+msgid "Live popup preview on storefront mockup"
+msgstr ""
+
+#: includes/admin/views/design.php:432
+msgid "Loading / processing message"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:335
+msgid "Loading preview..."
+msgstr ""
+
+#: includes/class-scp-settings.php:58
+msgid "Lucky Envelope"
+msgstr ""
+
+#: includes/class-scp-settings.php:28
+msgid "Lucky Wheel"
+msgstr ""
+
+#: includes/class-scp-settings.php:197
+msgid "Lucky envelope description"
+msgstr ""
+
+#: includes/class-scp-settings.php:196
+msgid "Lucky envelope subtitle"
+msgstr ""
+
+#: includes/class-scp-settings.php:195
+msgid "Lucky envelope title"
+msgstr ""
+
+#: includes/admin/views/advanced.php:87
+msgid "Maintenance & Manual Cleanup"
+msgstr ""
+
+#: includes/admin/views/general.php:60
+msgid "Make phone number required"
+msgstr ""
+
+#: includes/admin/views/design.php:243
+msgid "Manage Custom Fonts"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:31
+msgid "Manage Customers"
+msgstr ""
+
+#: includes/admin/views/fonts.php:128
+msgid "Manage fonts uploaded via the WordPress Media Library or loaded from direct URLs."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:170
+msgid "Manage interactive popups, percentage coupon generation, and guest customer claims"
+msgstr ""
+
+#: includes/admin/views/advanced.php:70
+msgid "Max requests per IP"
+msgstr ""
+
+#: includes/admin/views/discount.php:82
+msgid "Maximum discount cap (0 for unlimited)"
+msgstr ""
+
+#: includes/admin/views/discount.php:53
+msgid "Maximum discount percentage (%)"
+msgstr ""
+
+#: includes/admin/views/fonts.php:303
+msgid "Media Library"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:173
+#: includes/class-scp-fonts.php:142
+#: includes/class-scp-fonts.php:162
+msgid "Medium"
+msgstr ""
+
+#: includes/admin/views/design.php:209
+#: includes/admin/views/design.php:267
+msgid "Medium (500)"
+msgstr ""
+
+#: includes/admin/views/design.php:338
+msgid "Medium (default)"
+msgstr ""
+
+#: includes/admin/views/design.php:198
+msgid "Medium (standard)"
+msgstr ""
+
+#: includes/class-scp-settings.php:54
+msgid "Metallic vault door with a spinning dial that unlocks to reveal the hidden discount"
+msgstr ""
+
+#: includes/admin/views/discount.php:28
+msgid "Method A: Specific percentage values"
+msgstr ""
+
+#: includes/admin/views/discount.php:35
+msgid "Method B: Minimum and maximum range"
+msgstr ""
+
+#: includes/admin/views/design.php:226
+msgid "Minimal borderless"
+msgstr ""
+
+#: includes/class-scp-settings.php:34
+msgid "Minimal sealed card with reveal animation showing instant percentage and coupon code"
+msgstr ""
+
+#: includes/admin/views/discount.php:77
+msgid "Minimum cart spend (0 for no limit)"
+msgstr ""
+
+#: includes/admin/views/discount.php:48
+msgid "Minimum discount percentage (%)"
+msgstr ""
+
+#: includes/class-scp-settings.php:779
+msgid "Minimum discount percentage cannot exceed the maximum percentage."
+msgstr ""
+
+#: includes/admin/views/design.php:575
+msgid "Mobile (375px)"
+msgstr ""
+
+#: includes/admin/views/statistics.php:142
+msgid "Month"
+msgstr ""
+
+#: includes/admin/views/statistics.php:131
+msgid "Monthly Coupon Performance"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:150
+msgid "My Account page"
+msgstr ""
+
+#: includes/class-scp-settings.php:43
+msgid "Mystery Gift Box"
+msgstr ""
+
+#: includes/class-scp-settings.php:33
+msgid "Mystery Reveal"
+msgstr ""
+
+#: includes/class-scp-settings.php:53
+msgid "Mystery Vault"
+msgstr ""
+
+#: includes/class-scp-settings.php:131
+msgid "Mystery card title"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:245
+msgid "Never reset"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:346
+msgid "No"
+msgstr ""
+
+#: includes/admin/views/coupon.php:53
+msgid "No (no email required)"
+msgstr ""
+
+#: includes/admin/views/design.php:349
+msgid "No animation"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:103
+msgid "No claims have been submitted by visitors yet."
+msgstr ""
+
+#: includes/admin/views/fonts.php:134
+msgid "No custom fonts have been added yet."
+msgstr ""
+
+#: includes/admin/views/statistics.php:82
+msgid "No daily events have been recorded in this range yet."
+msgstr ""
+
+#: includes/admin/views/claims.php:155
+msgid "No expiry"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:192
+msgid "No icon"
+msgstr ""
+
+#: includes/admin/views/statistics.php:135
+msgid "No monthly data recorded yet."
+msgstr ""
+
+#: includes/admin/views/claims.php:123
+msgid "No records matched your search or filters."
+msgstr ""
+
+#: includes/class-scp-settings.php:351
+msgid "No thanks, maybe later"
+msgstr ""
+
+#: includes/class-scp-discount-engine.php:108
+msgid "No valid discount percentage is configured."
+msgstr ""
+
+#: includes/admin/views/design.php:336
+msgid "None"
+msgstr ""
+
+#: includes/admin/views/design.php:318
+#: includes/admin/views/fonts.php:48
+msgid "Normal"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:17
+msgid "Not recorded yet"
+msgstr ""
+
+#: includes/admin/views/advanced.php:13
+msgid "Not run yet"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:345
+#: includes/class-scp-display-rules.php:262
+msgid "OFF"
+msgstr ""
+
+#: includes/admin/views/fonts.php:50
+msgid "Oblique"
+msgstr ""
+
+#: includes/admin/views/coupon.php:142
+msgid "Once ever"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:69
+msgid "Once per browser ever"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:68
+msgid "Once per browser session"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:111
+msgid "Once shown on any page, the popup stays suppressed across other pages and refreshes until the cooldown expires."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:104
+msgid "Once the popup is enabled or the shortcode is placed on a page, issued codes will appear here."
+msgstr ""
+
+#: includes/class-scp-settings.php:278
+msgid "One selection per visitor"
+msgstr ""
+
+#: includes/admin/views/advanced.php:31
+msgid "Only expired coupons that have never been used in an order are removed after the grace period."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:95
+msgid "Only specific page IDs"
+msgstr ""
+
+#: includes/class-scp-settings.php:299
+msgid "Open a lucky envelope"
+msgstr ""
+
+#: includes/class-scp-settings.php:160
+msgid "Open box button label"
+msgstr ""
+
+#: includes/class-scp-settings.php:204
+msgid "Open envelope button label"
+msgstr ""
+
+#: includes/class-scp-settings.php:268
+msgid "Open gift box"
+msgstr ""
+
+#: includes/class-scp-settings.php:302
+msgid "Open selected envelope"
+msgstr ""
+
+#: includes/admin/views/design.php:344
+msgid "Opening animation"
+msgstr ""
+
+#: includes/class-scp-settings.php:308
+msgid "Opening envelope..."
+msgstr ""
+
+#: includes/class-scp-settings.php:270
+msgid "Opening your gift box..."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:622
+#: includes/class-scp-settings.php:281
+msgid "Option A"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:626
+#: includes/class-scp-settings.php:283
+msgid "Option B"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:630
+#: includes/class-scp-settings.php:285
+msgid "Option C"
+msgstr ""
+
+#: includes/admin/views/design.php:523
+msgid "Optional"
+msgstr ""
+
+#: includes/admin/views/coupon.php:79
+msgid "Optional additional layer using a secure cookie to limit repeated claims from the same browser."
+msgstr ""
+
+#: includes/admin/views/general.php:53
+msgid "Optionally collect the visitor phone number alongside email."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:328
+msgid "Order ID"
+msgstr ""
+
+#: includes/class-scp-settings.php:317
+msgid "Order tiles from 1 to 4 or use the accessible auto-complete button."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:165
+msgid "Outline"
+msgstr ""
+
+#: includes/admin/views/design.php:224
+msgid "Outlined with light surface"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:101
+msgid "Page or post IDs (comma separated)"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:92
+msgid "Page targeting mode"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:191
+msgid "Percent"
+msgstr ""
+
+#: includes/admin/views/statistics.php:25
+msgid "Performance Statistics & Design Comparison"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:134
+msgid "Permanently hide auto popup after a successful claim"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:322
+#: includes/class-scp-privacy.php:71
+msgid "Phone"
+msgstr ""
+
+#: includes/admin/views/design.php:400
+msgid "Phone field label"
+msgstr ""
+
+#: includes/class-scp-settings.php:348
+msgid "Phone number (optional)"
+msgstr ""
+
+#: includes/admin/views/design.php:404
+msgid "Phone placeholder"
+msgstr ""
+
+#: includes/class-scp-settings.php:48
+msgid "Pick a Gift"
+msgstr ""
+
+#: includes/class-scp-settings.php:169
+msgid "Pick a gift description"
+msgstr ""
+
+#: includes/class-scp-settings.php:168
+msgid "Pick a gift subtitle"
+msgstr ""
+
+#: includes/class-scp-settings.php:167
+msgid "Pick a gift title"
+msgstr ""
+
+#: includes/admin/views/design.php:39
+msgid "Pick from eight interactive styles, customize global appearance, and preview live changes against a storefront mockup."
+msgstr ""
+
+#: includes/class-scp-settings.php:274
+msgid "Pick one of three gift cards"
+msgstr ""
+
+#: includes/admin/views/discount.php:36
+msgid "Picks a random whole integer between your minimum and maximum percentages (e.g., 5% to 30%)."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:35
+msgid "Place this shortcode on any page or widget to render a trigger button without interfering with automatic popups."
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:334
+#: includes/class-scp-claim-manager.php:232
+#: includes/class-scp-display-rules.php:249
+msgid "Please accept the terms and privacy notice to continue."
+msgstr ""
+
+#: includes/class-scp-settings.php:1044
+msgid "Please add at least one font file URL (WOFF2, WOFF, TTF, OTF, EOT, or SVG)."
+msgstr ""
+
+#: includes/class-scp-settings.php:364
+msgid "Please check your connection and try again."
+msgstr ""
+
+#: includes/class-scp-settings.php:994
+msgid "Please enter a font name."
+msgstr ""
+
+#: includes/class-scp-settings.php:359
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/class-scp-settings.php:360
+msgid "Please enter a valid phone number."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:254
+msgid "Please try again."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:200
+msgid "Plugin management sections"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:60
+#: includes/admin/class-scp-admin.php:325
+#: includes/admin/views/statistics.php:170
+msgid "Popup Design"
+msgstr ""
+
+#: includes/admin/views/design.php:38
+msgid "Popup Design, Appearance, Fonts & Content"
+msgstr ""
+
+#: includes/admin/views/statistics.php:50
+msgid "Popup Impressions"
+msgstr ""
+
+#: includes/admin/views/design.php:569
+msgid "Popup Preview"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:191
+msgid "Popup appearance reset to defaults (text content preserved)."
+msgstr ""
+
+#: includes/admin/views/design.php:102
+msgid "Popup background type"
+msgstr ""
+
+#: includes/admin/views/design.php:242
+msgid "Popup font family"
+msgstr ""
+
+#: includes/admin/views/design.php:305
+msgid "Popup max width (360 to 1100px)"
+msgstr ""
+
+#: includes/class-scp-settings.php:149
+msgid "Prepare card button label"
+msgstr ""
+
+#: includes/class-scp-settings.php:256
+msgid "Prepare scratch card"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:138
+msgid "Preparing live preview..."
+msgstr ""
+
+#: includes/admin/views/design.php:604
+msgid "Preparing preview..."
+msgstr ""
+
+#: includes/admin/views/discount.php:112
+msgid "Prevent combining this coupon with other coupons in the same order."
+msgstr ""
+
+#: includes/admin/views/coupon.php:70
+msgid "Prevent duplicate claims from the same email"
+msgstr ""
+
+#: includes/admin/views/coupon.php:78
+msgid "Prevent duplicate claims per browser token"
+msgstr ""
+
+#: includes/admin/views/design.php:43
+#: includes/admin/views/design.php:551
+msgid "Preview Popup"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:347
+msgid "Preview {percent} discount code (not saved):"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:139
+msgid "Preview:"
+msgstr ""
+
+#: includes/admin/views/design.php:97
+msgid "Primary accent color"
+msgstr ""
+
+#: includes/admin/views/design.php:384
+msgid "Primary action button text"
+msgstr ""
+
+#: includes/admin/views/design.php:160
+msgid "Primary button background (empty = accent color)"
+msgstr ""
+
+#: includes/admin/views/design.php:170
+msgid "Primary button hover background (optional Hex)"
+msgstr ""
+
+#: includes/admin/views/design.php:165
+msgid "Primary button text color"
+msgstr ""
+
+#: includes/admin/views/design.php:135
+msgid "Primary text color (optional Hex)"
+msgstr ""
+
+#: includes/admin/views/design.php:464
+msgid "Privacy notice"
+msgstr ""
+
+#: includes/class-scp-settings.php:293
+msgid "Private offer for store shoppers"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:147
+msgid "Product page"
+msgstr ""
+
+#: includes/admin/views/design.php:380
+#: includes/class-scp-settings.php:121
+#: includes/class-scp-settings.php:134
+#: includes/class-scp-settings.php:146
+#: includes/class-scp-settings.php:159
+#: includes/class-scp-settings.php:170
+#: includes/class-scp-settings.php:186
+#: includes/class-scp-settings.php:198
+#: includes/class-scp-settings.php:212
+msgid "Promo line above title"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:350
+#: includes/class-scp-display-rules.php:266
+msgid "Puzzle completed!"
+msgstr ""
+
+#: includes/class-scp-settings.php:216
+msgid "Puzzle completion message"
+msgstr ""
+
+#: includes/class-scp-settings.php:211
+msgid "Puzzle description"
+msgstr ""
+
+#: includes/class-scp-settings.php:213
+msgid "Puzzle instructions"
+msgstr ""
+
+#: includes/class-scp-settings.php:319
+msgid "Puzzle solved! Issuing your coupon code..."
+msgstr ""
+
+#: includes/class-scp-settings.php:210
+msgid "Puzzle subtitle"
+msgstr ""
+
+#: includes/class-scp-settings.php:217
+msgid "Puzzle success heading"
+msgstr ""
+
+#: includes/class-scp-settings.php:209
+msgid "Puzzle title"
+msgstr ""
+
+#: includes/admin/views/discount.php:20
+msgid "Random Discount Configuration"
+msgstr ""
+
+#: includes/admin/views/discount.php:63
+msgid "Random part length (4 to 20 characters)"
+msgstr ""
+
+#: includes/admin/views/discount.php:29
+msgid "Randomly picks one percentage from your allowed list (e.g., 5, 10, 15, 20, 25)."
+msgstr ""
+
+#: includes/admin/views/design.php:452
+msgid "Rate limit message"
+msgstr ""
+
+#: includes/admin/views/advanced.php:74
+msgid "Rate limit window (minutes)"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:165
+msgid "Ready-to-use shortcode"
+msgstr ""
+
+#: includes/class-scp-settings.php:247
+msgid "Real random discount ready to use at checkout"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:97
+msgid "Recent Coupon Claims"
+msgstr ""
+
+#: includes/admin/views/general.php:45
+msgid "Recommended so coupons can be linked to the guest shopper email and duplicate claims can be blocked."
+msgstr ""
+
+#: includes/admin/views/advanced.php:39
+msgid "Recommended to keep off so WooCommerce order records remain untouched."
+msgstr ""
+
+#. translators: %s: usage rate value
+#: includes/admin/views/dashboard.php:58
+#, php-format
+msgid "Redemption rate: %s"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:70
+msgid "Redisplay after configured days"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:135
+msgid "Regardless of cooldown expiry, visitors who claimed a coupon will not see the automatic popup again."
+msgstr ""
+
+#: includes/class-scp-fonts.php:141
+#: includes/class-scp-fonts.php:161
+msgid "Regular"
+msgstr ""
+
+#: includes/admin/views/design.php:208
+#: includes/admin/views/design.php:266
+msgid "Regular (400)"
+msgstr ""
+
+#: includes/admin/views/design.php:319
+msgid "Relaxed"
+msgstr ""
+
+#: includes/admin/views/fonts.php:283
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/views/coupon.php:140
+msgid "Repeat claim policy (when email/browser limit is active)"
+msgstr ""
+
+#: includes/admin/views/coupon.php:44
+msgid "Require customer email before revealing the discount?"
+msgstr ""
+
+#: includes/admin/views/general.php:44
+msgid "Require email address before issuing coupon"
+msgstr ""
+
+#: includes/admin/views/advanced.php:104
+msgid "Reset All Settings to Defaults"
+msgstr ""
+
+#: includes/admin/views/design.php:48
+msgid "Reset Default Appearance"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:252
+msgid "Reset Visitor Display Records (Show Again to Everyone)"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:128
+msgid "Reset popup appearance (colors, font, and dimensions) to defaults? Saved text content will be preserved."
+msgstr ""
+
+#: includes/admin/views/coupon.php:62
+msgid "Restrict each coupon to the claiming email (email_restrictions)"
+msgstr ""
+
+#: includes/admin/views/design.php:436
+msgid "Retry message"
+msgstr ""
+
+#: includes/class-scp-settings.php:137
+msgid "Reveal animation message"
+msgstr ""
+
+#: includes/class-scp-settings.php:136
+msgid "Reveal button label"
+msgstr ""
+
+#: includes/class-scp-settings.php:246
+msgid "Reveal my discount"
+msgstr ""
+
+#: includes/class-scp-settings.php:139
+msgid "Revealed coupon description"
+msgstr ""
+
+#: includes/class-scp-settings.php:138
+msgid "Revealed discount heading"
+msgstr ""
+
+#: includes/class-scp-settings.php:162
+msgid "Revealed gift heading"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:134
+#: includes/admin/views/claims.php:184
+msgid "Revoke"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:136
+#: includes/admin/class-scp-admin.php:588
+#: includes/admin/views/claims.php:87
+msgid "Revoked"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:133
+msgid "Revoking..."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:180
+msgid "Right"
+msgstr ""
+
+#: includes/class-scp-settings.php:258
+msgid "Rub the gold surface of the card to uncover your discount code."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:675
+#: includes/class-scp-settings.php:306
+msgid "Ruby Envelope"
+msgstr ""
+
+#: includes/admin/views/advanced.php:96
+msgid "Run Cleanup & Expiry Sync Now"
+msgstr ""
+
+#: includes/admin/views/general.php:37
+msgid "Runs according to configured display rules and delay. Shortcode buttons continue to work manually even when this is off."
+msgstr ""
+
+#: includes/admin/views/design.php:570
+msgid "Safe sandbox mode: no real coupons or claim records are created"
+msgstr ""
+
+#: includes/admin/views/design.php:584
+msgid "Sample WooCommerce Store (Simulated Preview Background)"
+msgstr ""
+
+#: includes/admin/views/advanced.php:80
+msgid "Save Advanced Settings"
+msgstr ""
+
+#: includes/admin/views/coupon.php:172
+msgid "Save Coupon & Limit Settings"
+msgstr ""
+
+#: includes/admin/views/fonts.php:319
+msgid "Save Custom Font"
+msgstr ""
+
+#: includes/admin/views/design.php:550
+msgid "Save Design & Content Settings"
+msgstr ""
+
+#: includes/admin/views/discount.php:134
+msgid "Save Discount Configuration"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:210
+msgid "Save Display Rules & Schedule"
+msgstr ""
+
+#: includes/admin/views/fonts.php:119
+msgid "Save Font Assignments"
+msgstr ""
+
+#: includes/admin/views/general.php:83
+msgid "Save General Settings"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:183
+msgid "Scheduled cleanup completed successfully."
+msgstr ""
+
+#: includes/class-scp-settings.php:38
+msgid "Scratch Card"
+msgstr ""
+
+#: includes/class-scp-settings.php:143
+msgid "Scratch card title"
+msgstr ""
+
+#: includes/class-scp-settings.php:151
+msgid "Scratch completion message"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:339
+#: includes/class-scp-display-rules.php:255
+#: includes/class-scp-settings.php:259
+msgid "Scratch here"
+msgstr ""
+
+#: includes/class-scp-settings.php:147
+msgid "Scratch instructions"
+msgstr ""
+
+#: includes/class-scp-settings.php:253
+msgid "Scratch your discount card"
+msgstr ""
+
+#: includes/admin/views/claims.php:80
+msgid "Search"
+msgstr ""
+
+#: includes/admin/views/claims.php:80
+msgid "Search email, coupon code, or phone..."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:625
+#: includes/class-scp-settings.php:282
+msgid "Second card"
+msgstr ""
+
+#: includes/admin/views/design.php:388
+msgid "Secondary button (dismiss)"
+msgstr ""
+
+#: includes/admin/views/design.php:175
+msgid "Secondary button background (transparent or Hex)"
+msgstr ""
+
+#: includes/admin/views/design.php:180
+msgid "Secondary button text color (optional Hex)"
+msgstr ""
+
+#: includes/admin/views/design.php:140
+msgid "Secondary text color (optional Hex)"
+msgstr ""
+
+#: includes/admin/views/design.php:315
+msgid "Section spacing density"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:101
+msgid "Security verification failed. Please refresh the page and try again."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:130
+msgid "Select or upload font file"
+msgstr ""
+
+#: includes/class-scp-settings.php:171
+msgid "Selection instructions"
+msgstr ""
+
+#: includes/class-scp-settings.php:179
+msgid "Selection result heading"
+msgstr ""
+
+#: includes/class-scp-fonts.php:143
+#: includes/class-scp-fonts.php:163
+msgid "SemiBold"
+msgstr ""
+
+#: includes/admin/views/design.php:210
+#: includes/admin/views/design.php:268
+#: includes/admin/views/design.php:282
+msgid "SemiBold (600)"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:46
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:185
+msgid "Settings imported and applied successfully."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:181
+msgid "Settings saved successfully."
+msgstr ""
+
+#: includes/admin/views/design.php:587
+msgid "Shop"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:146
+msgid "Shop page"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:132
+msgid "Shortcode copied"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:34
+msgid "Shortcode for Gutenberg, Elementor, and pages:"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:140
+msgid "Show on desktop"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:141
+msgid "Show on mobile"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:126
+msgid "Show only on first visit"
+msgstr ""
+
+#: includes/admin/views/general.php:52
+msgid "Show phone number field"
+msgstr ""
+
+#: includes/admin/views/general.php:68
+msgid "Show privacy consent checkbox"
+msgstr ""
+
+#: includes/admin/views/design.php:348
+msgid "Slide up"
+msgstr ""
+
+#: includes/admin/views/design.php:197
+#: includes/admin/views/display-rules.php:172
+msgid "Small"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:78
+msgid "Smart Coupon Popup"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:169
+#: includes/class-scp-privacy.php:33
+#: includes/class-scp-privacy.php:47
+msgid "Smart Coupon Popup for WooCommerce"
+msgstr ""
+
+#: includes/class-scp-plugin.php:73
+msgid "Smart Coupon Popup for WooCommerce requires WooCommerce to be active in order to generate automatic coupons. Please activate WooCommerce first."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:28
+msgid "Smart Display Scheduling, Targeting Rules & Shortcode"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:67
+msgid "Smart hourly cooldown (recommended)"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:166
+msgid "Soft"
+msgstr ""
+
+#: includes/admin/views/design.php:346
+msgid "Soft scale"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:164
+msgid "Solid"
+msgstr ""
+
+#: includes/admin/views/design.php:104
+msgid "Solid color or theme default"
+msgstr ""
+
+#: includes/class-scp-settings.php:312
+msgid "Solve the puzzle for a discount"
+msgstr ""
+
+#: includes/admin/views/claims.php:106
+msgid "Sort by"
+msgstr ""
+
+#: includes/admin/views/claims.php:113
+msgid "Sort order"
+msgstr ""
+
+#: includes/class-scp-settings.php:269
+msgid "Special gift for first-time and guest shoppers"
+msgstr ""
+
+#: includes/class-scp-settings.php:303
+msgid "Special reward for today’s order"
+msgstr ""
+
+#: includes/class-scp-settings.php:123
+msgid "Spin button label"
+msgstr ""
+
+#: includes/class-scp-settings.php:232
+msgid "Spin the store discount wheel"
+msgstr ""
+
+#: includes/class-scp-settings.php:235
+msgid "Spin the wheel"
+msgstr ""
+
+#: includes/class-scp-settings.php:124
+msgid "Spinning & processing message"
+msgstr ""
+
+#: includes/class-scp-settings.php:239
+msgid "Spinning is temporarily unavailable. Please try again shortly."
+msgstr ""
+
+#: includes/class-scp-settings.php:238
+msgid "Spinning the wheel..."
+msgstr ""
+
+#: includes/class-scp-settings.php:29
+msgid "Spinning wheel with percentage slices, precise pointer, and winner highlight"
+msgstr ""
+
+#: includes/class-scp-settings.php:214
+msgid "Start / claim button label"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:66
+msgid "Statistics"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:326
+#: includes/admin/views/claims.php:110
+#: includes/admin/views/dashboard.php:114
+#: includes/class-scp-privacy.php:76
+msgid "Status"
+msgstr ""
+
+#: includes/admin/views/general.php:77
+msgid "Stores daily aggregate counters per design without collecting extra personal data."
+msgstr ""
+
+#: includes/admin/views/design.php:339
+msgid "Strong"
+msgstr ""
+
+#: includes/admin/views/design.php:337
+msgid "Subtle"
+msgstr ""
+
+#: includes/admin/views/design.php:412
+msgid "Success description"
+msgstr ""
+
+#: includes/admin/views/design.php:408
+msgid "Success heading"
+msgstr ""
+
+#: includes/admin/views/statistics.php:58
+msgid "Successful Claims (Total Coupons)"
+msgstr ""
+
+#: includes/class-scp-settings.php:257
+msgid "Swipe across the card to reveal your code"
+msgstr ""
+
+#: includes/admin/views/design.php:572
+msgid "Switch preview viewport size"
+msgstr ""
+
+#: includes/class-scp-fonts.php:123
+msgid "System / WordPress Default"
+msgstr ""
+
+#: includes/admin/views/design.php:574
+msgid "Tablet (768px)"
+msgstr ""
+
+#: includes/class-scp-settings.php:314
+msgid "Tap any two tiles to swap them. Once ordered, your coupon code will be issued."
+msgstr ""
+
+#: includes/class-scp-settings.php:304
+msgid "Tap one of the three envelopes below to reveal your prize."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:702
+msgid "Tap two tiles to swap them until they are ordered 1 to 4."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:674
+#: includes/class-scp-settings.php:305
+msgid "Teal Envelope"
+msgstr ""
+
+#: includes/admin/views/statistics.php:83
+msgid "The chart will populate automatically after the first impression or claim."
+msgstr ""
+
+#: includes/class-scp-claim-manager.php:186
+msgid "The discount campaign is currently inactive."
+msgstr ""
+
+#: includes/class-scp-discount-engine.php:96
+msgid "The discount percentage range is invalid."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:416
+msgid "The imported JSON text is invalid."
+msgstr ""
+
+#: includes/admin/views/fonts.php:107
+#: includes/admin/views/fonts.php:113
+msgid "The quick brown fox jumps over the lazy dog 12345"
+msgstr ""
+
+#: includes/class-scp-claim-manager.php:190
+msgid "The store system is unavailable to issue discount coupons."
+msgstr ""
+
+#: includes/class-scp-settings.php:237
+msgid "The top pointer stops on your winning discount percentage."
+msgstr ""
+
+#: includes/class-scp-fonts.php:138
+#: includes/class-scp-fonts.php:158
+msgid "Thin"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:629
+#: includes/class-scp-settings.php:284
+msgid "Third card"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:348
+msgid "This code is generated for visual preview only."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:261
+msgid "This discount offer was recently shown to you. Please try again after the cooldown period."
+msgstr ""
+
+#: includes/class-scp-claim-manager.php:237
+msgid "This offer is reserved for new and guest customers."
+msgstr ""
+
+#: includes/class-scp-settings.php:49
+msgid "Three distinct gift cards for visitors to choose from and claim a random discount"
+msgstr ""
+
+#: includes/class-scp-settings.php:59
+msgid "Three sealed colorful envelopes that slide open to reveal a discount voucher"
+msgstr ""
+
+#: includes/admin/views/claims.php:104
+msgid "To date"
+msgstr ""
+
+#: includes/class-scp-settings.php:361
+msgid "Too many requests. Please try again later."
+msgstr ""
+
+#: includes/admin/views/dashboard.php:148
+msgid "Top design by claims"
+msgstr ""
+
+#: includes/admin/views/statistics.php:143
+msgid "Total Claims"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:38
+msgid "Total Coupons Issued"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:80
+msgid "Total Discount % Distributed"
+msgstr ""
+
+#. translators: %s: total matching records
+#: includes/admin/views/claims.php:67
+#, php-format
+msgid "Total matching records: %s"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:240
+msgid "Total recorded popup displays"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:224
+msgid "Total tracked visitors"
+msgstr ""
+
+#: includes/admin/views/general.php:76
+msgid "Track impressions, interactions, and conversions"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:218
+msgid "Tracks visitors via random hashed tokens and account sync without affecting customer coupon history."
+msgstr ""
+
+#: includes/class-scp-settings.php:233
+msgid "Try your luck to unlock an exclusive coupon code"
+msgstr ""
+
+#: includes/class-scp-settings.php:291
+msgid "Turn the combination dial or click the unlock button to reveal your discount."
+msgstr ""
+
+#: includes/class-scp-display-rules.php:660
+msgid "Turn vault dial to unlock"
+msgstr ""
+
+#: includes/admin/views/fonts.php:62
+msgid "Typography & Active Font Assignments"
+msgstr ""
+
+#: includes/class-scp-discount-engine.php:205
+msgid "Unable to generate a unique coupon code."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:293
+#: includes/admin/class-scp-admin.php:363
+#: includes/admin/class-scp-admin.php:387
+#: includes/admin/class-scp-admin.php:403
+#: includes/admin/class-scp-admin.php:448
+#: includes/admin/class-scp-admin.php:472
+#: includes/admin/class-scp-admin.php:496
+#: includes/admin/class-scp-admin.php:530
+#: includes/admin/class-scp-admin.php:557
+#: includes/class-scp-ajax-rest.php:275
+msgid "Unauthorized access."
+msgstr ""
+
+#: includes/class-scp-settings.php:128
+msgid "Unavailable / retry message"
+msgstr ""
+
+#: includes/admin/views/coupon.php:90
+msgid "Unlimited"
+msgstr ""
+
+#: includes/admin/views/coupon.php:104
+msgid "Unlimited per user"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:663
+msgid "Unlock"
+msgstr ""
+
+#: includes/class-scp-settings.php:188
+msgid "Unlock button label"
+msgstr ""
+
+#: includes/class-scp-settings.php:190
+msgid "Unlock success heading"
+msgstr ""
+
+#: includes/class-scp-settings.php:289
+msgid "Unlock the discount vault"
+msgstr ""
+
+#: includes/class-scp-settings.php:292
+msgid "Unlock vault"
+msgstr ""
+
+#: includes/class-scp-settings.php:295
+msgid "Unlocking the vault..."
+msgstr ""
+
+#: includes/admin/views/claims.php:100
+#: includes/admin/views/claims.php:170
+msgid "Unused"
+msgstr ""
+
+#: includes/admin/views/fonts.php:318
+msgid "Update Custom Font"
+msgstr ""
+
+#: includes/admin/views/discount.php:71
+msgid "Uppercase letters only"
+msgstr ""
+
+#: includes/admin/views/claims.php:138
+msgid "Usage"
+msgstr ""
+
+#: includes/admin/views/coupon.php:88
+msgid "Usage limit per coupon (usage_limit)"
+msgstr ""
+
+#: includes/admin/views/coupon.php:102
+msgid "Usage limit per user (usage_limit_per_user)"
+msgstr ""
+
+#: includes/admin/views/design.php:509
+msgid "Use independent text only for this style (even if global override is off)"
+msgstr ""
+
+#: includes/admin/views/fonts.php:135
+msgid "Use the form below to upload or link your own WOFF2, WOFF, TTF, OTF, EOT, or SVG font files."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:131
+msgid "Use this font file"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:327
+#: includes/admin/class-scp-admin.php:586
+#: includes/admin/views/claims.php:85
+#: includes/admin/views/claims.php:164
+#: includes/admin/views/statistics.php:144
+msgid "Used"
+msgstr ""
+
+#: includes/admin/views/statistics.php:175
+msgid "Used in Orders"
+msgstr ""
+
+#: includes/admin/views/claims.php:99
+msgid "Used in order"
+msgstr ""
+
+#: includes/class-scp-settings.php:236
+msgid "Valid for orders placed with the same email address"
+msgstr ""
+
+#: includes/class-scp-settings.php:357
+msgid "Valid until {expires}."
+msgstr ""
+
+#: includes/class-scp-settings.php:185
+msgid "Vault description"
+msgstr ""
+
+#: includes/class-scp-settings.php:191
+msgid "Vault discount description"
+msgstr ""
+
+#: includes/class-scp-settings.php:184
+msgid "Vault subtitle"
+msgstr ""
+
+#: includes/class-scp-settings.php:183
+msgid "Vault title"
+msgstr ""
+
+#: includes/class-scp-settings.php:189
+msgid "Vault unlocking message"
+msgstr ""
+
+#: includes/class-scp-fonts.php:133
+msgid "Vazirmatn (Open Source, FD)"
+msgstr ""
+
+#: includes/admin/views/coupon.php:71
+msgid "Verified server-side using a normalized email hash across all browsers and devices. When disabled, the same email can claim multiple codes."
+msgstr ""
+
+#: includes/class-scp-settings.php:315
+msgid "Verify puzzle & get code"
+msgstr ""
+
+#: includes/admin/views/dashboard.php:98
+msgid "View All"
+msgstr ""
+
+#: includes/admin/views/claims.php:176
+msgid "View Coupon"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:217
+msgid "Visitor Cooldown Tracking Status"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:189
+msgid "Visitor display-cooldown records have been reset successfully."
+msgstr ""
+
+#. translators: %s: cooldown duration in hours
+#: includes/admin/views/display-rules.php:232
+#, php-format
+msgid "Visitors currently in cooldown (%sh)"
+msgstr ""
+
+#: includes/admin/views/general.php:69
+msgid "Visitors must check the consent box before submitting their claim."
+msgstr ""
+
+#: includes/class-scp-settings.php:265
+msgid "We wrapped a gift box for you"
+msgstr ""
+
+#: includes/admin/views/fonts.php:144
+msgid "Weights & Styles"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:190
+msgid "Wheel"
+msgstr ""
+
+#: includes/class-scp-settings.php:122
+msgid "Wheel & pointer hint"
+msgstr ""
+
+#: includes/class-scp-settings.php:120
+msgid "Wheel description"
+msgstr ""
+
+#: includes/class-scp-settings.php:119
+msgid "Wheel subtitle"
+msgstr ""
+
+#: includes/class-scp-settings.php:118
+msgid "Wheel title"
+msgstr ""
+
+#: includes/admin/views/advanced.php:47
+msgid "When disabled, claim logs are retained for reporting and duplicate prevention."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:119
+msgid "When disabled, clicking the shortcode button always opens the popup. When enabled, it also respects the hourly cooldown."
+msgstr ""
+
+#: includes/admin/views/general.php:29
+msgid "When disabled, neither automatic popups nor shortcode triggers will run on the frontend."
+msgstr ""
+
+#: includes/admin/views/coupon.php:158
+msgid "When disabled, only guest emails without an existing WordPress account can claim."
+msgstr ""
+
+#: includes/admin/views/coupon.php:63
+msgid "When enabled and an email is provided, WooCommerce allows redemption only for that email at checkout. When disabled, other shoppers can also use the code."
+msgstr ""
+
+#: includes/admin/views/design.php:475
+msgid "When enabled, filled fields for the active design override the global defaults while empty fields keep inheriting automatically."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:48
+msgid "When enabled, the popup appears on the first eligible page and stays suppressed until the cooldown window ends."
+msgstr ""
+
+#: includes/admin/views/coupon.php:45
+msgid "When set to Yes, visitors must provide a valid email first. When set to No, coupons are issued without email and no email restriction is attached."
+msgstr ""
+
+#: includes/admin/views/display-rules.php:127
+msgid "Will not reopen automatically on subsequent browser visits."
+msgstr ""
+
+#: includes/class-scp-settings.php:126
+#: includes/class-scp-settings.php:163
+msgid "Winner description"
+msgstr ""
+
+#: includes/class-scp-settings.php:125
+#: includes/class-scp-settings.php:152
+msgid "Winner heading"
+msgstr ""
+
+#: includes/admin/views/display-rules.php:144
+msgid "WooCommerce Pages"
+msgstr ""
+
+#: includes/class-scp-discount-engine.php:273
+msgid "WooCommerce is not active."
+msgstr ""
+
+#: includes/class-scp-settings.php:367
+msgid "Works with guest checkout, no account required"
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:346
+msgid "Yes"
+msgstr ""
+
+#: includes/admin/views/coupon.php:49
+msgid "Yes (email required)"
+msgstr ""
+
+#: includes/class-scp-ajax-rest.php:254
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:250
+msgid "You do not have permission to save settings."
+msgstr ""
+
+#: includes/admin/class-scp-admin.php:151
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/class-scp-settings.php:358
+msgid "You have already claimed a discount code with this email or browser."
+msgstr ""
+
+#: includes/admin/views/fonts.php:127
+msgid "Your Custom Fonts"
+msgstr ""
+
+#: includes/class-scp-display-rules.php:590
+msgid "Your discount code is ready"
+msgstr ""
+
+#: includes/class-scp-settings.php:366
+msgid "Your email is only stored to enforce coupon limits and prevent duplicate claims."
+msgstr ""
+
+#: includes/class-scp-settings.php:354
+msgid "Your exclusive {percent}% discount code:"
+msgstr ""
+
+#: includes/class-scp-settings.php:254
+msgid "Your gift percentage is hidden under the foil layer"
+msgstr ""
+
+#: includes/class-scp-settings.php:243
+msgid "Your mystery discount is ready"
+msgstr ""
+
+#: includes/class-scp-settings.php:300
+msgid "Your percentage discount card is sealed inside one of these envelopes"
+msgstr ""
+
+#: includes/class-scp-settings.php:290
+msgid "Your personal coupon code is locked inside the vault"
+msgstr ""
+
+#: includes/class-scp-fonts.php:124
+msgid "Zero font file downloads; uses your device and WordPress default typeface."
+msgstr ""
+
+#: includes/admin/views/fonts.php:232
+msgid "e.g. My Brand Font"
+msgstr ""
+
+#: includes/admin/views/fonts.php:291
+msgid "optional"
+msgstr ""

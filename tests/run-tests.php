@@ -32,9 +32,11 @@ scp_assert( '1.2.0' === get_option( 'scp_db_version' ), 'DB version stored accur
 scp_assert( count( SCP_Settings::get_designs() ) === 8, 'All 8 popup styles registered' );
 scp_assert( wp_next_scheduled( SCP_Cron::HOOK_NAME ) !== false, 'Cron event scheduled on activation' );
 
-// 2. Font asset inspection & selective CSS loading.
-$families = SCP_Fonts::get_families();
-scp_assert( count( $families ) === 5, 'All 5 font families registered' );
+// 2. Open-source font asset inspection, selective CSS loading & Custom Font Manager.
+$families = SCP_Fonts::get_builtin_families();
+scp_assert( count( $families ) === 3 && isset( $families['system'], $families['vazirmatn'], $families['estedad'] ), 'All 3 GPL/OFL built-in font families registered (commercial fonts removed)' );
+scp_assert( ! is_dir( SCP_PLUGIN_DIR . 'fonts/dana' ) && ! is_dir( SCP_PLUGIN_DIR . 'fonts/irsansx' ) && ! is_dir( SCP_PLUGIN_DIR . 'fonts/iryekan' ) && ! is_dir( SCP_PLUGIN_DIR . 'fonts/peyda' ), 'All 4 commercial font directories deleted from disk' );
+scp_assert( file_exists( SCP_PLUGIN_DIR . 'fonts/vazirmatn/OFL.txt' ) && file_exists( SCP_PLUGIN_DIR . 'fonts/estedad/OFL.txt' ), 'SIL OFL 1.1 license files bundled for Vazirmatn and Estedad' );
 $all_fonts_exist = true;
 foreach ( $families as $slug => $fam ) {
 	foreach ( $fam['weights'] as $w => $files ) {
@@ -47,8 +49,60 @@ foreach ( $families as $slug => $fam ) {
 	}
 }
 scp_assert( $all_fonts_exist, 'Every declared WOFF/WOFF2 file exists on disk with exact case-sensitive path' );
-$css_dana = SCP_Fonts::build_frontend_css( 'dana', 400, 700 );
-scp_assert( strpos( $css_dana, 'SCP-Dana' ) !== false && strpos( $css_dana, 'SCP-Peyda' ) === false, 'Frontend CSS loads only the selected font family' );
+$css_vaz = SCP_Fonts::build_frontend_css( 'vazirmatn', 400, 700 );
+scp_assert( strpos( $css_vaz, 'SCP-Vazirmatn' ) !== false && strpos( $css_vaz, 'SCP-Estedad' ) === false, 'Frontend CSS loads only the selected font family' );
+$css_sys = SCP_Fonts::build_frontend_css( 'system', 400, 700 );
+scp_assert( strpos( $css_sys, '@font-face' ) === false && strpos( $css_sys, '--scp-font-family:' ) !== false, 'System default font emits zero @font-face downloads' );
+
+// Locale-aware automatic default font resolution.
+$GLOBALS['scp_test_locale'] = 'fa_IR';
+scp_assert( SCP_Fonts::resolve_slug( 'default' ) === 'vazirmatn', 'Persian locale defaults automatically to Vazirmatn' );
+$GLOBALS['scp_test_locale'] = 'en_US';
+scp_assert( SCP_Fonts::resolve_slug( 'default' ) === 'system', 'English locale defaults automatically to WordPress System font' );
+
+// Custom Font CRUD (optional formats, weight + italic style, separate admin/frontend selection).
+$saved_cf = SCP_Settings::save_custom_font(
+	array(
+		'name'       => 'My Brand',
+		'css_family' => 'MyBrandFont',
+		'fallback'   => 'sans-serif',
+		'variants'   => array(
+			array(
+				'weight' => '400',
+				'style'  => 'normal',
+				'files'  => array( 'woff' => 'https://example.test/fonts/mybrand-regular.woff' ),
+			),
+			array(
+				'weight' => '700',
+				'style'  => 'italic',
+				'files'  => array(
+					'woff2' => 'https://example.test/fonts/mybrand-bold-italic.woff2',
+					'ttf'   => 'https://example.test/fonts/mybrand-bold-italic.ttf',
+					'otf'   => 'https://example.test/fonts/mybrand-bold-italic.otf',
+					'eot'   => 'https://example.test/fonts/mybrand-bold-italic.eot',
+					'svg'   => 'https://example.test/fonts/mybrand-bold-italic.svg',
+				),
+			),
+		),
+	)
+);
+scp_assert( ! is_wp_error( $saved_cf ) && $saved_cf['id'] === 'my-brand', 'Custom font saves cleanly with optional single/multi formats' );
+$cf_slug = 'custom_' . $saved_cf['id'];
+$cf_css  = SCP_Fonts::build_font_face_css( $cf_slug );
+scp_assert( strpos( $cf_css, "font-family:'MyBrandFont'" ) !== false && strpos( $cf_css, 'font-style:italic;font-weight:700' ) !== false, 'Custom font CSS preserves weight and italic style' );
+scp_assert( strpos( $cf_css, "format('woff')" ) !== false && strpos( $cf_css, "format('truetype')" ) !== false && strpos( $cf_css, "format('opentype')" ) !== false && strpos( $cf_css, "format('embedded-opentype')" ) !== false && strpos( $cf_css, "format('svg')" ) !== false && strpos( $cf_css, "format('woff2')" ) !== false, 'Custom font CSS outputs all 6 supported font formats (woff2, woff, ttf, otf, eot, svg)' );
+
+// Reject custom font with no files.
+$bad_cf = SCP_Settings::save_custom_font( array( 'name' => 'Empty Font', 'variants' => array( array( 'weight' => '400', 'style' => 'normal', 'files' => array() ) ) ) );
+scp_assert( is_wp_error( $bad_cf ) && $bad_cf->get_error_code() === 'scp_font_file_required', 'Custom font validation rejects empty font file list' );
+
+// Separate admin vs frontend assignment & graceful fallback on delete.
+SCP_Settings::sanitize_section( 'fonts', array( 'admin_font_family' => $cf_slug, 'frontend_font_family' => 'estedad' ) );
+scp_assert( SCP_Settings::get( 'fonts', 'admin_font_family' ) === $cf_slug && SCP_Settings::get( 'design', 'font_family' ) === 'estedad', 'Admin and frontend fonts are assigned independently' );
+$adm_ui_css = SCP_Fonts::build_admin_ui_css( $cf_slug );
+scp_assert( strpos( $adm_ui_css, '--scp-adm-font-family:' ) !== false && strpos( $adm_ui_css, 'MyBrandFont' ) !== false, 'Admin UI CSS applies selected custom font' );
+SCP_Settings::delete_custom_font( $saved_cf['id'] );
+scp_assert( SCP_Settings::get( 'fonts', 'admin_font_family' ) === 'default' && SCP_Settings::get( 'design', 'font_family' ) === 'estedad', 'Deleting custom font resets only affected selector to default' );
 
 // 3. Random discount configuration (Method A vs Method B).
 $settings = SCP_Settings::get_all();
@@ -420,7 +474,52 @@ SCP_Settings::sanitize_section( 'design', $persisted_design );
 $after_reset = SCP_Settings::get( 'design' );
 scp_assert( 'solid' === $after_reset['appearance']['bg_type'] && 'تیتر اختصاصی گاوصندوق' === $after_reset['content']['per_design']['mystery_vault']['title'], 'Resetting appearance restores default colors/bg while preserving custom popup texts' );
 
-// 13. Deactivation unschedules cron.
+// 13. Bilingual i18n, real MO translation loading, RTL/LTR switching, Persian digit normalization & docs.
+$GLOBALS['scp_test_locale'] = 'en_US';
+$GLOBALS['scp_test_mo_strings'] = array();
+$en_popup = SCP_Display_Rules::get_popup_markup( SCP_Settings::get_all(), false, 'discount_puzzle' );
+scp_assert( strpos( $en_popup, 'dir="ltr"' ) !== false && strpos( $en_popup, 'lang="en-US"' ) !== false, 'English popup renders with dir=ltr and lang=en-US' );
+scp_assert( strpos( $en_popup, 'data-scp-tile-val="2">2<' ) !== false, 'English popup renders ASCII puzzle digits' );
+
+$GLOBALS['scp_test_is_admin'] = true;
+$_GET['tab'] = 'dashboard';
+ob_start();
+SCP_Admin::render_page();
+$en_admin = ob_get_clean();
+scp_assert( strpos( $en_admin, 'dir="ltr"' ) !== false && strpos( $en_admin, 'Campaign Performance Overview' ) !== false, 'English admin renders LTR with English headings' );
+
+// Load compiled Persian MO file and verify real gettext translation resolution + RTL output.
+$GLOBALS['scp_test_locale'] = 'fa_IR';
+scp_load_textdomain();
+scp_assert( count( $GLOBALS['scp_test_mo_strings'] ) >= 740, 'Compiled Persian MO file loads cleanly with all v1.3.0 strings' );
+scp_assert( __( 'Lucky Wheel', 'smart-coupon-popup' ) === 'گردونه شانس', 'Persian MO translates Lucky Wheel accurately' );
+scp_assert( __( 'Preview Popup', 'smart-coupon-popup' ) === 'پیش‌نمایش پاپ‌آپ', 'Persian MO translates Preview Popup with proper half-spaces' );
+
+$fa_popup = SCP_Display_Rules::get_popup_markup( SCP_Settings::get_all(), false, 'discount_puzzle' );
+scp_assert( strpos( $fa_popup, 'dir="rtl"' ) !== false && strpos( $fa_popup, 'lang="fa-IR"' ) !== false, 'Persian popup renders with dir=rtl and lang=fa-IR' );
+scp_assert( strpos( $fa_popup, 'data-scp-tile-val="2">۲<' ) !== false, 'Persian popup renders Persian puzzle digits' );
+
+ob_start();
+SCP_Admin::render_page();
+$fa_admin = ob_get_clean();
+scp_assert( strpos( $fa_admin, 'dir="rtl"' ) !== false && strpos( $fa_admin, 'نمای کلی عملکرد کمپین تخفیف' ) !== false, 'Persian admin renders RTL with translated Persian headings' );
+
+// Verify Settings action link helper.
+$action_links = SCP_Admin::add_plugin_action_links( array( '<a href="#">Deactivate</a>' ) );
+scp_assert( count( $action_links ) === 2 && strpos( $action_links[0], 'تنظیمات' ) !== false, 'Plugins screen Settings action link renders translated label' );
+
+// Verify Persian digits accepted in Method A specific percentage values.
+$fa_digits_res = SCP_Settings::sanitize_section( 'discount', array( 'method' => 'specific', 'specific_values_raw' => '۵، ۱۰، ۱۵، ۲۰' ) );
+scp_assert( empty( $fa_digits_res['errors'] ) && SCP_Settings::get( 'discount', 'specific_values' ) === array( 5, 10, 15, 20 ), 'Method A discount parser accepts Persian digits and commas' );
+
+// Reset locale back to en_US and verify required repo/WP.org files exist.
+$GLOBALS['scp_test_locale'] = 'en_US';
+$GLOBALS['scp_test_mo_strings'] = array();
+foreach ( array( 'readme.txt', 'README.md', 'README.fa.md', 'CHANGELOG.md', 'LICENSE', 'languages/smart-coupon-popup.pot', 'languages/smart-coupon-popup-fa_IR.po', 'languages/smart-coupon-popup-fa_IR.mo', 'languages/index.php' ) as $doc_file ) {
+	scp_assert( file_exists( ABSPATH . $doc_file ) && filesize( ABSPATH . $doc_file ) > 10, "Required publishing file exists: {$doc_file}" );
+}
+
+// 14. Deactivation unschedules cron.
 scp_deactivate_plugin();
 scp_assert( wp_next_scheduled( SCP_Cron::HOOK_NAME ) === false, 'Cron event unscheduled on deactivation' );
 

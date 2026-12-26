@@ -19,19 +19,20 @@ desktop.ini
 node_modules
 vendor
 
-# Build artifacts
+# Build artifacts & release packages
 coverage
 .phpunit.cache
+release/
 
 # Environment and secrets
 .env
-.env.
+.env.*
 !.env.example
 
 # Local configuration
 wp-config.php
 
 # Archives
-.zip
-.tar
-.gz
+*.zip
+*.tar
+*.gz

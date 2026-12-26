@@ -1,12 +1,13 @@
 <?php
 /**
- * Plugin Name: پاپ‌آپ تخفیف هوشمند ووکامرس
- * Plugin URI: https://example.com/smart-coupon-popup
- * Description: افزونه حرفه‌ای تولید کد تخفیف درصدی تصادفی ووکامرس با هشت طراحی پاپ‌آپ تعاملی، پشتیبانی کامل از حالت روشن/تاریک، فونت‌های فارسی محلی، پیشگیری از تکرار و داشبورد کامل فارسی.
- * Version: 1.2.0
+ * Plugin Name: Smart Coupon Popup for WooCommerce
+ * Plugin URI: https://github.com/DeadForNothing/smart-woocommerce-coupon-popup
+ * Description: Interactive WooCommerce discount popup plugin that generates real random percentage coupons with 8 game-style designs, light/dark modes, custom font manager, smart cooldowns, and full RTL/LTR & i18n support.
+ * Version: 1.3.0
  * Requires at least: 6.2
  * Requires PHP: 7.4
- * Author: Smart Coupon Team
+ * Author: AliReza Jafari
+ * Author URI: https://github.com/DeadForNothing
  * Text Domain: smart-coupon-popup
  * Domain Path: /languages
  * Requires Plugins: woocommerce
@@ -22,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SCP_VERSION', '1.2.0' );
+define( 'SCP_VERSION', '1.3.0' );
 define( 'SCP_DB_VERSION', '1.2.0' );
 define( 'SCP_PLUGIN_FILE', __FILE__ );
 define( 'SCP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -58,9 +59,18 @@ add_action(
 );
 
 /**
+ * Load plugin text domain on init (WordPress 6.7+ compliant).
+ */
+function scp_load_textdomain() {
+	load_plugin_textdomain( 'smart-coupon-popup', false, dirname( SCP_PLUGIN_BASENAME ) . '/languages' );
+}
+add_action( 'init', 'scp_load_textdomain', 0 );
+
+/**
  * Plugin activation callback.
  */
 function scp_activate_plugin() {
+	scp_load_textdomain();
 	SCP_Database::install();
 	SCP_Settings::ensure_defaults();
 	SCP_Cron::schedule();

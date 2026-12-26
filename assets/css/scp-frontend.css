@@ -46,8 +46,14 @@
   font-family: var(--scp-font-family);
   font-weight: var(--scp-font-body-weight);
   direction: rtl;
-  text-align: right;
+  text-align: start;
   box-sizing: border-box;
+}
+
+.scp-root[dir="ltr"],
+.scp-trigger-wrap[dir="ltr"] {
+  direction: ltr;
+  text-align: start;
 }
 
 /* Scoped CSS Isolation for Popup Buttons (prevents WordPress theme overrides without touching site buttons) */

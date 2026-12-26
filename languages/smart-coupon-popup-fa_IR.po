@@ -1,0 +1,3128 @@
+# Copyright (C) 2026 AliReza Jafari
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Smart Coupon Popup for WooCommerce 1.3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/DeadForNothing/smart-woocommerce-coupon-popup/issues\n"
+"POT-Creation-Date: 2026-12-26 03:35+0330\n"
+"PO-Revision-Date: 2026-12-26 03:36+0330\n"
+"Last-Translator: AliReza Jafari <JAlireza139@gmail.com>\n"
+"Language-Team: Persian (Iran)\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n==0 || n==1);\n"
+"X-Domain: smart-coupon-popup\n"
+
+
+#. translators: 1: date, 2: impressions count, 3: claims count
+#: includes/admin/views/statistics.php:105
+#, php-format
+msgid "%1$s | Impressions: %2$d | Claims: %3$d"
+msgstr "%1$s | نمایش: %2$d | دریافت: %3$d"
+
+#: includes/class-scp-settings.php:349
+msgid "09123456789"
+msgstr "09123456789"
+
+#: includes/admin/views/coupon.php:122
+msgid "1 hour"
+msgstr "۱ ساعت"
+
+#: includes/admin/views/coupon.php:91
+msgid "1 time only"
+msgstr "فقط ۱ بار قابل استفاده"
+
+#: includes/admin/views/coupon.php:105
+msgid "1 time per user"
+msgstr "۱ بار برای هر کاربر"
+
+#: includes/admin/views/design.php:58
+msgid "1. Choose Popup Style (8 Interactive Designs)"
+msgstr "۱. انتخاب سبک پاپ‌آپ (۸ طراحی تعاملی)"
+
+#: includes/admin/views/coupon.php:40
+msgid "1. Independent Email & Duplicate Claim Controls"
+msgstr "۱. کنترل مستقل ایمیل و تکرار دریافت"
+
+#: includes/admin/views/display-rules.php:43
+msgid "1. Smart Scheduling & Display Frequency"
+msgstr "۱. زمان‌بندی هوشمند و تناوب نمایش"
+
+#: includes/admin/views/fonts.php:37
+msgid "100 - Thin"
+msgstr "۱۰۰ - نازک (Thin)"
+
+#: includes/admin/views/coupon.php:124
+msgid "12 hours"
+msgstr "۱۲ ساعت"
+
+#: includes/admin/views/coupon.php:128
+msgid "14 days"
+msgstr "۱۴ روز"
+
+#: includes/admin/views/design.php:81
+msgid "2. Global Appearance Settings (Optional)"
+msgstr "۲. تنظیمات کلی ظاهر پاپ‌آپ (اختیاری)"
+
+#: includes/admin/views/display-rules.php:155
+msgid "2. Shortcode Button Settings"
+msgstr "۲. تنظیمات دکمه کد کوتاه"
+
+#: includes/admin/views/coupon.php:85
+msgid "2. WooCommerce Usage Limits"
+msgstr "۲. محدودیت دفعات استفاده ووکامرس"
+
+#: includes/admin/views/fonts.php:38
+msgid "200 - ExtraLight"
+msgstr "۲۰۰ - خیلی سبک (ExtraLight)"
+
+#: includes/admin/views/coupon.php:125
+msgid "24 hours"
+msgstr "۲۴ ساعت"
+
+#: includes/admin/views/coupon.php:126
+msgid "3 days"
+msgstr "۳ روز"
+
+#: includes/admin/views/coupon.php:117
+msgid "3. Coupon Validity & Repeat Claim Rules"
+msgstr "۳. مدت اعتبار کوپن و قوانین تکرار"
+
+#: includes/admin/views/design.php:361
+msgid "3. Global & Per-Design Content Management"
+msgstr "۳. مدیریت محتوای سراسری و اختصاصی"
+
+#: includes/admin/views/statistics.php:18
+msgid "30 Days"
+msgstr "۳۰ روزه"
+
+#: includes/admin/views/coupon.php:129
+msgid "30 days"
+msgstr "۳۰ روز"
+
+#. translators: %s: conversion rate value
+#: includes/admin/views/dashboard.php:44
+#, php-format
+msgid "30-day conversion rate: %s"
+msgstr "نرخ تبدیل ۳۰ روزه: %s"
+
+#: includes/admin/views/fonts.php:39
+msgid "300 - Light"
+msgstr "۳۰۰ - سبک (Light)"
+
+#: includes/admin/views/fonts.php:40
+msgid "400 - Regular"
+msgstr "۴۰۰ - معمولی (Regular)"
+
+#: includes/admin/views/fonts.php:41
+msgid "500 - Medium"
+msgstr "۵۰۰ - متوسط (Medium)"
+
+#: includes/admin/views/coupon.php:123
+msgid "6 hours"
+msgstr "۶ ساعت"
+
+#: includes/admin/views/fonts.php:42
+msgid "600 - SemiBold"
+msgstr "۶۰۰ - نیمه‌ضخیم (SemiBold)"
+
+#: includes/admin/views/statistics.php:17
+msgid "7 Days"
+msgstr "۷ روزه"
+
+#: includes/admin/views/coupon.php:127
+msgid "7 days"
+msgstr "۷ روز"
+
+#: includes/admin/views/fonts.php:43
+msgid "700 - Bold"
+msgstr "۷۰۰ - ضخیم (Bold)"
+
+#: includes/admin/views/fonts.php:44
+msgid "800 - ExtraBold"
+msgstr "۸۰۰ - خیلی ضخیم (ExtraBold)"
+
+#: includes/admin/views/statistics.php:19
+msgid "90 Days"
+msgstr "۹۰ روزه"
+
+#: includes/admin/views/fonts.php:45
+msgid "900 - Black"
+msgstr "۹۰۰ - سیاه (Black)"
+
+#: includes/class-scp-settings.php:266
+msgid "A percentage discount code is waiting inside"
+msgstr "درون این بسته یک کد تخفیف درصدی قرار دارد"
+
+#: includes/class-scp-settings.php:316
+msgid "A quick challenge for a real discount code"
+msgstr "چالش سریع برای دریافت کد تخفیف واقعی"
+
+#: includes/class-scp-settings.php:343
+msgid "A special discount is waiting for you"
+msgstr "تخفیف ویژه خرید برای شما آماده است"
+
+#: includes/admin/views/design.php:85
+msgid "A) Colors, Background & Backdrop Overlay"
+msgstr "الف) رنگ‌ها، پس‌زمینه و لایه محو (Backdrop)"
+
+#: includes/class-scp-settings.php:150
+msgid "Accessible keyboard button label"
+msgstr "برچسب دکمه دسترس‌پذیر صفحه‌کلید"
+
+#: includes/admin/views/claims.php:139
+#: includes/admin/views/fonts.php:146
+msgid "Actions"
+msgstr "عملیات"
+
+#: includes/admin/class-scp-admin.php:585
+#: includes/admin/views/claims.php:84
+msgid "Active"
+msgstr "فعال"
+
+#: includes/admin/views/dashboard.php:66
+msgid "Active Coupons (Unused)"
+msgstr "کوپن‌های فعال (استفاده‌نشده)"
+
+#: includes/admin/views/dashboard.php:144
+msgid "Active design"
+msgstr "طراحی فعال کنونی"
+
+#: includes/admin/views/fonts.php:217
+msgid "Add Custom Font"
+msgstr "افزودن فونت سفارشی"
+
+#: includes/admin/views/fonts.php:256
+msgid "Add Variant (Weight / Style)"
+msgstr "افزودن وزن / استایل جدید"
+
+#: includes/admin/views/fonts.php:69
+msgid "Admin panel font"
+msgstr "فونت پنل مدیریت افزونه"
+
+#: includes/admin/views/fonts.php:105
+msgid "Admin preview:"
+msgstr "پیش‌نمایش پنل مدیریت:"
+
+#: includes/admin/class-scp-admin.php:67
+msgid "Advanced"
+msgstr "تنظیمات پیشرفته"
+
+#: includes/admin/views/advanced.php:22
+msgid "Advanced Settings, Auto Cleanup & Security"
+msgstr "تنظیمات پیشرفته، پاکسازی خودکار و امنیت"
+
+#: includes/class-scp-settings.php:255
+msgid "After submitting your details, scratch the gold foil with your mouse or finger."
+msgstr "پس از ثبت اطلاعات، لایه طلایی را با ماوس یا انگشت بخراشید."
+
+#. translators: %s: number of days
+#: includes/admin/views/statistics.php:30
+#, php-format
+msgid "Aggregated report from real database records over the last %s days."
+msgstr "گزارش تجمیعی بر اساس داده‌های واقعی ثبت‌شده در بازه %s روز اخیر."
+
+#: includes/admin/views/display-rules.php:178
+msgid "Alignment"
+msgstr "ترازبندی"
+
+#: includes/admin/views/claims.php:91
+msgid "All designs"
+msgstr "همه طراحی‌ها"
+
+#: includes/admin/views/fonts.php:220
+msgid "All font file formats are optional: provide at least one format per variant (for example, WOFF2 or WOFF only). You can paste a direct URL or select/upload files from the WordPress Media Library."
+msgstr "تمامی فرمت‌های فایل فونت اختیاری هستند؛ برای هر وزن/استایل حداقل یک فرمت کافی است (مثلاً فقط WOFF2 یا فقط WOFF). می‌توانید نشانی مستقیم وارد کنید یا فایل را از کتابخانه رسانه وردپرس انتخاب/آپلود نمایید."
+
+#: includes/admin/views/dashboard.php:24
+msgid "All metrics are calculated directly from the database and real WooCommerce orders."
+msgstr "تمامی شاخص‌ها مستقیماً از پایگاه داده و سفارش‌های واقعی ووکامرس محاسبه می‌شوند."
+
+#: includes/admin/views/display-rules.php:96
+msgid "All pages except specific IDs"
+msgstr "همه صفحات به جز شناسه‌های مشخص‌شده"
+
+#: includes/admin/class-scp-admin.php:187
+msgid "All settings have been reset to defaults."
+msgstr "تمامی تنظیمات به مقادیر پیش‌فرض بازگردانی شد."
+
+#: includes/admin/views/display-rules.php:94
+msgid "All site pages"
+msgstr "همه صفحات سایت"
+
+#: includes/admin/views/claims.php:83
+msgid "All statuses"
+msgstr "همه وضعیت‌ها"
+
+#: includes/admin/views/claims.php:98
+msgid "All usage states"
+msgstr "همه وضعیت‌های مصرف"
+
+#: includes/admin/views/coupon.php:165
+msgid "Allow a new code after an unused coupon expires"
+msgstr "امکان دریافت کد جدید پس از انقضای کد استفاده‌نشده قبلی"
+
+#: includes/admin/views/coupon.php:143
+msgid "Allow again after cooldown days"
+msgstr "امکان دریافت مجدد پس از چند روز"
+
+#: includes/admin/views/advanced.php:38
+msgid "Allow deleting used coupons (off by default)"
+msgstr "اجازه حذف کوپن‌های استفاده‌شده (پیش‌فرض خاموش)"
+
+#: includes/admin/views/discount.php:127
+msgid "Allow free shipping"
+msgstr "همراه با ارسال رایگان ووکامرس"
+
+#: includes/admin/views/coupon.php:157
+msgid "Allow registered account emails to claim"
+msgstr "امکان دریافت توسط ایمیل‌های دارای حساب کاربری"
+
+#: includes/admin/views/discount.php:97
+msgid "Allowed category IDs (optional)"
+msgstr "شناسه دسته‌های مجاز (اختیاری)"
+
+#: includes/admin/views/discount.php:43
+msgid "Allowed percentages (comma or space separated, 1 to 99)"
+msgstr "درصدهای مجاز (با کاما یا فاصله جدا کنید، از ۱ تا ۹۹)"
+
+#: includes/admin/views/discount.php:87
+msgid "Allowed product IDs (optional, comma separated)"
+msgstr "شناسه محصولات مجاز (اختیاری، با کاما جدا کنید)"
+
+#: includes/admin/views/discount.php:70
+msgid "Alphanumeric (readable letters & digits)"
+msgstr "حروف و اعداد انگلیسی (خوانا)"
+
+#: includes/class-scp-settings.php:244
+msgid "An exclusive discount percentage is hidden behind this card"
+msgstr "درصد تخفیف اختصاصی پشت این کارت پنهان شده است"
+
+#: includes/admin/views/design.php:354
+msgid "Animation duration (100 to 600ms)"
+msgstr "مدت انیمیشن (۱۰۰ تا ۶۰۰ میلی‌ثانیه)"
+
+#: includes/admin/views/general.php:61
+msgid "Applies only when the phone number field is enabled above."
+msgstr "فقط زمانی اعمال می‌شود که گزینه نمایش شماره موبایل فعال باشد."
+
+#: includes/admin/views/claims.php:118
+msgid "Apply Filters"
+msgstr "اعمال فیلتر"
+
+#: includes/admin/views/display-rules.php:110
+msgid "Apply cooldown globally across all pages"
+msgstr "اعمال زمان انتظار به صورت سراسری در همه صفحات سایت"
+
+#: includes/admin/views/display-rules.php:118
+msgid "Apply cooldown to manual shortcode buttons ([smart_coupon_popup])"
+msgstr "اعمال زمان انتظار روی دکمه‌های دستی کد کوتاه ([smart_coupon_popup])"
+
+#: includes/admin/views/discount.php:120
+msgid "Apply the discount only to full-priced items."
+msgstr "کد تخفیف فقط روی کالاهای بدون تخفیف ویژه اعمال شود."
+
+#: includes/class-scp-settings.php:353
+msgid "Apply this code on the WooCommerce checkout page."
+msgstr "این کد در صفحه تسویه‌حساب ووکامرس قابل اعمال است."
+
+#: includes/admin/class-scp-admin.php:127
+msgid "Are you sure you want to clear all visitor display-cooldown records? This will not affect customer coupon claims."
+msgstr "آیا مطمئن هستید که می‌خواهید سوابق زمان انتظار نمایش همه بازدیدکنندگان را پاک کنید؟ این عمل هیچ تاثیری بر سوابق کوپن مشتریان ندارد."
+
+#: includes/admin/class-scp-admin.php:126
+msgid "Are you sure you want to reset all settings to their default values?"
+msgstr "آیا مطمئن هستید که می‌خواهید تمام تنظیمات را به حالت پیش‌فرض بازگردانید؟"
+
+#: includes/admin/class-scp-admin.php:125
+msgid "Are you sure you want to revoke this coupon code? Once revoked, it can no longer be redeemed in your store."
+msgstr "آیا از لغو این کد تخفیف اطمینان دارید؟ پس از لغو، امکان استفاده از این کد در فروشگاه وجود نخواهد داشت."
+
+#: includes/class-scp-ajax-rest.php:349
+#: includes/class-scp-display-rules.php:265
+msgid "Arrange the puzzle tiles from 1 to 4 or click the auto-complete button."
+msgstr "ابتدا قطعات پازل را از ۱ تا ۴ مرتب کنید یا دکمه تکمیل خودکار را بزنید."
+
+#: includes/class-scp-settings.php:313
+msgid "Arrange tiles 1 to 4 in order to unlock your percentage coupon"
+msgstr "با مرتب کردن قطعات ۱ تا ۴، کد تخفیف درصدی خود را آزاد کنید"
+
+#: includes/admin/views/claims.php:115
+msgid "Ascending"
+msgstr "صعودی"
+
+#: includes/admin/views/design.php:247
+#: includes/admin/views/fonts.php:72
+#: includes/admin/views/fonts.php:89
+msgid "Auto (Vazirmatn for Persian / System for English)"
+msgstr "خودکار (وزیرمتن برای فارسی / فونت سیستم برای انگلیسی)"
+
+#: includes/admin/views/design.php:92
+msgid "Auto (follow system preference)"
+msgstr "خودکار (هماهنگ با سیستم کاربر)"
+
+#: includes/admin/views/dashboard.php:158
+msgid "Auto (system preference)"
+msgstr "خودکار (بر اساس سیستم کاربر)"
+
+#: includes/admin/views/display-rules.php:65
+msgid "Auto display frequency"
+msgstr "الگوی تناوب نمایش خودکار"
+
+#: includes/class-scp-settings.php:215
+msgid "Auto-complete button label (accessible)"
+msgstr "برچسب دکمه حل خودکار (دسترس‌پذیر)"
+
+#: includes/class-scp-display-rules.php:704
+#: includes/class-scp-settings.php:318
+msgid "Auto-complete puzzle (accessible)"
+msgstr "تکمیل خودکار پازل (دسترس‌پذیر)"
+
+#. translators: 1: discount percentage, 2: customer email or guest label
+#: includes/class-scp-discount-engine.php:302
+#, php-format
+msgid "Auto-generated %1$d%% discount coupon (%2$s)"
+msgstr "کد تخفیف خودکار %1$d%% (%2$s)"
+
+#: includes/class-scp-ajax-rest.php:340
+#: includes/class-scp-display-rules.php:256
+#: includes/class-scp-display-rules.php:597
+#: includes/class-scp-settings.php:260
+msgid "Auto-scratch card (accessible)"
+msgstr "خراش خودکار کارت (دسترس‌پذیر)"
+
+#: includes/admin/views/advanced.php:30
+msgid "Automatically delete expired unused coupons"
+msgstr "پاکسازی خودکار کوپن‌های منقضی و استفاده‌نشده"
+
+#: includes/admin/views/display-rules.php:47
+msgid "Automatically show popup on site arrival"
+msgstr "نمایش خودکار پاپ‌آپ هنگام ورود بازدیدکننده"
+
+#. translators: %s: average discount percentage
+#: includes/admin/views/dashboard.php:86
+#, php-format
+msgid "Average per code: %s"
+msgstr "میانگین هر کد: %s"
+
+#: includes/admin/views/design.php:157
+msgid "B) Buttons & Close Button Style (Isolated from Theme CSS)"
+msgstr "ب) استایل دکمه‌ها و دکمه بستن (ایزوله در برابر تداخل قالب)"
+
+#: includes/admin/views/design.php:150
+msgid "Backdrop opacity (0 to 95%)"
+msgstr "شفافیت پس‌زمینه محو (۰ تا ۹۵ درصد)"
+
+#: includes/admin/views/design.php:145
+msgid "Backdrop overlay color"
+msgstr "رنگ پس‌زمینه محو پشت پاپ‌آپ (Backdrop)"
+
+#: includes/admin/views/design.php:130
+msgid "Background image URL (optional)"
+msgstr "نشانی تصویر پس‌زمینه پاپ‌آپ (اختیاری)"
+
+#: includes/admin/views/advanced.php:110
+msgid "Backup & Transfer Settings"
+msgstr "پشتیبان‌گیری و انتقال تنظیمات"
+
+#: includes/class-scp-fonts.php:146
+#: includes/class-scp-fonts.php:166
+msgid "Black"
+msgstr "سیاه (Black)"
+
+#: includes/admin/views/design.php:285
+msgid "Black (900)"
+msgstr "سیاه (900)"
+
+#: includes/admin/views/design.php:300
+msgid "Body font size (12 to 20px)"
+msgstr "اندازه فونت متن (۱۲ تا ۲۰ پیکسل)"
+
+#: includes/admin/views/design.php:261
+msgid "Body font weight"
+msgstr "وزن متن بدنه"
+
+#: includes/class-scp-fonts.php:144
+#: includes/class-scp-fonts.php:164
+msgid "Bold"
+msgstr "ضخیم (Bold)"
+
+#: includes/admin/views/design.php:211
+#: includes/admin/views/design.php:283
+msgid "Bold (700)"
+msgstr "ضخیم (700)"
+
+#: includes/class-scp-settings.php:161
+msgid "Box opening message"
+msgstr "پیام حین باز شدن جعبه"
+
+#: includes/class-scp-settings.php:249
+msgid "Breaking the card seal..."
+msgstr "در حال باز کردن مهر کارت..."
+
+#: includes/admin/views/display-rules.php:200
+msgid "Button background / border color"
+msgstr "رنگ پس‌زمینه / کادر دکمه"
+
+#: includes/admin/views/design.php:185
+msgid "Button border color (optional Hex)"
+msgstr "رنگ کادر دکمه‌ها (اختیاری، Hex)"
+
+#: includes/admin/views/design.php:190
+msgid "Button border radius (0 to 32px)"
+msgstr "گردی گوشه دکمه‌ها (۰ تا ۳۲ پیکسل)"
+
+#: includes/admin/views/design.php:204
+msgid "Button font weight"
+msgstr "وزن فونت دکمه‌ها"
+
+#: includes/admin/views/display-rules.php:186
+msgid "Button icon"
+msgstr "آیکون دکمه"
+
+#: includes/admin/views/design.php:195
+#: includes/admin/views/display-rules.php:170
+msgid "Button size"
+msgstr "اندازه دکمه"
+
+#: includes/admin/views/display-rules.php:162
+msgid "Button style"
+msgstr "سبک دکمه"
+
+#: includes/admin/views/display-rules.php:158
+msgid "Button text"
+msgstr "متن دکمه"
+
+#: includes/admin/views/display-rules.php:204
+msgid "Button text color"
+msgstr "رنگ متن دکمه"
+
+#: includes/admin/views/design.php:238
+msgid "C) Typography, Container Dimensions, Shadow & Animation"
+msgstr "ج) تایپوگرافی، ابعاد کادر، سایه و انیمیشن"
+
+#: includes/admin/views/fonts.php:143
+msgid "CSS Family"
+msgstr "نام CSS فونت"
+
+#: includes/admin/views/fonts.php:236
+msgid "CSS font-family name (optional)"
+msgstr "نام font-family در CSS (اختیاری)"
+
+#: includes/admin/class-scp-admin.php:175
+msgid "Campaign Active"
+msgstr "کمپین فعال است"
+
+#: includes/admin/class-scp-admin.php:175
+msgid "Campaign Paused"
+msgstr "کمپین متوقف است"
+
+#: includes/admin/views/dashboard.php:23
+msgid "Campaign Performance Overview"
+msgstr "نمای کلی عملکرد کمپین تخفیف"
+
+#: includes/admin/views/fonts.php:224
+msgid "Cancel Edit"
+msgstr "انصراف از ویرایش"
+
+#: includes/class-scp-settings.php:173
+msgid "Card 1 badge/label"
+msgstr "برچسب/توضیح کارت اول"
+
+#: includes/class-scp-settings.php:172
+msgid "Card 1 title"
+msgstr "عنوان کارت اول"
+
+#: includes/class-scp-settings.php:175
+msgid "Card 2 badge/label"
+msgstr "برچسب/توضیح کارت دوم"
+
+#: includes/class-scp-settings.php:174
+msgid "Card 2 title"
+msgstr "عنوان کارت دوم"
+
+#: includes/class-scp-settings.php:177
+msgid "Card 3 badge/label"
+msgstr "برچسب/توضیح کارت سوم"
+
+#: includes/class-scp-settings.php:176
+msgid "Card 3 title"
+msgstr "عنوان کارت سوم"
+
+#: includes/class-scp-settings.php:133
+msgid "Card description"
+msgstr "توضیحات کارت"
+
+#: includes/class-scp-settings.php:261
+msgid "Card scratched successfully!"
+msgstr "کارت با موفقیت خراشیده شد!"
+
+#: includes/class-scp-settings.php:135
+msgid "Card seal label"
+msgstr "برچسب روی مهر کارت"
+
+#: includes/class-scp-settings.php:132
+#: includes/class-scp-settings.php:144
+msgid "Card subtitle"
+msgstr "زیرعنوان کارت"
+
+#: includes/admin/views/design.php:588
+msgid "Cart"
+msgstr "سبد خرید"
+
+#: includes/admin/views/display-rules.php:148
+msgid "Cart page"
+msgstr "سبد خرید"
+
+#: includes/admin/views/display-rules.php:181
+msgid "Center"
+msgstr "وسط"
+
+#: includes/class-scp-display-rules.php:250
+#: includes/class-scp-settings.php:363
+msgid "Checking and generating your coupon..."
+msgstr "در حال بررسی و صدور کد تخفیف..."
+
+#: includes/admin/views/display-rules.php:149
+msgid "Checkout page"
+msgstr "تسویه‌حساب"
+
+#: includes/admin/views/discount.php:21
+msgid "Choose how discount percentages are picked and define WooCommerce coupon restrictions. Only one method is active at a time."
+msgstr "روش محاسبه درصد تخفیف و محدودیت‌های ووکامرسی کد تخفیف را مشخص کنید. همزمان فقط یک روش انتخاب درصد فعال است."
+
+#: includes/class-scp-display-rules.php:671
+msgid "Choose one of the lucky envelopes"
+msgstr "انتخاب یکی از پاکت‌های شانس"
+
+#: includes/class-scp-display-rules.php:617
+msgid "Choose one of three gift cards"
+msgstr "انتخاب یکی از سه کارت هدیه"
+
+#: includes/admin/views/fonts.php:63
+msgid "Choose separate fonts for the plugin admin panel and the storefront popup. Persian defaults to open-source Vazirmatn; English defaults to the WordPress system font."
+msgstr "فونت پنل مدیریت و بخش نمایشی پاپ‌آپ را به‌صورت جداگانه انتخاب کنید. پیش‌فرض فارسی فونت آزاد وزیرمتن (Vazirmatn) و پیش‌فرض انگلیسی فونت استاندارد وردپرس است."
+
+#: includes/class-scp-settings.php:277
+msgid "Claim selected card"
+msgstr "دریافت کارت انتخاب‌شده"
+
+#: includes/class-scp-settings.php:344
+msgid "Claim your exclusive coupon code right now"
+msgstr "کد تخفیف اختصاصی خود را همین حالا دریافت کنید"
+
+#: includes/class-scp-privacy.php:74
+msgid "Claimed At"
+msgstr "تاریخ دریافت"
+
+#: includes/admin/views/statistics.php:124
+#: includes/admin/views/statistics.php:173
+msgid "Claims"
+msgstr "دریافت موفق"
+
+#: includes/admin/views/fonts.php:305
+msgid "Clear URL"
+msgstr "پاک کردن نشانی"
+
+#: includes/class-scp-settings.php:294
+msgid "Click the dial or press the unlock button to open the vault."
+msgstr "روی صفحه رمز کلیک کنید یا دکمه باز کردن گاوصندوق را بزنید."
+
+#: includes/admin/views/design.php:577
+msgid "Close Preview"
+msgstr "بستن پیش‌نمایش"
+
+#: includes/admin/views/design.php:460
+msgid "Close button aria-label"
+msgstr "برچسب دسترس‌پذیری دکمه بستن"
+
+#: includes/admin/views/design.php:231
+msgid "Close button size (36 to 52px)"
+msgstr "اندازه دکمه بستن (۳۶ تا ۵۲ پیکسل)"
+
+#: includes/admin/views/design.php:222
+msgid "Close button style (×)"
+msgstr "ظاهر دکمه بستن (×)"
+
+#: includes/class-scp-settings.php:365
+msgid "Close dialog"
+msgstr "بستن پنجره"
+
+#: includes/admin/views/discount.php:68
+msgid "Code character format"
+msgstr "فرمت کاراکترهای کد"
+
+#: includes/class-scp-settings.php:356
+msgid "Code copied successfully"
+msgstr "کد با موفقیت کپی شد"
+
+#: includes/admin/views/dashboard.php:152
+msgid "Color mode"
+msgstr "حالت نمایش رنگ"
+
+#: includes/admin/views/display-rules.php:78
+msgid "Common values: 6, 12, 24, 48, 72, or 168 hours (any positive integer)."
+msgstr "مقادیر رایج: ۶، ۱۲، ۲۴، ۴۸، ۷۲ یا ۱۶۸ ساعت (هر عدد صحیح مثبت دلخواه)."
+
+#: includes/admin/views/design.php:317
+msgid "Compact"
+msgstr "فشرده"
+
+#: includes/admin/views/statistics.php:164
+msgid "Comparison of All 8 Popup Designs"
+msgstr "مقایسه عملکرد هشت طراحی پاپ‌آپ"
+
+#: includes/class-scp-display-rules.php:594
+msgid "Complete the form below to unlock the card"
+msgstr "برای فعال‌سازی کارت، فرم زیر را تکمیل کنید"
+
+#: includes/class-scp-settings.php:245
+msgid "Complete the form below to unseal the card and generate your coupon code."
+msgstr "برای باز کردن کارت تخفیف و صدور کد درصدی، فرم زیر را تکمیل کنید."
+
+#: includes/admin/views/advanced.php:23
+msgid "Configure expired coupon cleanup, stats retention, and anti-abuse rate limiting."
+msgstr "پاکسازی کوپن‌های منقضی‌شده، دوره نگهداری آمار و محدودیت نرخ درخواست ضدسوءاستفاده."
+
+#: includes/class-scp-settings.php:178
+msgid "Confirm choice button label"
+msgstr "متن دکمه ثبت انتخاب"
+
+#: includes/class-scp-settings.php:352
+msgid "Congratulations! Your code is ready"
+msgstr "تبریک! کد تخفیف شما آماده است"
+
+#: includes/admin/views/display-rules.php:29
+msgid "Control exact redisplay cooldowns for both guests and logged-in users based on real elapsed hours."
+msgstr "کنترل دقیق فاصله زمانی نمایش مجدد برای هر بازدیدکننده (مهمان و کاربر واردشده) بر اساس ساعت واقعی."
+
+#: includes/admin/views/general.php:21
+msgid "Control overall activation, guest data collection, and analytics tracking."
+msgstr "کنترل وضعیت کلی، رفتار جمع‌آوری اطلاعات مهمان و ثبت آمار عملکرد."
+
+#: includes/admin/views/statistics.php:62
+msgid "Conversion / Redemption Rate"
+msgstr "نرخ تبدیل / نرخ مصرف کوپن"
+
+#: includes/admin/views/statistics.php:174
+msgid "Conversion Rate"
+msgstr "نرخ تبدیل"
+
+#: includes/admin/views/coupon.php:148
+msgid "Cooldown between claims (days)"
+msgstr "فاصله مجاز بین دو دریافت (روز)"
+
+#: includes/admin/views/display-rules.php:76
+msgid "Cooldown duration (hours from actual popup view)"
+msgstr "مدت زمان انتظار نمایش مجدد (به ساعت، از لحظه دیده شدن پاپ‌آپ)"
+
+#: includes/admin/class-scp-admin.php:140
+msgid "Copied"
+msgstr "کپی شد"
+
+#: includes/admin/views/design.php:424
+msgid "Copied confirmation message"
+msgstr "پیام پس از کپی شدن"
+
+#: includes/admin/views/dashboard.php:169
+msgid "Copy"
+msgstr "کپی"
+
+#: includes/admin/views/display-rules.php:39
+msgid "Copy Shortcode"
+msgstr "کپی کد کوتاه"
+
+#: includes/admin/views/design.php:420
+msgid "Copy button text"
+msgstr "متن دکمه کپی کد"
+
+#: includes/class-scp-settings.php:355
+msgid "Copy code"
+msgstr "کپی کد تخفیف"
+
+#: includes/class-scp-display-rules.php:264
+msgid "Could not connect to the server. Please try again."
+msgstr "خطا در برقراری ارتباط با سرور. لطفاً دوباره تلاش کنید."
+
+#: includes/class-scp-settings.php:362
+msgid "Could not generate your discount code. Please try again."
+msgstr "خطایی در صدور کد تخفیف رخ داد. لطفاً دوباره امتحان کنید."
+
+#: includes/admin/class-scp-admin.php:323
+#: includes/admin/views/claims.php:132
+#: includes/admin/views/dashboard.php:112
+#: includes/class-scp-privacy.php:72
+msgid "Coupon Code"
+msgstr "کد تخفیف"
+
+#: includes/admin/class-scp-admin.php:63
+msgid "Coupon Limits"
+msgstr "تنظیمات کوپن"
+
+#: includes/admin/class-scp-admin.php:79
+msgid "Coupon Popup"
+msgstr "پاپ‌آپ تخفیف"
+
+#: includes/admin/views/claims.php:137
+msgid "Coupon Status"
+msgstr "وضعیت کوپن"
+
+#: includes/admin/views/coupon.php:36
+msgid "Coupon Usage Limits, Email & Expiry Rules"
+msgstr "محدودیت‌های استفاده از کوپن، ایمیل و اعتبار زمانی"
+
+#: includes/admin/views/discount.php:58
+msgid "Coupon code prefix"
+msgstr "پیشوند کد تخفیف"
+
+#: includes/class-scp-ajax-rest.php:267
+msgid "Coupon code revoked successfully."
+msgstr "کد تخفیف با موفقیت لغو شد."
+
+#: includes/admin/views/coupon.php:120
+msgid "Coupon expiration after issue"
+msgstr "مدت اعتبار کوپن از لحظه صدور"
+
+#: includes/class-scp-settings.php:127
+#: includes/class-scp-settings.php:140
+#: includes/class-scp-settings.php:153
+#: includes/class-scp-settings.php:164
+#: includes/class-scp-settings.php:180
+#: includes/class-scp-settings.php:192
+#: includes/class-scp-settings.php:206
+#: includes/class-scp-settings.php:218
+msgid "Coupon intro text ({percent})"
+msgstr "متن معرفی کد تخفیف ({percent})"
+
+#: includes/admin/views/design.php:416
+msgid "Coupon message (variable {percent})"
+msgstr "پیام معرفی کد تخفیف (متغیر {percent})"
+
+#: includes/admin/views/display-rules.php:189
+msgid "Coupon ticket"
+msgstr "کوپن تخفیف"
+
+#: includes/admin/views/dashboard.php:52
+msgid "Coupons Used in Orders"
+msgstr "کوپن‌های استفاده‌شده در سفارش‌ها"
+
+#: includes/admin/class-scp-admin.php:329
+#: includes/admin/views/claims.php:135
+#: includes/admin/views/dashboard.php:115
+msgid "Created At"
+msgstr "تاریخ ایجاد"
+
+#: includes/admin/views/claims.php:107
+msgid "Created date"
+msgstr "تاریخ ایجاد"
+
+#: includes/admin/views/display-rules.php:196
+msgid "Custom CSS class"
+msgstr "کلاس CSS دلخواه"
+
+#: includes/admin/views/design.php:110
+msgid "Custom background color (optional Hex)"
+msgstr "رنگ پس‌زمینه سفارشی (اختیاری، کد Hex)"
+
+#: includes/admin/views/coupon.php:92
+msgid "Custom count"
+msgstr "تعداد دلخواه (عدد صحیح مثبت)"
+
+#: includes/admin/views/coupon.php:106
+msgid "Custom count per user"
+msgstr "تعداد دلخواه برای هر کاربر"
+
+#: includes/admin/views/coupon.php:130
+#: includes/admin/views/coupon.php:135
+msgid "Custom duration (hours)"
+msgstr "مدت سفارشی (ساعت)"
+
+#: includes/admin/class-scp-admin.php:195
+msgid "Custom font deleted successfully."
+msgstr "فونت سفارشی با موفقیت حذف شد."
+
+#: includes/admin/class-scp-admin.php:193
+msgid "Custom font saved successfully."
+msgstr "فونت سفارشی با موفقیت ذخیره شد."
+
+#: includes/admin/views/coupon.php:111
+msgid "Custom per-user usage limit"
+msgstr "تعداد دلخواه استفاده هر کاربر"
+
+#. translators: %s: popup design name
+#: includes/admin/views/design.php:497
+#, php-format
+msgid "Custom text for: %s"
+msgstr "متن اختصاصی سبک: %s"
+
+#: includes/admin/views/coupon.php:97
+msgid "Custom total usage limit"
+msgstr "تعداد دلخواه استفاده کلی کوپن"
+
+#: includes/class-scp-fonts.php:219
+msgid "Custom user font"
+msgstr "فونت سفارشی کاربر"
+
+#: includes/admin/views/claims.php:62
+msgid "Customer Claim History & Issued Coupons"
+msgstr "تاریخچه مشتریان و کدهای تخفیف صادرشده"
+
+#: includes/admin/class-scp-admin.php:321
+#: includes/admin/views/claims.php:131
+#: includes/admin/views/dashboard.php:111
+msgid "Customer Email"
+msgstr "ایمیل مشتری"
+
+#: includes/admin/class-scp-admin.php:65
+msgid "Customers & Claims"
+msgstr "مشتریان و درخواست‌ها"
+
+#. translators: %s: number of days
+#: includes/admin/views/statistics.php:74
+#, php-format
+msgid "Daily Impressions & Claims (Last %s Days)"
+msgstr "روند روزانه نمایش و دریافت کد (%s روز اخیر)"
+
+#: includes/admin/views/advanced.php:66
+msgid "Daily analytics retention (days)"
+msgstr "مدت نگهداری آمار روزانه (روز)"
+
+#: includes/admin/views/statistics.php:97
+msgid "Daily impressions and claims bar chart"
+msgstr "نمودار روند روزانه نمایش و دریافت کد"
+
+#: includes/admin/views/dashboard.php:157
+msgid "Dark"
+msgstr "تاریک"
+
+#: includes/admin/views/design.php:91
+msgid "Dark Mode"
+msgstr "حالت تاریک (Dark Mode)"
+
+#: includes/admin/class-scp-admin.php:58
+msgid "Dashboard"
+msgstr "پیشخوان"
+
+#: includes/admin/views/display-rules.php:87
+msgid "Days before redisplay (for daily mode)"
+msgstr "تعداد روز تا نمایش مجدد (برای الگوی روزانه)"
+
+#: includes/admin/views/design.php:88
+msgid "Default color mode"
+msgstr "حالت رنگ پیش‌فرض"
+
+#: includes/class-scp-fonts.php:134
+msgid "Default open-source Persian typeface (SIL OFL 1.1) with crisp Persian numerals."
+msgstr "فونت آزاد و پیش‌فرض فارسی (SIL OFL 1.1) با اعداد فارسی خوانا."
+
+#: includes/admin/views/display-rules.php:82
+msgid "Delay after page load (seconds)"
+msgstr "تاخیر نمایش پس از ورود به صفحه (ثانیه)"
+
+#: includes/admin/views/fonts.php:191
+msgid "Delete"
+msgstr "حذف"
+
+#: includes/admin/views/advanced.php:54
+msgid "Delete all plugin tables and settings on uninstall"
+msgstr "حذف کامل جداول و تنظیمات هنگام حذف افزونه"
+
+#: includes/admin/views/advanced.php:46
+msgid "Delete claim history rows during auto cleanup (off by default)"
+msgstr "حذف ردیف تاریخچه هنگام پاکسازی خودکار (پیش‌فرض خاموش)"
+
+#: includes/admin/class-scp-admin.php:129
+msgid "Delete this custom font? Any active selector using it will fall back to the default font."
+msgstr "آیا از حذف این فونت سفارشی مطمئن هستید؟ بخش‌هایی که از آن استفاده می‌کنند به فونت پیش‌فرض برمی‌گردند."
+
+#: includes/admin/views/claims.php:114
+msgid "Descending"
+msgstr "نزولی"
+
+#: includes/class-scp-settings.php:145
+msgid "Description before scratching"
+msgstr "توضیحات قبل از خراش"
+
+#: includes/admin/views/claims.php:134
+msgid "Design"
+msgstr "طراحی"
+
+#: includes/admin/views/dashboard.php:28
+msgid "Design & Preview Popup"
+msgstr "طراحی و پیش‌نمایش پاپ‌آپ"
+
+#: includes/admin/views/dashboard.php:140
+msgid "Design & Shortcode Summary"
+msgstr "خلاصه وضعیت طراحی و کد کوتاه"
+
+#: includes/admin/views/design.php:573
+msgid "Desktop"
+msgstr "دسکتاپ"
+
+#: includes/class-scp-settings.php:187
+msgid "Dial turn instructions"
+msgstr "راهنمای چرخاندن قفل رمز"
+
+#: includes/admin/views/design.php:329
+msgid "Dialog border color (optional Hex)"
+msgstr "رنگ کادر پنجره (اختیاری، Hex)"
+
+#: includes/admin/views/design.php:324
+msgid "Dialog border radius (0 to 36px)"
+msgstr "گردی گوشه پنجره پاپ‌آپ (۰ تا ۳۶ پیکسل)"
+
+#: includes/admin/views/design.php:334
+msgid "Dialog shadow"
+msgstr "سایه پنجره پاپ‌آپ"
+
+#: includes/admin/views/discount.php:72
+msgid "Digits only"
+msgstr "فقط اعداد"
+
+#: includes/admin/views/display-rules.php:56
+msgid "Disabled"
+msgstr "غیرفعال"
+
+#: includes/admin/views/claims.php:133
+#: includes/admin/views/dashboard.php:113
+msgid "Discount"
+msgstr "تخفیف"
+
+#: includes/admin/class-scp-admin.php:324
+#: includes/admin/views/claims.php:108
+msgid "Discount %"
+msgstr "درصد تخفیف"
+
+#: includes/class-scp-privacy.php:67
+msgid "Discount Coupon Claims"
+msgstr "سوابق دریافت کد تخفیف"
+
+#: includes/class-scp-privacy.php:73
+msgid "Discount Percentage"
+msgstr "درصد تخفیف"
+
+#: includes/class-scp-settings.php:63
+msgid "Discount Puzzle"
+msgstr "پازل تخفیف"
+
+#: includes/admin/class-scp-admin.php:62
+msgid "Discount Setup"
+msgstr "پیکربندی تخفیف"
+
+#: includes/class-scp-display-rules.php:654
+msgid "Discount inside the vault"
+msgstr "تخفیف درون گاوصندوق"
+
+#: includes/class-scp-display-rules.php:567
+msgid "Discount percentage wheel"
+msgstr "گردونه درصد تخفیف"
+
+#: includes/class-scp-display-rules.php:696
+msgid "Discount puzzle tiles from 1 to 4"
+msgstr "قطعات پازل تخفیف از ۱ تا ۴"
+
+#: includes/class-scp-display-rules.php:592
+msgid "Discount scratch card area"
+msgstr "ناحیه خراش کارت تخفیف"
+
+#: includes/admin/class-scp-admin.php:64
+msgid "Display Rules"
+msgstr "قوانین نمایش"
+
+#: includes/admin/views/advanced.php:115
+msgid "Download Settings JSON"
+msgstr "دانلود فایل JSON تنظیمات"
+
+#: includes/admin/views/design.php:440
+msgid "Duplicate claim message"
+msgstr "پیام دریافت تکراری"
+
+#: includes/class-scp-settings.php:275
+msgid "Each card holds a random percentage discount"
+msgstr "هر کارت حاوی یک درصد تخفیف تصادفی است"
+
+#: includes/admin/views/fonts.php:186
+msgid "Edit"
+msgstr "ویرایش"
+
+#: includes/admin/views/fonts.php:216
+msgid "Edit Custom Font"
+msgstr "ویرایش فونت سفارشی"
+
+#: includes/class-scp-privacy.php:70
+msgid "Email"
+msgstr "ایمیل"
+
+#: includes/class-scp-settings.php:346
+msgid "Email address"
+msgstr "نشانی ایمیل"
+
+#: includes/admin/views/design.php:392
+msgid "Email field label"
+msgstr "برچسب فیلد ایمیل"
+
+#: includes/admin/views/design.php:396
+msgid "Email placeholder"
+msgstr "متن راهنمای فیلد ایمیل"
+
+#: includes/admin/views/coupon.php:37
+msgid "Email requirement, coupon email restriction, duplicate claim prevention, and usage limits operate completely independently."
+msgstr "هر یک از گزینه‌های ایمیل، محدودیت استفاده و جلوگیری از دریافت تکراری کاملاً مستقل از یکدیگر عمل می‌کنند."
+
+#: includes/admin/views/design.php:171
+msgid "Empty = auto"
+msgstr "خالی = خودکار"
+
+#. translators: %s: truncated global text value
+#: includes/admin/views/design.php:520
+#, php-format
+msgid "Empty = inherit global (%s...)"
+msgstr "خالی = ارث‌بری از سراسری (%s...)"
+
+#: includes/admin/views/design.php:186
+msgid "Empty = no border"
+msgstr "خالی = بدون کادر"
+
+#: includes/admin/views/design.php:136
+#: includes/admin/views/design.php:141
+#: includes/admin/views/design.php:181
+#: includes/admin/views/design.php:330
+msgid "Empty = theme default"
+msgstr "خالی = پیش‌فرض تم"
+
+#: includes/admin/views/design.php:111
+msgid "Empty = theme default (e.g. #FAF8F5)"
+msgstr "خالی = پیش‌فرض تم (مثلاً #FAF8F5)"
+
+#: includes/admin/views/general.php:36
+msgid "Enable automatic popup on visitor arrival"
+msgstr "نمایش خودکار پاپ‌آپ هنگام ورود بازدیدکننده"
+
+#: includes/admin/views/advanced.php:55
+msgid "Enable only if you want all plugin records wiped when deleting the plugin from WordPress."
+msgstr "فقط زمانی فعال کنید که می‌خواهید در زمان حذف کامل افزونه از وردپرس تمام سوابق پاک شوند."
+
+#: includes/admin/views/design.php:474
+msgid "Enable per-design text overrides for the active style"
+msgstr "فعال‌سازی بازنویسی اختصاصی متن برای طراحی انتخاب‌شده"
+
+#: includes/admin/views/general.php:28
+msgid "Enable plugin on storefront"
+msgstr "فعال‌سازی افزونه در سایت"
+
+#: includes/admin/views/display-rules.php:52
+msgid "Enabled"
+msgstr "فعال"
+
+#: includes/class-scp-settings.php:762
+msgid "Enter at least one valid discount percentage between 1 and 99 for specific values mode."
+msgstr "حداقل یک درصد تخفیف معتبر بین ۱ تا ۹۹ باید برای روش مقادیر مشخص وارد شود."
+
+#: includes/class-scp-settings.php:267
+msgid "Enter your email and click the button to open your gift box."
+msgstr "ایمیل خود را وارد کنید و دکمه باز کردن جعبه را بزنید."
+
+#: includes/class-scp-settings.php:301
+msgid "Enter your email and pick an envelope to claim your discount."
+msgstr "ایمیل خود را وارد کرده و پاکت دلخواه خود را برای دریافت تخفیف انتخاب کنید."
+
+#: includes/class-scp-settings.php:234
+msgid "Enter your email and spin the wheel. Your percentage discount code activates right away."
+msgstr "ایمیل خود را وارد کرده و گردونه را بچرخانید. کد تخفیف درصدی شما بلافاصله فعال می‌شود."
+
+#: includes/class-scp-settings.php:276
+msgid "Enter your email and tap your favorite card to generate your coupon code."
+msgstr "ایمیل خود را بنویسید و کارت دلخواه خود را لمس کنید تا کد تخفیف ساخته شود."
+
+#: includes/class-scp-settings.php:345
+msgid "Enter your email to generate a random percentage discount code just for you."
+msgstr "ایمیل خود را وارد کنید تا کد تخفیف درصدی تصادفی فقط برای شما ساخته شود."
+
+#: includes/class-scp-settings.php:200
+msgid "Envelope 1 label"
+msgstr "برچسب پاکت اول"
+
+#: includes/class-scp-settings.php:201
+msgid "Envelope 2 label"
+msgstr "برچسب پاکت دوم"
+
+#: includes/class-scp-settings.php:202
+msgid "Envelope 3 label"
+msgstr "برچسب پاکت سوم"
+
+#: includes/class-scp-settings.php:203
+msgid "Envelope opening message"
+msgstr "پیام حین باز شدن پاکت"
+
+#: includes/class-scp-settings.php:205
+msgid "Envelope prize heading"
+msgstr "عنوان جایزه پاکت"
+
+#: includes/class-scp-settings.php:199
+msgid "Envelope selection hint"
+msgstr "راهنمای انتخاب پاکت"
+
+#. translators: %s: error message
+#: includes/class-scp-discount-engine.php:365
+#, php-format
+msgid "Error creating WooCommerce coupon: %s"
+msgstr "خطا در ایجاد کوپن ووکامرس: %s"
+
+#: includes/admin/class-scp-admin.php:135
+msgid "Error revoking coupon."
+msgstr "خطا در لغو کوپن."
+
+#: includes/class-scp-fonts.php:153
+msgid "Estedad (Open Source, FD)"
+msgstr "استعداد (آزاد، اعداد فارسی)"
+
+#: includes/admin/views/display-rules.php:71
+msgid "Every page load"
+msgstr "در هر بارگذاری صفحه"
+
+#: includes/admin/views/discount.php:119
+msgid "Exclude sale items"
+msgstr "عدم اعمال روی محصولات حراج (Sale Items)"
+
+#: includes/admin/views/discount.php:102
+msgid "Excluded category IDs (optional)"
+msgstr "شناسه دسته‌های مستثنی (اختیاری)"
+
+#: includes/admin/views/discount.php:92
+msgid "Excluded product IDs (optional)"
+msgstr "شناسه محصولات مستثنی (اختیاری)"
+
+#: includes/class-scp-display-rules.php:582
+msgid "Exclusive discount"
+msgstr "تخفیف اختصاصی"
+
+#: includes/admin/views/design.php:428
+msgid "Expiration message (variable {expires})"
+msgstr "پیام انقضا (متغیر {expires})"
+
+#: includes/admin/class-scp-admin.php:587
+#: includes/admin/views/claims.php:86
+msgid "Expired"
+msgstr "منقضی‌شده"
+
+#. translators: %s: expired coupons count
+#: includes/admin/views/dashboard.php:72
+#, php-format
+msgid "Expired: %s"
+msgstr "منقضی‌شده: %s"
+
+#: includes/admin/class-scp-admin.php:330
+#: includes/admin/views/claims.php:136
+#: includes/class-scp-privacy.php:75
+msgid "Expires At"
+msgstr "تاریخ انقضا"
+
+#: includes/admin/views/claims.php:109
+msgid "Expiry date"
+msgstr "تاریخ انقضا"
+
+#: includes/admin/views/claims.php:73
+msgid "Export CSV"
+msgstr "خروجی اکسل (CSV)"
+
+#: includes/class-scp-fonts.php:145
+#: includes/class-scp-fonts.php:165
+msgid "ExtraBold"
+msgstr "خیلی ضخیم (ExtraBold)"
+
+#: includes/admin/views/design.php:212
+#: includes/admin/views/design.php:284
+msgid "ExtraBold (800)"
+msgstr "خیلی ضخیم (800)"
+
+#: includes/class-scp-fonts.php:139
+#: includes/class-scp-fonts.php:159
+msgid "ExtraLight"
+msgstr "خیلی سبک (ExtraLight)"
+
+#: includes/admin/views/advanced.php:100
+msgid "Factory Reset"
+msgstr "بازگردانی تنظیمات کارخانه"
+
+#: includes/admin/views/design.php:347
+msgid "Fade"
+msgstr "محو شدن ساده (Fade)"
+
+#: includes/admin/class-scp-admin.php:137
+msgid "Failed to load preview. Please try again."
+msgstr "بارگذاری پیش‌نمایش ناموفق بود. لطفاً دوباره تلاش کنید."
+
+#: includes/class-scp-ajax-rest.php:264
+msgid "Failed to revoke coupon code."
+msgstr "لغو کد تخفیف انجام نشد."
+
+#: includes/class-scp-discount-engine.php:350
+msgid "Failed to save the coupon in WooCommerce."
+msgstr "ذخیره کد تخفیف در ووکامرس ناموفق بود."
+
+#: includes/admin/views/fonts.php:241
+msgid "Fallback font stack"
+msgstr "فونت جایگزین (Fallback)"
+
+#: includes/class-scp-settings.php:279
+msgid "Fill in the form first, then choose one of the three cards."
+msgstr "ابتدا فرم را تکمیل کرده و سپس یکی از سه کارت زیر را انتخاب کنید."
+
+#: includes/admin/views/design.php:225
+msgid "Filled high contrast"
+msgstr "توپر با کنتراست بالا"
+
+#: includes/admin/views/claims.php:90
+msgid "Filter by design"
+msgstr "فیلتر طراحی"
+
+#: includes/admin/views/claims.php:82
+msgid "Filter by status"
+msgstr "فیلتر وضعیت"
+
+#: includes/admin/views/claims.php:97
+msgid "Filter by usage"
+msgstr "فیلتر مصرف"
+
+#: includes/class-scp-display-rules.php:621
+#: includes/class-scp-settings.php:280
+msgid "First card"
+msgstr "کارت اول"
+
+#: includes/class-scp-settings.php:148
+msgid "Foil overlay text"
+msgstr "متن روی لایه پوششی کارت"
+
+#: includes/admin/views/fonts.php:142
+msgid "Font Name"
+msgstr "نام فونت"
+
+#: includes/admin/views/fonts.php:254
+msgid "Font Variants (Weight & Style)"
+msgstr "وزن‌ها و استایل‌های فونت"
+
+#: includes/admin/views/fonts.php:231
+msgid "Font display name (required)"
+msgstr "نام نمایشی فونت (الزامی)"
+
+#: includes/admin/views/fonts.php:274
+msgid "Font style"
+msgstr "استایل فونت"
+
+#: includes/admin/views/fonts.php:266
+msgid "Font weight"
+msgstr "وزن فونت"
+
+#: includes/admin/class-scp-admin.php:61
+msgid "Fonts"
+msgstr "فونت‌ها"
+
+#: includes/admin/views/fonts.php:145
+msgid "Formats"
+msgstr "فرمت‌ها"
+
+#: includes/admin/views/claims.php:103
+msgid "From date"
+msgstr "از تاریخ"
+
+#: includes/admin/views/fonts.php:86
+msgid "Frontend popup font"
+msgstr "فونت پاپ‌آپ در سایت"
+
+#: includes/admin/views/fonts.php:111
+msgid "Frontend popup preview:"
+msgstr "پیش‌نمایش پاپ‌آپ سایت:"
+
+#: includes/admin/class-scp-admin.php:59
+msgid "General"
+msgstr "تنظیمات عمومی"
+
+#: includes/admin/views/general.php:20
+msgid "General Plugin Settings"
+msgstr "تنظیمات عمومی افزونه"
+
+#: includes/admin/views/design.php:456
+msgid "Generic error message"
+msgstr "پیام خطای عمومی"
+
+#: includes/class-scp-fonts.php:154
+msgid "Geometric open-source Persian typeface (SIL OFL 1.1) with balanced Persian and Latin numerals."
+msgstr "فونت هندسی آزاد فارسی (SIL OFL 1.1) با اعداد فارسی و لاتین متعادل."
+
+#: includes/class-scp-settings.php:425
+#: includes/class-scp-settings.php:890
+msgid "Get Lucky Discount"
+msgstr "دریافت کد تخفیف شانس"
+
+#: includes/class-scp-settings.php:350
+msgid "Get discount code"
+msgstr "دریافت کد تخفیف"
+
+#: includes/admin/views/display-rules.php:188
+msgid "Gift box"
+msgstr "جعبه هدیه"
+
+#: includes/class-scp-settings.php:158
+msgid "Gift box description"
+msgstr "توضیحات جعبه هدیه"
+
+#: includes/class-scp-settings.php:157
+msgid "Gift box subtitle"
+msgstr "زیرعنوان جعبه"
+
+#: includes/class-scp-settings.php:156
+msgid "Gift box title"
+msgstr "عنوان جعبه هدیه"
+
+#: includes/admin/views/design.php:365
+msgid "Global Popup Content (Shared Default)"
+msgstr "محتوای سراسری پاپ‌آپ (پیش‌فرض مشترک همه طراحی‌ها)"
+
+#: includes/admin/views/design.php:376
+msgid "Global description"
+msgstr "توضیحات سراسری"
+
+#: includes/admin/views/design.php:368
+msgid "Global main title"
+msgstr "عنوان اصلی سراسری"
+
+#: includes/admin/views/design.php:372
+msgid "Global subtitle"
+msgstr "زیرعنوان سراسری"
+
+#: includes/admin/views/design.php:362
+msgid "Global values act as defaults across every style. Any empty per-design field automatically inherits from the global value."
+msgstr "مقادیر سراسری به عنوان پیش‌فرض در تمام سبک‌ها استفاده می‌شوند. در بخش اختصاصی هر طراحی، هر فیلدی را خالی بگذارید به صورت خودکار از مقدار سراسری ارث‌بری می‌کند."
+
+#: includes/class-scp-display-rules.php:676
+#: includes/class-scp-settings.php:307
+msgid "Gold Envelope"
+msgstr "پاکت طلایی"
+
+#: includes/class-scp-settings.php:39
+msgid "Gold foil scratch card supporting mouse, touch, and keyboard accessibility"
+msgstr "کارت طلایی قابل خراشیدن با ماوس و لمس موبایل به همراه گزینه دسترس‌پذیر صفحه‌کلید"
+
+#: includes/admin/views/advanced.php:62
+msgid "Grace period before deleting expired coupons (days)"
+msgstr "دوره ارفاق پیش از حذف کوپن منقضی (روز)"
+
+#: includes/admin/views/design.php:125
+msgid "Gradient angle (0 to 360 deg)"
+msgstr "زاویه گرادیانت (۰ تا ۳۶۰ درجه)"
+
+#: includes/admin/views/design.php:120
+msgid "Gradient end color"
+msgstr "رنگ پایان گرادیانت"
+
+#: includes/admin/views/design.php:115
+msgid "Gradient start color"
+msgstr "رنگ شروع گرادیانت"
+
+#: includes/admin/views/discount.php:128
+msgid "Grant free shipping when a WooCommerce coupon-based free shipping method is enabled."
+msgstr "در صورت فعال بودن روش ارسال رایگان بر پایه کوپن در ووکامرس، ارسال را رایگان کند."
+
+#: includes/class-scp-discount-engine.php:304
+msgid "Guest"
+msgstr "مهمان"
+
+#: includes/admin/views/claims.php:146
+#: includes/admin/views/dashboard.php:121
+msgid "Guest (no email)"
+msgstr "مهمان بدون ایمیل"
+
+#: includes/admin/views/design.php:295
+msgid "Heading font size (16 to 34px)"
+msgstr "اندازه فونت تیتر (۱۶ تا ۳۴ پیکسل)"
+
+#: includes/admin/views/design.php:278
+msgid "Heading font weight"
+msgstr "وزن تیترها"
+
+#: includes/class-scp-display-rules.php:578
+#: includes/class-scp-settings.php:248
+msgid "Hidden discount"
+msgstr "تخفیف پنهان"
+
+#: includes/admin/views/design.php:586
+msgid "Home"
+msgstr "صفحه اصلی"
+
+#: includes/admin/class-scp-admin.php:320
+msgid "ID"
+msgstr "شناسه"
+
+#: includes/admin/views/coupon.php:166
+msgid "If a customer’s previous coupon expired without being used, let them claim a fresh one."
+msgstr "اگر کد قبلی کاربر منقضی شده و استفاده نشده باشد، اجازه دریافت کد جدید داده می‌شود."
+
+#: includes/admin/views/advanced.php:126
+msgid "Import Settings"
+msgstr "درون‌ریزی تنظیمات"
+
+#: includes/admin/views/advanced.php:123
+msgid "Import settings (paste JSON below)"
+msgstr "درون‌ریزی تنظیمات (متن JSON را جای‌گذاری کنید)"
+
+#: includes/admin/views/statistics.php:123
+#: includes/admin/views/statistics.php:171
+msgid "Impressions"
+msgstr "نمایش پاپ‌آپ"
+
+#: includes/admin/views/discount.php:111
+msgid "Individual use only"
+msgstr "استفاده انفرادی (Individual Use)"
+
+#: includes/admin/views/design.php:310
+msgid "Inner padding (14 to 48px)"
+msgstr "فاصله داخلی لبه‌ها (۱۴ تا ۴۸ پیکسل)"
+
+#: includes/admin/views/statistics.php:172
+msgid "Interactions"
+msgstr "تعامل"
+
+#: includes/admin/views/statistics.php:54
+msgid "Interactions (Claim Attempts)"
+msgstr "تعامل با پاپ‌آپ (تلاش برای دریافت)"
+
+#: includes/class-scp-settings.php:44
+msgid "Interactive ribboned gift box that opens on click to reveal the discount code"
+msgstr "جعبه هدیه روبان‌دار تعاملی که با کلیک باز شده و کد تخفیف را نمایش می‌دهد"
+
+#: includes/class-scp-ajax-rest.php:260
+msgid "Invalid claim ID."
+msgstr "شناسه درخواست نامعتبر است."
+
+#: includes/class-scp-discount-engine.php:282
+msgid "Invalid discount percentage."
+msgstr "درصد تخفیف نامعتبر است."
+
+#: includes/admin/views/design.php:444
+msgid "Invalid email message"
+msgstr "پیام خطای ایمیل نامعتبر"
+
+#: includes/class-scp-settings.php:989
+msgid "Invalid font data."
+msgstr "اطلاعات فونت نامعتبر است."
+
+#: includes/admin/views/design.php:448
+msgid "Invalid phone message"
+msgstr "پیام خطای موبایل نامعتبر"
+
+#: includes/class-scp-ajax-rest.php:132
+#: includes/class-scp-ajax-rest.php:154
+msgid "Invalid security session."
+msgstr "نشست امنیتی نامعتبر است."
+
+#: includes/admin/views/claims.php:124
+msgid "Issued discount codes will appear here once visitors claim coupons."
+msgstr "در صورتی که هنوز هیچ کد تخفیفی دریافت نشده باشد، پس از اولین ثبت درخواست این جدول تکمیل می‌شود."
+
+#: includes/admin/views/fonts.php:49
+msgid "Italic"
+msgstr "کج (Italic)"
+
+#: includes/admin/views/design.php:199
+#: includes/admin/views/display-rules.php:174
+msgid "Large"
+msgstr "بزرگ"
+
+#: includes/admin/views/display-rules.php:244
+msgid "Last manual display reset"
+msgstr "آخرین بازنشانی دستی سوابق نمایش"
+
+#: includes/admin/views/advanced.php:90
+msgid "Last scheduled cleanup run:"
+msgstr "آخرین اجرای زمان‌بندی پاکسازی:"
+
+#: includes/admin/views/design.php:82
+msgid "Leave custom color fields empty to use the built-in Light or Dark theme defaults automatically."
+msgstr "در صورت خالی گذاشتن فیلدهای رنگ سفارشی، رنگ‌های استاندارد حالت روشن یا تاریک به صورت خودکار اعمال می‌شوند."
+
+#: includes/admin/views/display-rules.php:182
+msgid "Left"
+msgstr "چپ"
+
+#: includes/admin/views/dashboard.php:156
+#: includes/class-scp-fonts.php:140
+#: includes/class-scp-fonts.php:160
+msgid "Light"
+msgstr "روشن"
+
+#: includes/admin/views/design.php:265
+msgid "Light (300)"
+msgstr "سبک (300)"
+
+#: includes/admin/views/design.php:90
+msgid "Light Mode"
+msgstr "حالت روشن (Light Mode)"
+
+#: includes/class-scp-settings.php:64
+msgid "Lightweight interactive tile puzzle with touch and keyboard support that unlocks a coupon when solved"
+msgstr "پازل کاشی‌های تعاملی سبک با پشتیبانی از لمس و صفحه‌کلید که پس از تکمیل کد تخفیف را نمایش می‌دهد"
+
+#: includes/admin/views/design.php:105
+msgid "Linear gradient"
+msgstr "گرادیانت خطی (Gradient)"
+
+#: includes/admin/views/design.php:564
+msgid "Live popup preview on storefront mockup"
+msgstr "پیش‌نمایش زنده پاپ‌آپ روی نمای فروشگاه"
+
+#: includes/admin/views/design.php:432
+msgid "Loading / processing message"
+msgstr "پیام در حال پردازش / بارگذاری"
+
+#: includes/class-scp-ajax-rest.php:335
+msgid "Loading preview..."
+msgstr "در حال پردازش پیش‌نمایش..."
+
+#: includes/class-scp-settings.php:58
+msgid "Lucky Envelope"
+msgstr "پاکت شانس"
+
+#: includes/class-scp-settings.php:28
+msgid "Lucky Wheel"
+msgstr "گردونه شانس"
+
+#: includes/class-scp-settings.php:197
+msgid "Lucky envelope description"
+msgstr "توضیحات پاکت شانس"
+
+#: includes/class-scp-settings.php:196
+msgid "Lucky envelope subtitle"
+msgstr "زیرعنوان پاکت شانس"
+
+#: includes/class-scp-settings.php:195
+msgid "Lucky envelope title"
+msgstr "عنوان انتخاب پاکت شانس"
+
+#: includes/admin/views/advanced.php:87
+msgid "Maintenance & Manual Cleanup"
+msgstr "نگهداری و پاکسازی دستی"
+
+#: includes/admin/views/general.php:60
+msgid "Make phone number required"
+msgstr "اجباری بودن شماره موبایل"
+
+#: includes/admin/views/design.php:243
+msgid "Manage Custom Fonts"
+msgstr "مدیریت فونت‌های سفارشی"
+
+#: includes/admin/views/dashboard.php:31
+msgid "Manage Customers"
+msgstr "مدیریت مشتریان"
+
+#: includes/admin/views/fonts.php:128
+msgid "Manage fonts uploaded via the WordPress Media Library or loaded from direct URLs."
+msgstr "فونت‌های آپلودشده در کتابخانه رسانه وردپرس یا بارگذاری‌شده با لینک مستقیم را مدیریت کنید."
+
+#: includes/admin/class-scp-admin.php:170
+msgid "Manage interactive popups, percentage coupon generation, and guest customer claims"
+msgstr "مدیریت پاپ‌آپ‌های تعاملی، تولید کد تخفیف درصدی و پیگیری مشتریان مهمان"
+
+#: includes/admin/views/advanced.php:70
+msgid "Max requests per IP"
+msgstr "حداکثر درخواست مجاز از هر IP"
+
+#: includes/admin/views/discount.php:82
+msgid "Maximum discount cap (0 for unlimited)"
+msgstr "سقف مبلغ تخفیف (۰ برای نامحدود)"
+
+#: includes/admin/views/discount.php:53
+msgid "Maximum discount percentage (%)"
+msgstr "حداکثر درصد تخفیف (٪)"
+
+#: includes/admin/views/fonts.php:303
+msgid "Media Library"
+msgstr "کتابخانه رسانه"
+
+#: includes/admin/views/display-rules.php:173
+#: includes/class-scp-fonts.php:142
+#: includes/class-scp-fonts.php:162
+msgid "Medium"
+msgstr "متوسط"
+
+#: includes/admin/views/design.php:209
+#: includes/admin/views/design.php:267
+msgid "Medium (500)"
+msgstr "متوسط (500)"
+
+#: includes/admin/views/design.php:338
+msgid "Medium (default)"
+msgstr "متوسط (پیش‌فرض)"
+
+#: includes/admin/views/design.php:198
+msgid "Medium (standard)"
+msgstr "متوسط (استاندارد)"
+
+#: includes/class-scp-settings.php:54
+msgid "Metallic vault door with a spinning dial that unlocks to reveal the hidden discount"
+msgstr "درب گاوصندوق فلزی با قفل چرخشی تعاملی که با چرخش رمز باز شده و تخفیف را آشکار می‌کند"
+
+#: includes/admin/views/discount.php:28
+msgid "Method A: Specific percentage values"
+msgstr "روش الف: مقادیر درصدی مشخص"
+
+#: includes/admin/views/discount.php:35
+msgid "Method B: Minimum and maximum range"
+msgstr "روش ب: بازه حداقل و حداکثر"
+
+#: includes/admin/views/design.php:226
+msgid "Minimal borderless"
+msgstr "مینیمال بدون کادر"
+
+#: includes/class-scp-settings.php:34
+msgid "Minimal sealed card with reveal animation showing instant percentage and coupon code"
+msgstr "کارت رمزآلود مینیمال با انیمیشن بازگشایی و نمایش فوری درصد و کد تخفیف"
+
+#: includes/admin/views/discount.php:77
+msgid "Minimum cart spend (0 for no limit)"
+msgstr "حداقل مبلغ سبد خرید (۰ برای بدون محدودیت)"
+
+#: includes/admin/views/discount.php:48
+msgid "Minimum discount percentage (%)"
+msgstr "حداقل درصد تخفیف (٪)"
+
+#: includes/class-scp-settings.php:779
+msgid "Minimum discount percentage cannot exceed the maximum percentage."
+msgstr "حداقل درصد تخفیف نمی‌تواند از حداکثر درصد بیشتر باشد."
+
+#: includes/admin/views/design.php:575
+msgid "Mobile (375px)"
+msgstr "موبایل (375px)"
+
+#: includes/admin/views/statistics.php:142
+msgid "Month"
+msgstr "ماه"
+
+#: includes/admin/views/statistics.php:131
+msgid "Monthly Coupon Performance"
+msgstr "عملکرد ماهانه کدهای تخفیف"
+
+#: includes/admin/views/display-rules.php:150
+msgid "My Account page"
+msgstr "حساب کاربری"
+
+#: includes/class-scp-settings.php:43
+msgid "Mystery Gift Box"
+msgstr "جعبه هدیه اسرارآمیز"
+
+#: includes/class-scp-settings.php:33
+msgid "Mystery Reveal"
+msgstr "کشف تخفیف مرموز"
+
+#: includes/class-scp-settings.php:53
+msgid "Mystery Vault"
+msgstr "گاوصندوق اسرارآمیز"
+
+#: includes/class-scp-settings.php:131
+msgid "Mystery card title"
+msgstr "عنوان کارت مرموز"
+
+#: includes/admin/views/display-rules.php:245
+msgid "Never reset"
+msgstr "تاکنون بازنشانی نشده است"
+
+#: includes/admin/class-scp-admin.php:346
+msgid "No"
+msgstr "خیر"
+
+#: includes/admin/views/coupon.php:53
+msgid "No (no email required)"
+msgstr "خیر (بدون نیاز به ایمیل)"
+
+#: includes/admin/views/design.php:349
+msgid "No animation"
+msgstr "بدون انیمیشن"
+
+#: includes/admin/views/dashboard.php:103
+msgid "No claims have been submitted by visitors yet."
+msgstr "هنوز هیچ درخواستی از سوی بازدیدکنندگان ثبت نشده است."
+
+#: includes/admin/views/fonts.php:134
+msgid "No custom fonts have been added yet."
+msgstr "هنوز هیچ فونت سفارشی اضافه نشده است."
+
+#: includes/admin/views/statistics.php:82
+msgid "No daily events have been recorded in this range yet."
+msgstr "هنوز رویداد روزانه‌ای در این بازه ثبت نشده است."
+
+#: includes/admin/views/claims.php:155
+msgid "No expiry"
+msgstr "نامحدود"
+
+#: includes/admin/views/display-rules.php:192
+msgid "No icon"
+msgstr "بدون آیکون"
+
+#: includes/admin/views/statistics.php:135
+msgid "No monthly data recorded yet."
+msgstr "داده ماهانه‌ای هنوز ثبت نشده است."
+
+#: includes/admin/views/claims.php:123
+msgid "No records matched your search or filters."
+msgstr "رکوردی مطابق با جستجو یا فیلترهای انتخاب‌شده پیدا نشد."
+
+#: includes/class-scp-settings.php:351
+msgid "No thanks, maybe later"
+msgstr "فعلاً نیازی ندارم"
+
+#: includes/class-scp-discount-engine.php:108
+msgid "No valid discount percentage is configured."
+msgstr "هیچ درصد تخفیف معتبری پیکربندی نشده است."
+
+#: includes/admin/views/design.php:336
+msgid "None"
+msgstr "بدون سایه"
+
+#: includes/admin/views/design.php:318
+#: includes/admin/views/fonts.php:48
+msgid "Normal"
+msgstr "متعادل"
+
+#: includes/admin/views/dashboard.php:17
+msgid "Not recorded yet"
+msgstr "هنوز ثبت نشده"
+
+#: includes/admin/views/advanced.php:13
+msgid "Not run yet"
+msgstr "هنوز اجرا نشده"
+
+#: includes/class-scp-ajax-rest.php:345
+#: includes/class-scp-display-rules.php:262
+msgid "OFF"
+msgstr "تخفیف"
+
+#: includes/admin/views/fonts.php:50
+msgid "Oblique"
+msgstr "مایل (Oblique)"
+
+#: includes/admin/views/coupon.php:142
+msgid "Once ever"
+msgstr "فقط یک بار برای همیشه"
+
+#: includes/admin/views/display-rules.php:69
+msgid "Once per browser ever"
+msgstr "فقط یک بار برای هر مرورگر"
+
+#: includes/admin/views/display-rules.php:68
+msgid "Once per browser session"
+msgstr "یک بار در هر نشست مرورگر (Session)"
+
+#: includes/admin/views/display-rules.php:111
+msgid "Once shown on any page, the popup stays suppressed across other pages and refreshes until the cooldown expires."
+msgstr "وقتی پاپ‌آپ در هر صفحه‌ای به بازدیدکننده نمایش داده شود، تا پایان ساعت انتظار در صفحات دیگر و هنگام تازه‌سازی نیز دوباره باز نمی‌شود."
+
+#: includes/admin/views/dashboard.php:104
+msgid "Once the popup is enabled or the shortcode is placed on a page, issued codes will appear here."
+msgstr "پس از فعال‌سازی پاپ‌آپ یا درج کد کوتاه در صفحات سایت، کدهای صادرشده در این جدول نمایش داده می‌شوند."
+
+#: includes/class-scp-settings.php:278
+msgid "One selection per visitor"
+msgstr "فقط یک انتخاب برای هر بازدیدکننده مجاز است"
+
+#: includes/admin/views/advanced.php:31
+msgid "Only expired coupons that have never been used in an order are removed after the grace period."
+msgstr "فقط کوپن‌هایی که منقضی شده و در هیچ سفارشی استفاده نشده‌اند پس از دوره ارفاق حذف می‌شوند."
+
+#: includes/admin/views/display-rules.php:95
+msgid "Only specific page IDs"
+msgstr "فقط در شناسه‌های مشخص‌شده"
+
+#: includes/class-scp-settings.php:299
+msgid "Open a lucky envelope"
+msgstr "یکی از پاکت‌های شانس را باز کنید"
+
+#: includes/class-scp-settings.php:160
+msgid "Open box button label"
+msgstr "متن دکمه باز کردن جعبه"
+
+#: includes/class-scp-settings.php:204
+msgid "Open envelope button label"
+msgstr "متن دکمه باز کردن پاکت"
+
+#: includes/class-scp-settings.php:268
+msgid "Open gift box"
+msgstr "باز کردن جعبه هدیه"
+
+#: includes/class-scp-settings.php:302
+msgid "Open selected envelope"
+msgstr "باز کردن پاکت انتخاب‌شده"
+
+#: includes/admin/views/design.php:344
+msgid "Opening animation"
+msgstr "انیمیشن باز شدن پاپ‌آپ"
+
+#: includes/class-scp-settings.php:308
+msgid "Opening envelope..."
+msgstr "در حال باز کردن پاکت..."
+
+#: includes/class-scp-settings.php:270
+msgid "Opening your gift box..."
+msgstr "در حال باز کردن جعبه هدیه..."
+
+#: includes/class-scp-display-rules.php:622
+#: includes/class-scp-settings.php:281
+msgid "Option A"
+msgstr "گزینه الف"
+
+#: includes/class-scp-display-rules.php:626
+#: includes/class-scp-settings.php:283
+msgid "Option B"
+msgstr "گزینه ب"
+
+#: includes/class-scp-display-rules.php:630
+#: includes/class-scp-settings.php:285
+msgid "Option C"
+msgstr "گزینه ج"
+
+#: includes/admin/views/design.php:523
+msgid "Optional"
+msgstr "اختیاری"
+
+#: includes/admin/views/coupon.php:79
+msgid "Optional additional layer using a secure cookie to limit repeated claims from the same browser."
+msgstr "لایه تکمیلی مستقل بر پایه کوکی امن مرورگر برای محدود کردن دریافت‌های پیاپی از یک مرورگر."
+
+#: includes/admin/views/general.php:53
+msgid "Optionally collect the visitor phone number alongside email."
+msgstr "در صورت نیاز می‌توانید شماره موبایل بازدیدکننده را همراه ایمیل دریافت کنید."
+
+#: includes/admin/class-scp-admin.php:328
+msgid "Order ID"
+msgstr "شماره سفارش"
+
+#: includes/class-scp-settings.php:317
+msgid "Order tiles from 1 to 4 or use the accessible auto-complete button."
+msgstr "قطعات را از ۱ تا ۴ مرتب کنید یا از دکمه تکمیل خودکار استفاده نمایید."
+
+#: includes/admin/views/display-rules.php:165
+msgid "Outline"
+msgstr "حاشیه‌دار (Outline)"
+
+#: includes/admin/views/design.php:224
+msgid "Outlined with light surface"
+msgstr "حاشیه‌دار با پس‌زمینه روشن"
+
+#: includes/admin/views/display-rules.php:101
+msgid "Page or post IDs (comma separated)"
+msgstr "شناسه برگه‌ها یا نوشته‌ها (با کاما جدا کنید)"
+
+#: includes/admin/views/display-rules.php:92
+msgid "Page targeting mode"
+msgstr "هدف‌گذاری برگه‌ها"
+
+#: includes/admin/views/display-rules.php:191
+msgid "Percent"
+msgstr "درصد"
+
+#: includes/admin/views/statistics.php:25
+msgid "Performance Statistics & Design Comparison"
+msgstr "آمار عملکرد و مقایسه طراحی‌ها"
+
+#: includes/admin/views/display-rules.php:134
+msgid "Permanently hide auto popup after a successful claim"
+msgstr "مخفی‌سازی همیشگی نمایش خودکار برای دریافت‌کنندگان موفق کد"
+
+#: includes/admin/class-scp-admin.php:322
+#: includes/class-scp-privacy.php:71
+msgid "Phone"
+msgstr "تلفن"
+
+#: includes/admin/views/design.php:400
+msgid "Phone field label"
+msgstr "برچسب فیلد موبایل"
+
+#: includes/class-scp-settings.php:348
+msgid "Phone number (optional)"
+msgstr "شماره موبایل (اختیاری)"
+
+#: includes/admin/views/design.php:404
+msgid "Phone placeholder"
+msgstr "متن راهنمای موبایل"
+
+#: includes/class-scp-settings.php:48
+msgid "Pick a Gift"
+msgstr "انتخاب هدیه دلخواه"
+
+#: includes/class-scp-settings.php:169
+msgid "Pick a gift description"
+msgstr "توضیحات انتخاب هدیه"
+
+#: includes/class-scp-settings.php:168
+msgid "Pick a gift subtitle"
+msgstr "زیرعنوان انتخاب هدیه"
+
+#: includes/class-scp-settings.php:167
+msgid "Pick a gift title"
+msgstr "عنوان اصلی انتخاب هدیه"
+
+#: includes/admin/views/design.php:39
+msgid "Pick from eight interactive styles, customize global appearance, and preview live changes against a storefront mockup."
+msgstr "از میان هشت طراحی تعاملی انتخاب کنید، ظاهر کلی را شخصی‌سازی کنید و پیش‌نمایش واقعی را روی نمای فروشگاه ببینید."
+
+#: includes/class-scp-settings.php:274
+msgid "Pick one of three gift cards"
+msgstr "یکی از سه کارت هدیه را انتخاب کنید"
+
+#: includes/admin/views/discount.php:36
+msgid "Picks a random whole integer between your minimum and maximum percentages (e.g., 5% to 30%)."
+msgstr "سیستم یک عدد صحیح تصادفی بین حداقل و حداکثر تعیین‌شده انتخاب می‌کند (مثلاً بین ۵٪ تا ۳۰٪)."
+
+#: includes/admin/views/display-rules.php:35
+msgid "Place this shortcode on any page or widget to render a trigger button without interfering with automatic popups."
+msgstr "با قرار دادن این کد کوتاه در هر برگه یا ابزارک، دکمه باز کردن پاپ‌آپ بدون تداخل با نمایش خودکار نمایش داده می‌شود."
+
+#: includes/class-scp-ajax-rest.php:334
+#: includes/class-scp-claim-manager.php:232
+#: includes/class-scp-display-rules.php:249
+msgid "Please accept the terms and privacy notice to continue."
+msgstr "لطفاً تیک پذیرش قوانین و حریم خصوصی را فعال کنید."
+
+#: includes/class-scp-settings.php:1044
+msgid "Please add at least one font file URL (WOFF2, WOFF, TTF, OTF, EOT, or SVG)."
+msgstr "لطفاً حداقل یک نشانی فایل فونت (WOFF2، WOFF، TTF، OTF، EOT یا SVG) وارد کنید."
+
+#: includes/class-scp-settings.php:364
+msgid "Please check your connection and try again."
+msgstr "لطفاً اتصال خود را بررسی کرده و دوباره تلاش کنید."
+
+#: includes/class-scp-settings.php:994
+msgid "Please enter a font name."
+msgstr "لطفاً نام فونت را وارد کنید."
+
+#: includes/class-scp-settings.php:359
+msgid "Please enter a valid email address."
+msgstr "لطفاً یک نشانی ایمیل معتبر وارد کنید."
+
+#: includes/class-scp-settings.php:360
+msgid "Please enter a valid phone number."
+msgstr "لطفاً شماره موبایل معتبر وارد کنید."
+
+#: includes/class-scp-display-rules.php:254
+msgid "Please try again."
+msgstr "لطفاً دوباره تلاش کنید."
+
+#: includes/admin/class-scp-admin.php:200
+msgid "Plugin management sections"
+msgstr "بخش‌های مدیریت افزونه"
+
+#: includes/admin/class-scp-admin.php:60
+#: includes/admin/class-scp-admin.php:325
+#: includes/admin/views/statistics.php:170
+msgid "Popup Design"
+msgstr "طراحی پاپ‌آپ"
+
+#: includes/admin/views/design.php:38
+msgid "Popup Design, Appearance, Fonts & Content"
+msgstr "طراحی، ظاهر، فونت و مدیریت محتوای پاپ‌آپ"
+
+#: includes/admin/views/statistics.php:50
+msgid "Popup Impressions"
+msgstr "تعداد نمایش پاپ‌آپ"
+
+#: includes/admin/views/design.php:569
+msgid "Popup Preview"
+msgstr "پیش‌نمایش پاپ‌آپ"
+
+#: includes/admin/class-scp-admin.php:191
+msgid "Popup appearance reset to defaults (text content preserved)."
+msgstr "تنظیمات ظاهری و استایل پاپ‌آپ با موفقیت به حالت پیش‌فرض بازگردانی شد (متن‌ها حفظ شدند)."
+
+#: includes/admin/views/design.php:102
+msgid "Popup background type"
+msgstr "نوع پس‌زمینه پاپ‌آپ"
+
+#: includes/admin/views/design.php:242
+msgid "Popup font family"
+msgstr "فونت پاپ‌آپ"
+
+#: includes/admin/views/design.php:305
+msgid "Popup max width (360 to 1100px)"
+msgstr "حداکثر عرض پاپ‌آپ (۳۶۰ تا ۱۱۰۰ پیکسل)"
+
+#: includes/class-scp-settings.php:149
+msgid "Prepare card button label"
+msgstr "متن دکمه آماده‌سازی کارت"
+
+#: includes/class-scp-settings.php:256
+msgid "Prepare scratch card"
+msgstr "آماده‌سازی کارت شانس"
+
+#: includes/admin/class-scp-admin.php:138
+msgid "Preparing live preview..."
+msgstr "در حال آماده‌سازی پیش‌نمایش زنده..."
+
+#: includes/admin/views/design.php:604
+msgid "Preparing preview..."
+msgstr "در حال آماده‌سازی پیش‌نمایش..."
+
+#: includes/admin/views/discount.php:112
+msgid "Prevent combining this coupon with other coupons in the same order."
+msgstr "این کد با سایر کدهای تخفیف در یک سفارش قابل ترکیب نباشد."
+
+#: includes/admin/views/coupon.php:70
+msgid "Prevent duplicate claims from the same email"
+msgstr "جلوگیری از دریافت چندباره تخفیف با یک ایمیل تکراری"
+
+#: includes/admin/views/coupon.php:78
+msgid "Prevent duplicate claims per browser token"
+msgstr "جلوگیری از دریافت مجدد بر اساس شناسه مرورگر"
+
+#: includes/admin/views/design.php:43
+#: includes/admin/views/design.php:551
+msgid "Preview Popup"
+msgstr "پیش‌نمایش پاپ‌آپ"
+
+#: includes/class-scp-ajax-rest.php:347
+msgid "Preview {percent} discount code (not saved):"
+msgstr "کد تخفیف {percent} پیش‌نمایش (بدون ثبت واقعی):"
+
+#: includes/admin/class-scp-admin.php:139
+msgid "Preview:"
+msgstr "پیش‌نمایش:"
+
+#: includes/admin/views/design.php:97
+msgid "Primary accent color"
+msgstr "رنگ تاکیدی اصلی"
+
+#: includes/admin/views/design.php:384
+msgid "Primary action button text"
+msgstr "متن دکمه اقدام اصلی"
+
+#: includes/admin/views/design.php:160
+msgid "Primary button background (empty = accent color)"
+msgstr "رنگ پس‌زمینه دکمه اصلی (خالی = رنگ تاکیدی)"
+
+#: includes/admin/views/design.php:170
+msgid "Primary button hover background (optional Hex)"
+msgstr "رنگ پس‌زمینه دکمه اصلی در هاور (اختیاری، Hex)"
+
+#: includes/admin/views/design.php:165
+msgid "Primary button text color"
+msgstr "رنگ متن دکمه اصلی"
+
+#: includes/admin/views/design.php:135
+msgid "Primary text color (optional Hex)"
+msgstr "رنگ متن اصلی (اختیاری، Hex)"
+
+#: includes/admin/views/design.php:464
+msgid "Privacy notice"
+msgstr "اعلان حریم خصوصی"
+
+#: includes/class-scp-settings.php:293
+msgid "Private offer for store shoppers"
+msgstr "تخفیف محرمانه ویژه مشتریان فروشگاه"
+
+#: includes/admin/views/display-rules.php:147
+msgid "Product page"
+msgstr "صفحه محصول"
+
+#: includes/admin/views/design.php:380
+#: includes/class-scp-settings.php:121
+#: includes/class-scp-settings.php:134
+#: includes/class-scp-settings.php:146
+#: includes/class-scp-settings.php:159
+#: includes/class-scp-settings.php:170
+#: includes/class-scp-settings.php:186
+#: includes/class-scp-settings.php:198
+#: includes/class-scp-settings.php:212
+msgid "Promo line above title"
+msgstr "متن معرفی / تبلیغاتی بالای تیتر"
+
+#: includes/class-scp-ajax-rest.php:350
+#: includes/class-scp-display-rules.php:266
+msgid "Puzzle completed!"
+msgstr "پازل کامل شد!"
+
+#: includes/class-scp-settings.php:216
+msgid "Puzzle completion message"
+msgstr "پیام تکمیل پازل"
+
+#: includes/class-scp-settings.php:211
+msgid "Puzzle description"
+msgstr "توضیحات پازل"
+
+#: includes/class-scp-settings.php:213
+msgid "Puzzle instructions"
+msgstr "راهنمای حل پازل"
+
+#: includes/class-scp-settings.php:319
+msgid "Puzzle solved! Issuing your coupon code..."
+msgstr "پازل کامل شد! در حال صدور کد تخفیف..."
+
+#: includes/class-scp-settings.php:210
+msgid "Puzzle subtitle"
+msgstr "زیرعنوان پازل"
+
+#: includes/class-scp-settings.php:217
+msgid "Puzzle success heading"
+msgstr "عنوان موفقیت پازل"
+
+#: includes/class-scp-settings.php:209
+msgid "Puzzle title"
+msgstr "عنوان پازل تخفیف"
+
+#: includes/admin/views/discount.php:20
+msgid "Random Discount Configuration"
+msgstr "پیکربندی تولید تخفیف تصادفی"
+
+#: includes/admin/views/discount.php:63
+msgid "Random part length (4 to 20 characters)"
+msgstr "طول بخش تصادفی کد (۴ تا ۲۰ کاراکتر)"
+
+#: includes/admin/views/discount.php:29
+msgid "Randomly picks one percentage from your allowed list (e.g., 5, 10, 15, 20, 25)."
+msgstr "سیستم به صورت تصادفی یکی از درصدهای مجاز واردشده را انتخاب می‌کند (مثلاً ۵، ۱۰، ۱۵، ۲۰، ۲۵)."
+
+#: includes/admin/views/design.php:452
+msgid "Rate limit message"
+msgstr "پیام محدودیت نرخ درخواست"
+
+#: includes/admin/views/advanced.php:74
+msgid "Rate limit window (minutes)"
+msgstr "بازه زمانی محدودیت نرخ (دقیقه)"
+
+#: includes/admin/views/dashboard.php:165
+msgid "Ready-to-use shortcode"
+msgstr "کد کوتاه آماده استفاده"
+
+#: includes/class-scp-settings.php:247
+msgid "Real random discount ready to use at checkout"
+msgstr "تخفیف تصادفی واقعی قابل استفاده در صفحه تسویه‌حساب"
+
+#: includes/admin/views/dashboard.php:97
+msgid "Recent Coupon Claims"
+msgstr "آخرین درخواست‌های کد تخفیف"
+
+#: includes/admin/views/general.php:45
+msgid "Recommended so coupons can be linked to the guest shopper email and duplicate claims can be blocked."
+msgstr "توصیه می‌شود فعال بماند تا کد تخفیف به ایمیل خریدار مهمان متصل شده و از دریافت تکراری جلوگیری شود."
+
+#: includes/admin/views/advanced.php:39
+msgid "Recommended to keep off so WooCommerce order records remain untouched."
+msgstr "توصیه می‌شود خاموش بماند تا سوابق سفارش‌های ووکامرس دست‌نخورده باقی بمانند."
+
+#. translators: %s: usage rate value
+#: includes/admin/views/dashboard.php:58
+#, php-format
+msgid "Redemption rate: %s"
+msgstr "نرخ مصرف: %s"
+
+#: includes/admin/views/display-rules.php:70
+msgid "Redisplay after configured days"
+msgstr "نمایش مجدد پس از چند روز مشخص"
+
+#: includes/admin/views/display-rules.php:135
+msgid "Regardless of cooldown expiry, visitors who claimed a coupon will not see the automatic popup again."
+msgstr "صرف‌نظر از اتمام زمان انتظار ساعتی، پس از یک دریافت موفق، پاپ‌آپ خودکار دیگر نمایش داده نمی‌شود."
+
+#: includes/class-scp-fonts.php:141
+#: includes/class-scp-fonts.php:161
+msgid "Regular"
+msgstr "معمولی (Regular)"
+
+#: includes/admin/views/design.php:208
+#: includes/admin/views/design.php:266
+msgid "Regular (400)"
+msgstr "معمولی (400)"
+
+#: includes/admin/views/design.php:319
+msgid "Relaxed"
+msgstr "باز و جادار"
+
+#: includes/admin/views/fonts.php:283
+msgid "Remove"
+msgstr "حذف مورد"
+
+#: includes/admin/views/coupon.php:140
+msgid "Repeat claim policy (when email/browser limit is active)"
+msgstr "قانون تکرار زمانی (در صورت فعال بودن محدودیت ایمیل/مرورگر)"
+
+#: includes/admin/views/coupon.php:44
+msgid "Require customer email before revealing the discount?"
+msgstr "آیا دریافت ایمیل مشتری پیش از نمایش تخفیف الزامی باشد؟"
+
+#: includes/admin/views/general.php:44
+msgid "Require email address before issuing coupon"
+msgstr "الزام وارد کردن ایمیل پیش از دریافت کد تخفیف"
+
+#: includes/admin/views/advanced.php:104
+msgid "Reset All Settings to Defaults"
+msgstr "بازگردانی همه تنظیمات به پیش‌فرض"
+
+#: includes/admin/views/design.php:48
+msgid "Reset Default Appearance"
+msgstr "بازگردانی ظاهر پیش‌فرض"
+
+#: includes/admin/views/display-rules.php:252
+msgid "Reset Visitor Display Records (Show Again to Everyone)"
+msgstr "بازنشانی سوابق نمایش بازدیدکنندگان (نمایش مجدد برای همه)"
+
+#: includes/admin/class-scp-admin.php:128
+msgid "Reset popup appearance (colors, font, and dimensions) to defaults? Saved text content will be preserved."
+msgstr "آیا می‌خواهید تنظیمات ظاهری پاپ‌آپ (رنگ‌ها، فونت و ابعاد) به حالت پیش‌فرض بازگردد؟ متن‌های ذخیره‌شده حفظ می‌شوند."
+
+#: includes/admin/views/coupon.php:62
+msgid "Restrict each coupon to the claiming email (email_restrictions)"
+msgstr "محدود کردن هر کوپن به ایمیل واردشده هنگام دریافت (email_restrictions)"
+
+#: includes/admin/views/design.php:436
+msgid "Retry message"
+msgstr "پیام تلاش مجدد"
+
+#: includes/class-scp-settings.php:137
+msgid "Reveal animation message"
+msgstr "پیام حین انیمیشن بازگشایی"
+
+#: includes/class-scp-settings.php:136
+msgid "Reveal button label"
+msgstr "متن دکمه نمایش تخفیف"
+
+#: includes/class-scp-settings.php:246
+msgid "Reveal my discount"
+msgstr "نمایش تخفیف من"
+
+#: includes/class-scp-settings.php:139
+msgid "Revealed coupon description"
+msgstr "توضیح کوپن آشکارشده"
+
+#: includes/class-scp-settings.php:138
+msgid "Revealed discount heading"
+msgstr "عنوان تخفیف آشکارشده"
+
+#: includes/class-scp-settings.php:162
+msgid "Revealed gift heading"
+msgstr "عنوان هدیه آشکارشده"
+
+#: includes/admin/class-scp-admin.php:134
+#: includes/admin/views/claims.php:184
+msgid "Revoke"
+msgstr "لغو کد"
+
+#: includes/admin/class-scp-admin.php:136
+#: includes/admin/class-scp-admin.php:588
+#: includes/admin/views/claims.php:87
+msgid "Revoked"
+msgstr "لغوشده"
+
+#: includes/admin/class-scp-admin.php:133
+msgid "Revoking..."
+msgstr "در حال لغو..."
+
+#: includes/admin/views/display-rules.php:180
+msgid "Right"
+msgstr "راست"
+
+#: includes/class-scp-settings.php:258
+msgid "Rub the gold surface of the card to uncover your discount code."
+msgstr "روی سطح طلایی کارت بکشید تا کد تخفیف نمایان شود."
+
+#: includes/class-scp-display-rules.php:675
+#: includes/class-scp-settings.php:306
+msgid "Ruby Envelope"
+msgstr "پاکت یاقوتی"
+
+#: includes/admin/views/advanced.php:96
+msgid "Run Cleanup & Expiry Sync Now"
+msgstr "اجرای هم‌اکنون پاکسازی و همگام‌سازی انقضا"
+
+#: includes/admin/views/general.php:37
+msgid "Runs according to configured display rules and delay. Shortcode buttons continue to work manually even when this is off."
+msgstr "بر اساس قوانین نمایش و تاخیر تعیین‌شده اجرا می‌شود. کد کوتاه حتی در صورت خاموش بودن این گزینه به صورت دستی کار می‌کند."
+
+#: includes/admin/views/design.php:570
+msgid "Safe sandbox mode: no real coupons or claim records are created"
+msgstr "حالت آزمایشی ایمن: هیچ کوپن یا سابقه واقعی ایجاد نمی‌شود"
+
+#: includes/admin/views/design.php:584
+msgid "Sample WooCommerce Store (Simulated Preview Background)"
+msgstr "فروشگاه نمونه ووکامرس (نمای شبیه‌سازی‌شده برای پیش‌نمایش)"
+
+#: includes/admin/views/advanced.php:80
+msgid "Save Advanced Settings"
+msgstr "ذخیره تنظیمات پیشرفته"
+
+#: includes/admin/views/coupon.php:172
+msgid "Save Coupon & Limit Settings"
+msgstr "ذخیره تنظیمات کوپن و محدودیت‌ها"
+
+#: includes/admin/views/fonts.php:319
+msgid "Save Custom Font"
+msgstr "ذخیره فونت سفارشی"
+
+#: includes/admin/views/design.php:550
+msgid "Save Design & Content Settings"
+msgstr "ذخیره تنظیمات طراحی و محتوا"
+
+#: includes/admin/views/discount.php:134
+msgid "Save Discount Configuration"
+msgstr "ذخیره پیکربندی تخفیف"
+
+#: includes/admin/views/display-rules.php:210
+msgid "Save Display Rules & Schedule"
+msgstr "ذخیره قوانین نمایش و زمان‌بندی"
+
+#: includes/admin/views/fonts.php:119
+msgid "Save Font Assignments"
+msgstr "ذخیره انتخاب فونت‌ها"
+
+#: includes/admin/views/general.php:83
+msgid "Save General Settings"
+msgstr "ذخیره تنظیمات عمومی"
+
+#: includes/admin/class-scp-admin.php:183
+msgid "Scheduled cleanup completed successfully."
+msgstr "پاکسازی دوره‌ای با موفقیت اجرا شد."
+
+#: includes/class-scp-settings.php:38
+msgid "Scratch Card"
+msgstr "کارت خراشیدنی"
+
+#: includes/class-scp-settings.php:143
+msgid "Scratch card title"
+msgstr "عنوان کارت خراشیدنی"
+
+#: includes/class-scp-settings.php:151
+msgid "Scratch completion message"
+msgstr "پیام پس از تکمیل خراش"
+
+#: includes/class-scp-ajax-rest.php:339
+#: includes/class-scp-display-rules.php:255
+#: includes/class-scp-settings.php:259
+msgid "Scratch here"
+msgstr "این قسمت را بخراشید"
+
+#: includes/class-scp-settings.php:147
+msgid "Scratch instructions"
+msgstr "راهنمای خراشیدن کارت"
+
+#: includes/class-scp-settings.php:253
+msgid "Scratch your discount card"
+msgstr "کارت تخفیف خود را بخراشید"
+
+#: includes/admin/views/claims.php:80
+msgid "Search"
+msgstr "جستجو"
+
+#: includes/admin/views/claims.php:80
+msgid "Search email, coupon code, or phone..."
+msgstr "جستجو ایمیل، کد کوپن یا موبایل..."
+
+#: includes/class-scp-display-rules.php:625
+#: includes/class-scp-settings.php:282
+msgid "Second card"
+msgstr "کارت دوم"
+
+#: includes/admin/views/design.php:388
+msgid "Secondary button (dismiss)"
+msgstr "متن دکمه ثانویه (انصراف)"
+
+#: includes/admin/views/design.php:175
+msgid "Secondary button background (transparent or Hex)"
+msgstr "پس‌زمینه دکمه ثانویه (transparent یا Hex)"
+
+#: includes/admin/views/design.php:180
+msgid "Secondary button text color (optional Hex)"
+msgstr "رنگ متن دکمه ثانویه (اختیاری، Hex)"
+
+#: includes/admin/views/design.php:140
+msgid "Secondary text color (optional Hex)"
+msgstr "رنگ متن فرعی (اختیاری، Hex)"
+
+#: includes/admin/views/design.php:315
+msgid "Section spacing density"
+msgstr "تراکم فاصله بین بخش‌ها"
+
+#: includes/class-scp-ajax-rest.php:101
+msgid "Security verification failed. Please refresh the page and try again."
+msgstr "اعتبارسنجی امنیتی ناموفق بود. لطفاً صفحه را تازه‌سازی کنید."
+
+#: includes/admin/class-scp-admin.php:130
+msgid "Select or upload font file"
+msgstr "انتخاب یا آپلود فایل فونت"
+
+#: includes/class-scp-settings.php:171
+msgid "Selection instructions"
+msgstr "راهنمای انتخاب کارت"
+
+#: includes/class-scp-settings.php:179
+msgid "Selection result heading"
+msgstr "عنوان نتیجه انتخاب"
+
+#: includes/class-scp-fonts.php:143
+#: includes/class-scp-fonts.php:163
+msgid "SemiBold"
+msgstr "نیمه‌ضخیم (SemiBold)"
+
+#: includes/admin/views/design.php:210
+#: includes/admin/views/design.php:268
+#: includes/admin/views/design.php:282
+msgid "SemiBold (600)"
+msgstr "نیمه‌ضخیم (600)"
+
+#: includes/admin/class-scp-admin.php:46
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: includes/admin/class-scp-admin.php:185
+msgid "Settings imported and applied successfully."
+msgstr "تنظیمات با موفقیت درون‌ریزی و اعمال شد."
+
+#: includes/admin/class-scp-admin.php:181
+msgid "Settings saved successfully."
+msgstr "تنظیمات با موفقیت ذخیره شد."
+
+#: includes/admin/views/design.php:587
+msgid "Shop"
+msgstr "فروشگاه"
+
+#: includes/admin/views/display-rules.php:146
+msgid "Shop page"
+msgstr "صفحه فروشگاه"
+
+#: includes/admin/class-scp-admin.php:132
+msgid "Shortcode copied"
+msgstr "کد کوتاه کپی شد"
+
+#: includes/admin/views/display-rules.php:34
+msgid "Shortcode for Gutenberg, Elementor, and pages:"
+msgstr "کد کوتاه برای استفاده در گوتنبرگ، المنتور و برگه‌ها:"
+
+#: includes/admin/views/display-rules.php:140
+msgid "Show on desktop"
+msgstr "نمایش در دسکتاپ"
+
+#: includes/admin/views/display-rules.php:141
+msgid "Show on mobile"
+msgstr "نمایش در موبایل"
+
+#: includes/admin/views/display-rules.php:126
+msgid "Show only on first visit"
+msgstr "نمایش فقط در اولین بازدید کاربر"
+
+#: includes/admin/views/general.php:52
+msgid "Show phone number field"
+msgstr "نمایش فیلد شماره موبایل"
+
+#: includes/admin/views/general.php:68
+msgid "Show privacy consent checkbox"
+msgstr "نمایش چک‌باکس تایید حریم خصوصی"
+
+#: includes/admin/views/design.php:348
+msgid "Slide up"
+msgstr "حرکت از پایین (Slide Up)"
+
+#: includes/admin/views/design.php:197
+#: includes/admin/views/display-rules.php:172
+msgid "Small"
+msgstr "کوچک"
+
+#: includes/admin/class-scp-admin.php:78
+msgid "Smart Coupon Popup"
+msgstr "پاپ‌آپ تخفیف هوشمند"
+
+#: includes/admin/class-scp-admin.php:169
+#: includes/class-scp-privacy.php:33
+#: includes/class-scp-privacy.php:47
+msgid "Smart Coupon Popup for WooCommerce"
+msgstr "پاپ‌آپ تخفیف هوشمند ووکامرس"
+
+#: includes/class-scp-plugin.php:73
+msgid "Smart Coupon Popup for WooCommerce requires WooCommerce to be active in order to generate automatic coupons. Please activate WooCommerce first."
+msgstr "افزونه «پاپ‌آپ تخفیف هوشمند ووکامرس» برای صدور خودکار کدهای تخفیف نیازمند فعال بودن ووکامرس است. لطفاً ابتدا ووکامرس را فعال کنید."
+
+#: includes/admin/views/display-rules.php:28
+msgid "Smart Display Scheduling, Targeting Rules & Shortcode"
+msgstr "زمان‌بندی هوشمند نمایش پاپ‌آپ، قوانین نمایش و کد کوتاه"
+
+#: includes/admin/views/display-rules.php:67
+msgid "Smart hourly cooldown (recommended)"
+msgstr "زمان انتظار ساعتی هوشمند (توصیه‌شده)"
+
+#: includes/admin/views/display-rules.php:166
+msgid "Soft"
+msgstr "ملایم (Soft)"
+
+#: includes/admin/views/design.php:346
+msgid "Soft scale"
+msgstr "بزرگ‌نمایی نرم (Scale)"
+
+#: includes/admin/views/display-rules.php:164
+msgid "Solid"
+msgstr "توپر (Solid)"
+
+#: includes/admin/views/design.php:104
+msgid "Solid color or theme default"
+msgstr "رنگ ساده یا پیش‌فرض تم"
+
+#: includes/class-scp-settings.php:312
+msgid "Solve the puzzle for a discount"
+msgstr "پازل را کامل کنید و تخفیف بگیرید"
+
+#: includes/admin/views/claims.php:106
+msgid "Sort by"
+msgstr "مرتب‌سازی بر اساس"
+
+#: includes/admin/views/claims.php:113
+msgid "Sort order"
+msgstr "ترتیب"
+
+#: includes/class-scp-settings.php:269
+msgid "Special gift for first-time and guest shoppers"
+msgstr "هدیه خرید اول و مشتریان مهمان فروشگاه"
+
+#: includes/class-scp-settings.php:303
+msgid "Special reward for today’s order"
+msgstr "هدیه ویژه خرید امروز"
+
+#: includes/class-scp-settings.php:123
+msgid "Spin button label"
+msgstr "متن دکمه چرخش"
+
+#: includes/class-scp-settings.php:232
+msgid "Spin the store discount wheel"
+msgstr "گردونه تخفیف فروشگاه را بچرخانید"
+
+#: includes/class-scp-settings.php:235
+msgid "Spin the wheel"
+msgstr "چرخاندن گردونه"
+
+#: includes/class-scp-settings.php:124
+msgid "Spinning & processing message"
+msgstr "پیام حین چرخش و پردازش"
+
+#: includes/class-scp-settings.php:239
+msgid "Spinning is temporarily unavailable. Please try again shortly."
+msgstr "در حال حاضر امکان چرخش مجدد وجود ندارد. لطفاً کمی بعد تلاش کنید."
+
+#: includes/class-scp-settings.php:238
+msgid "Spinning the wheel..."
+msgstr "گردونه در حال چرخش است..."
+
+#: includes/class-scp-settings.php:29
+msgid "Spinning wheel with percentage slices, precise pointer, and winner highlight"
+msgstr "گردونه چرخان با بخش‌های درصدی، نشانگر دقیق و برجسته‌سازی جایزه برنده پس از توقف"
+
+#: includes/class-scp-settings.php:214
+msgid "Start / claim button label"
+msgstr "متن دکمه شروع / دریافت کد"
+
+#: includes/admin/class-scp-admin.php:66
+msgid "Statistics"
+msgstr "آمار و گزارش‌ها"
+
+#: includes/admin/class-scp-admin.php:326
+#: includes/admin/views/claims.php:110
+#: includes/admin/views/dashboard.php:114
+#: includes/class-scp-privacy.php:76
+msgid "Status"
+msgstr "وضعیت"
+
+#: includes/admin/views/general.php:77
+msgid "Stores daily aggregate counters per design without collecting extra personal data."
+msgstr "تنها شمارنده تجمیعی روزانه برای هر طراحی ذخیره می‌شود و اطلاعات اضافی کاربر ثبت نمی‌گردد."
+
+#: includes/admin/views/design.php:339
+msgid "Strong"
+msgstr "عمیق و برجسته"
+
+#: includes/admin/views/design.php:337
+msgid "Subtle"
+msgstr "ملایم"
+
+#: includes/admin/views/design.php:412
+msgid "Success description"
+msgstr "توضیح پیام موفقیت"
+
+#: includes/admin/views/design.php:408
+msgid "Success heading"
+msgstr "عنوان پیام موفقیت"
+
+#: includes/admin/views/statistics.php:58
+msgid "Successful Claims (Total Coupons)"
+msgstr "درخواست‌های موفق (کل کوپن‌ها)"
+
+#: includes/class-scp-settings.php:257
+msgid "Swipe across the card to reveal your code"
+msgstr "با انگشت یا ماوس روی کارت بکشید تا کد نمایان شود"
+
+#: includes/admin/views/design.php:572
+msgid "Switch preview viewport size"
+msgstr "تغییر اندازه نمایشگر پیش‌نمایش"
+
+#: includes/class-scp-fonts.php:123
+msgid "System / WordPress Default"
+msgstr "فونت سیستم / پیش‌فرض وردپرس"
+
+#: includes/admin/views/design.php:574
+msgid "Tablet (768px)"
+msgstr "تبلت (768px)"
+
+#: includes/class-scp-settings.php:314
+msgid "Tap any two tiles to swap them. Once ordered, your coupon code will be issued."
+msgstr "روی دو قطعه کنار هم بزنید تا جابه‌جا شوند. پس از مرتب شدن قطعات، تخفیف شما صادر می‌شود."
+
+#: includes/class-scp-settings.php:304
+msgid "Tap one of the three envelopes below to reveal your prize."
+msgstr "یکی از سه پاکت زیر را لمس کنید تا جایزه نمایان شود."
+
+#: includes/class-scp-display-rules.php:702
+msgid "Tap two tiles to swap them until they are ordered 1 to 4."
+msgstr "برای جابه‌جایی، روی دو قطعه ضربه بزنید تا ترتیب ۱ تا ۴ کامل شود."
+
+#: includes/class-scp-display-rules.php:674
+#: includes/class-scp-settings.php:305
+msgid "Teal Envelope"
+msgstr "پاکت فیروزه‌ای"
+
+#: includes/admin/views/statistics.php:83
+msgid "The chart will populate automatically after the first impression or claim."
+msgstr "نمودار بلافاصله پس از اولین نمایش یا ثبت درخواست در سایت ترسیم می‌شود."
+
+#: includes/class-scp-claim-manager.php:186
+msgid "The discount campaign is currently inactive."
+msgstr "در حال حاضر کمپین تخفیف فعال نیست."
+
+#: includes/class-scp-discount-engine.php:96
+msgid "The discount percentage range is invalid."
+msgstr "بازه درصد تخفیف نامعتبر است."
+
+#: includes/admin/class-scp-admin.php:416
+msgid "The imported JSON text is invalid."
+msgstr "فایل یا متن JSON واردشده معتبر نیست."
+
+#: includes/admin/views/fonts.php:107
+#: includes/admin/views/fonts.php:113
+msgid "The quick brown fox jumps over the lazy dog 12345"
+msgstr "نمونه متن فارسی برای پیش‌نمایش فونت ۱۲۳۴۵ (تخفیف ۲۰٪) — ABCabc 123"
+
+#: includes/class-scp-claim-manager.php:190
+msgid "The store system is unavailable to issue discount coupons."
+msgstr "سیستم فروشگاه برای صدور کد تخفیف در دسترس نیست."
+
+#: includes/class-scp-settings.php:237
+msgid "The top pointer stops on your winning discount percentage."
+msgstr "نشانگر بالای گردونه روی درصد برنده متوقف می‌شود."
+
+#: includes/class-scp-fonts.php:138
+#: includes/class-scp-fonts.php:158
+msgid "Thin"
+msgstr "نازک (Thin)"
+
+#: includes/class-scp-display-rules.php:629
+#: includes/class-scp-settings.php:284
+msgid "Third card"
+msgstr "کارت سوم"
+
+#: includes/class-scp-ajax-rest.php:348
+msgid "This code is generated for visual preview only."
+msgstr "این کد فقط برای تست ظاهری تولید شده است."
+
+#: includes/class-scp-display-rules.php:261
+msgid "This discount offer was recently shown to you. Please try again after the cooldown period."
+msgstr "این پیشنهاد تخفیف اخیراً به شما نمایش داده شده است. لطفاً پس از پایان زمان انتظار دوباره تلاش کنید."
+
+#: includes/class-scp-claim-manager.php:237
+msgid "This offer is reserved for new and guest customers."
+msgstr "این تخفیف ویژه مشتریان جدید و مهمان است."
+
+#: includes/class-scp-settings.php:49
+msgid "Three distinct gift cards for visitors to choose from and claim a random discount"
+msgstr "سه کارت هدیه متمایز برای انتخاب بازدیدکننده و دریافت تخفیف تصادفی اختصاصی"
+
+#: includes/class-scp-settings.php:59
+msgid "Three sealed colorful envelopes that slide open to reveal a discount voucher"
+msgstr "سه پاکت هدیه رنگارنگ و مهروموم‌شده که با انتخاب هر پاکت، کارت تخفیف از درون آن خارج می‌شود"
+
+#: includes/admin/views/claims.php:104
+msgid "To date"
+msgstr "تا تاریخ"
+
+#: includes/class-scp-settings.php:361
+msgid "Too many requests. Please try again later."
+msgstr "تعداد درخواست‌های شما بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید."
+
+#: includes/admin/views/dashboard.php:148
+msgid "Top design by claims"
+msgstr "محبوب‌ترین طراحی بر اساس دریافت"
+
+#: includes/admin/views/statistics.php:143
+msgid "Total Claims"
+msgstr "کل دریافت‌ها"
+
+#: includes/admin/views/dashboard.php:38
+msgid "Total Coupons Issued"
+msgstr "کل کدهای تولید و دریافت‌شده"
+
+#: includes/admin/views/dashboard.php:80
+msgid "Total Discount % Distributed"
+msgstr "مجموع درصد تخفیف توزیع‌شده"
+
+#. translators: %s: total matching records
+#: includes/admin/views/claims.php:67
+#, php-format
+msgid "Total matching records: %s"
+msgstr "مجموع رکوردهای یافت‌شده: %s"
+
+#: includes/admin/views/display-rules.php:240
+msgid "Total recorded popup displays"
+msgstr "مجموع دفعات باز شدن پاپ‌آپ ثبت‌شده"
+
+#: includes/admin/views/display-rules.php:224
+msgid "Total tracked visitors"
+msgstr "تعداد کل بازدیدکنندگان ردیابی‌شده"
+
+#: includes/admin/views/general.php:76
+msgid "Track impressions, interactions, and conversions"
+msgstr "ثبت آمار نمایش، تعامل و تبدیل"
+
+#: includes/admin/views/display-rules.php:218
+msgid "Tracks visitors via random hashed tokens and account sync without affecting customer coupon history."
+msgstr "ردیابی بر پایه شناسه تصادفی امن و همگام‌سازی حساب کاربری (بدون آسیب به سوابق کوپن مشتریان)."
+
+#: includes/class-scp-settings.php:233
+msgid "Try your luck to unlock an exclusive coupon code"
+msgstr "شانس خود را برای دریافت کد تخفیف اختصاصی امتحان کنید"
+
+#: includes/class-scp-settings.php:291
+msgid "Turn the combination dial or click the unlock button to reveal your discount."
+msgstr "رمز چرخشی قفل را بچرخانید یا دکمه بازگشایی را بزنید تا درصد تخفیف شما آشکار شود."
+
+#: includes/class-scp-display-rules.php:660
+msgid "Turn vault dial to unlock"
+msgstr "چرخاندن قفل گاوصندوق و باز کردن"
+
+#: includes/admin/views/fonts.php:62
+msgid "Typography & Active Font Assignments"
+msgstr "تایپوگرافی و انتخاب فونت‌های فعال"
+
+#: includes/class-scp-discount-engine.php:205
+msgid "Unable to generate a unique coupon code."
+msgstr "امکان تولید کد تخفیف یکتا فراهم نشد."
+
+#: includes/admin/class-scp-admin.php:293
+#: includes/admin/class-scp-admin.php:363
+#: includes/admin/class-scp-admin.php:387
+#: includes/admin/class-scp-admin.php:403
+#: includes/admin/class-scp-admin.php:448
+#: includes/admin/class-scp-admin.php:472
+#: includes/admin/class-scp-admin.php:496
+#: includes/admin/class-scp-admin.php:530
+#: includes/admin/class-scp-admin.php:557
+#: includes/class-scp-ajax-rest.php:275
+msgid "Unauthorized access."
+msgstr "دسترسی غیرمجاز."
+
+#: includes/class-scp-settings.php:128
+msgid "Unavailable / retry message"
+msgstr "پیام در دسترس نبودن یا تلاش مجدد"
+
+#: includes/admin/views/coupon.php:90
+msgid "Unlimited"
+msgstr "نامحدود (بدون سقف استفاده کلی)"
+
+#: includes/admin/views/coupon.php:104
+msgid "Unlimited per user"
+msgstr "نامحدود برای هر کاربر"
+
+#: includes/class-scp-display-rules.php:663
+msgid "Unlock"
+msgstr "بازگشایی"
+
+#: includes/class-scp-settings.php:188
+msgid "Unlock button label"
+msgstr "متن دکمه باز کردن قفل"
+
+#: includes/class-scp-settings.php:190
+msgid "Unlock success heading"
+msgstr "عنوان موفقیت بازگشایی"
+
+#: includes/class-scp-settings.php:289
+msgid "Unlock the discount vault"
+msgstr "گاوصندوق تخفیف را باز کنید"
+
+#: includes/class-scp-settings.php:292
+msgid "Unlock vault"
+msgstr "باز کردن گاوصندوق"
+
+#: includes/class-scp-settings.php:295
+msgid "Unlocking the vault..."
+msgstr "در حال باز کردن قفل گاوصندوق..."
+
+#: includes/admin/views/claims.php:100
+#: includes/admin/views/claims.php:170
+msgid "Unused"
+msgstr "استفاده‌نشده"
+
+#: includes/admin/views/fonts.php:318
+msgid "Update Custom Font"
+msgstr "بروزرسانی فونت سفارشی"
+
+#: includes/admin/views/discount.php:71
+msgid "Uppercase letters only"
+msgstr "فقط حروف بزرگ انگلیسی"
+
+#: includes/admin/views/claims.php:138
+msgid "Usage"
+msgstr "وضعیت مصرف"
+
+#: includes/admin/views/coupon.php:88
+msgid "Usage limit per coupon (usage_limit)"
+msgstr "حداکثر دفعات مجاز استفاده از هر کوپن (usage_limit)"
+
+#: includes/admin/views/coupon.php:102
+msgid "Usage limit per user (usage_limit_per_user)"
+msgstr "محدودیت استفاده برای هر کاربر در ووکامرس (usage_limit_per_user)"
+
+#: includes/admin/views/design.php:509
+msgid "Use independent text only for this style (even if global override is off)"
+msgstr "استفاده مستقل فقط برای این طراحی (حتی در صورت خاموش بودن گزینه سراسری)"
+
+#: includes/admin/views/fonts.php:135
+msgid "Use the form below to upload or link your own WOFF2, WOFF, TTF, OTF, EOT, or SVG font files."
+msgstr "از فرم زیر برای آپلود یا وارد کردن لینک فایل‌های فونت WOFF2، WOFF، TTF، OTF، EOT یا SVG استفاده کنید."
+
+#: includes/admin/class-scp-admin.php:131
+msgid "Use this font file"
+msgstr "استفاده از این فایل فونت"
+
+#: includes/admin/class-scp-admin.php:327
+#: includes/admin/class-scp-admin.php:586
+#: includes/admin/views/claims.php:85
+#: includes/admin/views/claims.php:164
+#: includes/admin/views/statistics.php:144
+msgid "Used"
+msgstr "استفاده‌شده"
+
+#: includes/admin/views/statistics.php:175
+msgid "Used in Orders"
+msgstr "استفاده‌شده در سفارش"
+
+#: includes/admin/views/claims.php:99
+msgid "Used in order"
+msgstr "استفاده‌شده در سفارش"
+
+#: includes/class-scp-settings.php:236
+msgid "Valid for orders placed with the same email address"
+msgstr "ویژه سفارش‌های ثبت‌شده با همین نشانی ایمیل"
+
+#: includes/class-scp-settings.php:357
+msgid "Valid until {expires}."
+msgstr "اعتبار این کد تا {expires} است."
+
+#: includes/class-scp-settings.php:185
+msgid "Vault description"
+msgstr "توضیحات گاوصندوق"
+
+#: includes/class-scp-settings.php:191
+msgid "Vault discount description"
+msgstr "توضیح تخفیف داخل گاوصندوق"
+
+#: includes/class-scp-settings.php:184
+msgid "Vault subtitle"
+msgstr "زیرعنوان گاوصندوق"
+
+#: includes/class-scp-settings.php:183
+msgid "Vault title"
+msgstr "عنوان گاوصندوق"
+
+#: includes/class-scp-settings.php:189
+msgid "Vault unlocking message"
+msgstr "پیام حین باز شدن گاوصندوق"
+
+#: includes/class-scp-fonts.php:133
+msgid "Vazirmatn (Open Source, FD)"
+msgstr "وزیرمتن (آزاد، اعداد فارسی)"
+
+#: includes/admin/views/coupon.php:71
+msgid "Verified server-side using a normalized email hash across all browsers and devices. When disabled, the same email can claim multiple codes."
+msgstr "بررسی به صورت سرورساید روی ایمیل نرمال‌سازی‌شده در تمام مرورگرها و دستگاه‌ها انجام می‌شود. در صورت غیرفعال بودن، یک ایمیل می‌تواند چندین بار کد بگیرد."
+
+#: includes/class-scp-settings.php:315
+msgid "Verify puzzle & get code"
+msgstr "تایید پازل و دریافت کد"
+
+#: includes/admin/views/dashboard.php:98
+msgid "View All"
+msgstr "مشاهده همه"
+
+#: includes/admin/views/claims.php:176
+msgid "View Coupon"
+msgstr "جزئیات کوپن"
+
+#: includes/admin/views/display-rules.php:217
+msgid "Visitor Cooldown Tracking Status"
+msgstr "وضعیت ردیابی زمان انتظار بازدیدکنندگان"
+
+#: includes/admin/class-scp-admin.php:189
+msgid "Visitor display-cooldown records have been reset successfully."
+msgstr "سوابق زمان انتظار نمایش بازدیدکنندگان با موفقیت بازنشانی شد."
+
+#. translators: %s: cooldown duration in hours
+#: includes/admin/views/display-rules.php:232
+#, php-format
+msgid "Visitors currently in cooldown (%sh)"
+msgstr "بازدیدکنندگان در دوره انتظار فعلی (%s ساعته)"
+
+#: includes/admin/views/general.php:69
+msgid "Visitors must check the consent box before submitting their claim."
+msgstr "بازدیدکننده پیش از ثبت درخواست باید تیک پذیرش شرایط را فعال کند."
+
+#: includes/class-scp-settings.php:265
+msgid "We wrapped a gift box for you"
+msgstr "یک جعبه هدیه برای شما آماده کرده‌ایم"
+
+#: includes/admin/views/fonts.php:144
+msgid "Weights & Styles"
+msgstr "وزن‌ها و استایل‌ها"
+
+#: includes/admin/views/display-rules.php:190
+msgid "Wheel"
+msgstr "گردونه"
+
+#: includes/class-scp-settings.php:122
+msgid "Wheel & pointer hint"
+msgstr "راهنمای گردونه و نشانگر"
+
+#: includes/class-scp-settings.php:120
+msgid "Wheel description"
+msgstr "توضیحات گردونه"
+
+#: includes/class-scp-settings.php:119
+msgid "Wheel subtitle"
+msgstr "زیرعنوان گردونه"
+
+#: includes/class-scp-settings.php:118
+msgid "Wheel title"
+msgstr "عنوان گردونه"
+
+#: includes/admin/views/advanced.php:47
+msgid "When disabled, claim logs are retained for reporting and duplicate prevention."
+msgstr "در صورت خاموش بودن، سابقه دریافت مشتری برای جلوگیری از تکرار و گزارش‌گیری حفظ می‌شود."
+
+#: includes/admin/views/display-rules.php:119
+msgid "When disabled, clicking the shortcode button always opens the popup. When enabled, it also respects the hourly cooldown."
+msgstr "در صورت غیرفعال بودن، کلیک روی دکمه کد کوتاه همیشه پاپ‌آپ را باز می‌کند. در صورت فعال بودن، دکمه دستی نیز از محدودیت ساعتی پیروی می‌کند."
+
+#: includes/admin/views/general.php:29
+msgid "When disabled, neither automatic popups nor shortcode triggers will run on the frontend."
+msgstr "در صورت غیرفعال بودن، هیچ پاپ‌آپ خودکار یا دکمه کد کوتاه در بخش کاربری اجرا نمی‌شود."
+
+#: includes/admin/views/coupon.php:158
+msgid "When disabled, only guest emails without an existing WordPress account can claim."
+msgstr "در صورت غیرفعال بودن، فقط ایمیل‌های مهمان که هنوز ثبت‌نام نکرده‌اند مجاز به دریافت خواهند بود."
+
+#: includes/admin/views/coupon.php:63
+msgid "When enabled and an email is provided, WooCommerce allows redemption only for that email at checkout. When disabled, other shoppers can also use the code."
+msgstr "اگر فعال باشد و کاربر ایمیل وارد کند، ووکامرس در تسویه‌حساب فقط به همان ایمیل اجازه استفاده می‌دهد. در صورت غیرفعال بودن، کوپن برای سایر مشتریان نیز قابل استفاده است."
+
+#: includes/admin/views/design.php:475
+msgid "When enabled, filled fields for the active design override the global defaults while empty fields keep inheriting automatically."
+msgstr "هنگام فعال بودن، فیلدهای پرشده برای طراحی فعال جایگزین متن سراسری می‌شوند و فیلدهای خالی همچنان از محتوای سراسری ارث‌بری می‌کنند."
+
+#: includes/admin/views/display-rules.php:48
+msgid "When enabled, the popup appears on the first eligible page and stays suppressed until the cooldown window ends."
+msgstr "در صورت فعال بودن، پاپ‌آپ روی اولین برگه مجاز به بازدیدکننده (مهمان یا عضو) نمایش داده شده و تا پایان زمان انتظار دوباره باز نمی‌شود."
+
+#: includes/admin/views/coupon.php:45
+msgid "When set to Yes, visitors must provide a valid email first. When set to No, coupons are issued without email and no email restriction is attached."
+msgstr "در حالت «بله»، بازدیدکننده ابتدا باید ایمیل معتبر وارد کند. در حالت «خیر»، بدون وارد کردن ایمیل کد تخفیف صادر می‌شود و محدودیت ایمیل روی کوپن قرار نمی‌گیرد."
+
+#: includes/admin/views/display-rules.php:127
+msgid "Will not reopen automatically on subsequent browser visits."
+msgstr "در بازدیدهای بعدی مرورگر به صورت خودکار باز نمی‌شود."
+
+#: includes/class-scp-settings.php:126
+#: includes/class-scp-settings.php:163
+msgid "Winner description"
+msgstr "توضیح نتیجه برنده"
+
+#: includes/class-scp-settings.php:125
+#: includes/class-scp-settings.php:152
+msgid "Winner heading"
+msgstr "عنوان نتیجه برنده"
+
+#: includes/admin/views/display-rules.php:144
+msgid "WooCommerce Pages"
+msgstr "صفحات ووکامرس"
+
+#: includes/class-scp-discount-engine.php:273
+msgid "WooCommerce is not active."
+msgstr "افزونه ووکامرس فعال نیست."
+
+#: includes/class-scp-settings.php:367
+msgid "Works with guest checkout, no account required"
+msgstr "قابل استفاده در سفارش‌های مهمان و بدون نیاز به ثبت‌نام"
+
+#: includes/admin/class-scp-admin.php:346
+msgid "Yes"
+msgstr "بله"
+
+#: includes/admin/views/coupon.php:49
+msgid "Yes (email required)"
+msgstr "بله (دریافت ایمیل الزامی است)"
+
+#: includes/class-scp-ajax-rest.php:254
+msgid "You do not have permission to perform this action."
+msgstr "شما مجوز انجام این عملیات را ندارید."
+
+#: includes/admin/class-scp-admin.php:250
+msgid "You do not have permission to save settings."
+msgstr "شما مجوز ذخیره تنظیمات را ندارید."
+
+#: includes/admin/class-scp-admin.php:151
+msgid "You do not have permission to view this page."
+msgstr "شما دسترسی لازم برای مشاهده این صفحه را ندارید."
+
+#: includes/class-scp-settings.php:358
+msgid "You have already claimed a discount code with this email or browser."
+msgstr "شما قبلاً با این ایمیل یا مرورگر کد تخفیف خود را دریافت کرده‌اید."
+
+#: includes/admin/views/fonts.php:127
+msgid "Your Custom Fonts"
+msgstr "فونت‌های سفارشی شما"
+
+#: includes/class-scp-display-rules.php:590
+msgid "Your discount code is ready"
+msgstr "کد تخفیف شما آماده است"
+
+#: includes/class-scp-settings.php:366
+msgid "Your email is only stored to enforce coupon limits and prevent duplicate claims."
+msgstr "ایمیل شما تنها برای ثبت محدودیت استفاده روی کد تخفیف و جلوگیری از تکرار ذخیره می‌شود."
+
+#: includes/class-scp-settings.php:354
+msgid "Your exclusive {percent}% discount code:"
+msgstr "کد تخفیف {percent}٪ اختصاصی شما:"
+
+#: includes/class-scp-settings.php:254
+msgid "Your gift percentage is hidden under the foil layer"
+msgstr "درصد هدیه شما زیر لایه پوششی قرار دارد"
+
+#: includes/class-scp-settings.php:243
+msgid "Your mystery discount is ready"
+msgstr "تخفیف مرموز امروز شما آماده است"
+
+#: includes/class-scp-settings.php:300
+msgid "Your percentage discount card is sealed inside one of these envelopes"
+msgstr "کارت تخفیف درصدی شما درون یکی از این پاکت‌ها قرار دارد"
+
+#: includes/class-scp-settings.php:290
+msgid "Your personal coupon code is locked inside the vault"
+msgstr "کد تخفیف اختصاصی شما درون گاوصندوق نگهداری می‌شود"
+
+#: includes/class-scp-fonts.php:124
+msgid "Zero font file downloads; uses your device and WordPress default typeface."
+msgstr "بدون دانلود فایل فونت؛ از فونت پیش‌فرض دستگاه و وردپرس استفاده می‌کند."
+
+#: includes/admin/views/fonts.php:232
+msgid "e.g. My Brand Font"
+msgstr "مثلاً فونت برند من"
+
+#: includes/admin/views/fonts.php:291
+msgid "optional"
+msgstr "اختیاری"

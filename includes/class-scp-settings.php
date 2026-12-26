@@ -23,45 +23,45 @@ class SCP_Settings {
 	 */
 	public static function get_designs() {
 		return array(
-			'lucky_wheel'    => array(
+			'lucky_wheel'     => array(
 				'slug'        => 'lucky_wheel',
-				'name'        => 'گردونه شانس',
-				'description' => 'گردونه چرخان با بخش‌های درصدی، نشانگر دقیق و برجسته‌سازی جایزه برنده پس از توقف',
+				'name'        => __( 'Lucky Wheel', 'smart-coupon-popup' ),
+				'description' => __( 'Spinning wheel with percentage slices, precise pointer, and winner highlight', 'smart-coupon-popup' ),
 			),
-			'mystery_reveal' => array(
+			'mystery_reveal'  => array(
 				'slug'        => 'mystery_reveal',
-				'name'        => 'کشف تخفیف مرموز',
-				'description' => 'کارت رمزآلود مینیمال با انیمیشن بازگشایی و نمایش فوری درصد و کد تخفیف',
+				'name'        => __( 'Mystery Reveal', 'smart-coupon-popup' ),
+				'description' => __( 'Minimal sealed card with reveal animation showing instant percentage and coupon code', 'smart-coupon-popup' ),
 			),
-			'scratch_card'   => array(
+			'scratch_card'    => array(
 				'slug'        => 'scratch_card',
-				'name'        => 'کارت خراشیدنی',
-				'description' => 'کارت طلایی قابل خراشیدن با ماوس و لمس موبایل به همراه گزینه دسترس‌پذیر صفحه‌کلید',
+				'name'        => __( 'Scratch Card', 'smart-coupon-popup' ),
+				'description' => __( 'Gold foil scratch card supporting mouse, touch, and keyboard accessibility', 'smart-coupon-popup' ),
 			),
-			'gift_box'       => array(
+			'gift_box'        => array(
 				'slug'        => 'gift_box',
-				'name'        => 'جعبه هدیه اسرارآمیز',
-				'description' => 'جعبه هدیه روبان‌دار تعاملی که با کلیک باز شده و کد تخفیف را نمایش می‌دهد',
+				'name'        => __( 'Mystery Gift Box', 'smart-coupon-popup' ),
+				'description' => __( 'Interactive ribboned gift box that opens on click to reveal the discount code', 'smart-coupon-popup' ),
 			),
-			'pick_gift'      => array(
+			'pick_gift'       => array(
 				'slug'        => 'pick_gift',
-				'name'        => 'انتخاب هدیه دلخواه',
-				'description' => 'سه کارت هدیه متمایز برای انتخاب بازدیدکننده و دریافت تخفیف تصادفی اختصاصی',
+				'name'        => __( 'Pick a Gift', 'smart-coupon-popup' ),
+				'description' => __( 'Three distinct gift cards for visitors to choose from and claim a random discount', 'smart-coupon-popup' ),
 			),
-			'mystery_vault'  => array(
+			'mystery_vault'   => array(
 				'slug'        => 'mystery_vault',
-				'name'        => 'گاوصندوق اسرارآمیز',
-				'description' => 'درب گاوصندوق فلزی با قفل چرخشی تعاملی که با چرخش رمز باز شده و تخفیف را آشکار می‌کند',
+				'name'        => __( 'Mystery Vault', 'smart-coupon-popup' ),
+				'description' => __( 'Metallic vault door with a spinning dial that unlocks to reveal the hidden discount', 'smart-coupon-popup' ),
 			),
-			'lucky_envelope' => array(
+			'lucky_envelope'  => array(
 				'slug'        => 'lucky_envelope',
-				'name'        => 'پاکت شانس',
-				'description' => 'سه پاکت هدیه رنگارنگ و مهروموم‌شده که با انتخاب هر پاکت، کارت تخفیف از درون آن خارج می‌شود',
+				'name'        => __( 'Lucky Envelope', 'smart-coupon-popup' ),
+				'description' => __( 'Three sealed colorful envelopes that slide open to reveal a discount voucher', 'smart-coupon-popup' ),
 			),
 			'discount_puzzle' => array(
 				'slug'        => 'discount_puzzle',
-				'name'        => 'پازل تخفیف',
-				'description' => 'پازل کاشی‌های تعاملی سبک با پشتیبانی از لمس و صفحه‌کلید که پس از تکمیل کد تخفیف را نمایش می‌دهد',
+				'name'        => __( 'Discount Puzzle', 'smart-coupon-popup' ),
+				'description' => __( 'Lightweight interactive tile puzzle with touch and keyboard support that unlocks a coupon when solved', 'smart-coupon-popup' ),
 			),
 		);
 	}
@@ -115,107 +115,107 @@ class SCP_Settings {
 	public static function get_per_design_field_schema() {
 		return array(
 			'lucky_wheel'     => array(
-				'title'               => array( 'label' => 'عنوان گردونه', 'type' => 'text' ),
-				'subtitle'            => array( 'label' => 'زیرعنوان گردونه', 'type' => 'text' ),
-				'description'         => array( 'label' => 'توضیحات گردونه', 'type' => 'textarea' ),
-				'promo_text'          => array( 'label' => 'متن معرفی بالای تیتر', 'type' => 'text' ),
-				'instruction_text'    => array( 'label' => 'راهنمای گردونه و نشانگر', 'type' => 'text' ),
-				'action_button'       => array( 'label' => 'متن دکمه چرخش', 'type' => 'text' ),
-				'loading_message'     => array( 'label' => 'پیام حین چرخش و پردازش', 'type' => 'text' ),
-				'success_title'       => array( 'label' => 'عنوان نتیجه برنده', 'type' => 'text' ),
-				'success_description' => array( 'label' => 'توضیح نتیجه برنده', 'type' => 'text' ),
-				'coupon_message'      => array( 'label' => 'متن معرفی کد تخفیف ({percent})', 'type' => 'text' ),
-				'unavailable_message' => array( 'label' => 'پیام در دسترس نبودن یا تلاش مجدد', 'type' => 'text' ),
+				'title'               => array( 'label' => __( 'Wheel title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'subtitle'            => array( 'label' => __( 'Wheel subtitle', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'description'         => array( 'label' => __( 'Wheel description', 'smart-coupon-popup' ), 'type' => 'textarea' ),
+				'promo_text'          => array( 'label' => __( 'Promo line above title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'instruction_text'    => array( 'label' => __( 'Wheel & pointer hint', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'action_button'       => array( 'label' => __( 'Spin button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'loading_message'     => array( 'label' => __( 'Spinning & processing message', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_title'       => array( 'label' => __( 'Winner heading', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_description' => array( 'label' => __( 'Winner description', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'coupon_message'      => array( 'label' => __( 'Coupon intro text ({percent})', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'unavailable_message' => array( 'label' => __( 'Unavailable / retry message', 'smart-coupon-popup' ), 'type' => 'text' ),
 			),
 			'mystery_reveal'  => array(
-				'title'               => array( 'label' => 'عنوان کارت مرموز', 'type' => 'text' ),
-				'subtitle'            => array( 'label' => 'زیرعنوان کارت', 'type' => 'text' ),
-				'description'         => array( 'label' => 'توضیحات کارت', 'type' => 'textarea' ),
-				'promo_text'          => array( 'label' => 'متن معرفی بالای تیتر', 'type' => 'text' ),
-				'seal_caption'        => array( 'label' => 'برچسب روی مهر کارت', 'type' => 'text' ),
-				'action_button'       => array( 'label' => 'متن دکمه نمایش تخفیف', 'type' => 'text' ),
-				'reveal_anim_message' => array( 'label' => 'پیام حین انیمیشن بازگشایی', 'type' => 'text' ),
-				'success_title'       => array( 'label' => 'عنوان تخفیف آشکارشده', 'type' => 'text' ),
-				'success_description' => array( 'label' => 'توضیح کوپن آشکارشده', 'type' => 'text' ),
-				'coupon_message'      => array( 'label' => 'متن معرفی کد تخفیف ({percent})', 'type' => 'text' ),
+				'title'               => array( 'label' => __( 'Mystery card title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'subtitle'            => array( 'label' => __( 'Card subtitle', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'description'         => array( 'label' => __( 'Card description', 'smart-coupon-popup' ), 'type' => 'textarea' ),
+				'promo_text'          => array( 'label' => __( 'Promo line above title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'seal_caption'        => array( 'label' => __( 'Card seal label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'action_button'       => array( 'label' => __( 'Reveal button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'reveal_anim_message' => array( 'label' => __( 'Reveal animation message', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_title'       => array( 'label' => __( 'Revealed discount heading', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_description' => array( 'label' => __( 'Revealed coupon description', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'coupon_message'      => array( 'label' => __( 'Coupon intro text ({percent})', 'smart-coupon-popup' ), 'type' => 'text' ),
 			),
 			'scratch_card'    => array(
-				'title'               => array( 'label' => 'عنوان کارت خراشیدنی', 'type' => 'text' ),
-				'subtitle'            => array( 'label' => 'زیرعنوان کارت', 'type' => 'text' ),
-				'description'         => array( 'label' => 'توضیحات قبل از خراش', 'type' => 'textarea' ),
-				'promo_text'          => array( 'label' => 'متن معرفی بالای تیتر', 'type' => 'text' ),
-				'instruction_text'    => array( 'label' => 'راهنمای خراشیدن کارت', 'type' => 'text' ),
-				'scratch_hint'        => array( 'label' => 'متن روی لایه پوششی کارت', 'type' => 'text' ),
-				'action_button'       => array( 'label' => 'متن دکمه آماده‌سازی کارت', 'type' => 'text' ),
-				'keyboard_hint'       => array( 'label' => 'برچسب دکمه دسترس‌پذیر صفحه‌کلید', 'type' => 'text' ),
-				'completion_message'  => array( 'label' => 'پیام پس از تکمیل خراش', 'type' => 'text' ),
-				'success_title'       => array( 'label' => 'عنوان نتیجه برنده', 'type' => 'text' ),
-				'coupon_message'      => array( 'label' => 'متن معرفی کد تخفیف ({percent})', 'type' => 'text' ),
+				'title'               => array( 'label' => __( 'Scratch card title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'subtitle'            => array( 'label' => __( 'Card subtitle', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'description'         => array( 'label' => __( 'Description before scratching', 'smart-coupon-popup' ), 'type' => 'textarea' ),
+				'promo_text'          => array( 'label' => __( 'Promo line above title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'instruction_text'    => array( 'label' => __( 'Scratch instructions', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'scratch_hint'        => array( 'label' => __( 'Foil overlay text', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'action_button'       => array( 'label' => __( 'Prepare card button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'keyboard_hint'       => array( 'label' => __( 'Accessible keyboard button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'completion_message'  => array( 'label' => __( 'Scratch completion message', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_title'       => array( 'label' => __( 'Winner heading', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'coupon_message'      => array( 'label' => __( 'Coupon intro text ({percent})', 'smart-coupon-popup' ), 'type' => 'text' ),
 			),
 			'gift_box'        => array(
-				'title'               => array( 'label' => 'عنوان جعبه هدیه', 'type' => 'text' ),
-				'subtitle'            => array( 'label' => 'زیرعنوان جعبه', 'type' => 'text' ),
-				'description'         => array( 'label' => 'توضیحات جعبه هدیه', 'type' => 'textarea' ),
-				'promo_text'          => array( 'label' => 'متن معرفی بالای تیتر', 'type' => 'text' ),
-				'action_button'       => array( 'label' => 'متن دکمه باز کردن جعبه', 'type' => 'text' ),
-				'opening_message'     => array( 'label' => 'پیام حین باز شدن جعبه', 'type' => 'text' ),
-				'success_title'       => array( 'label' => 'عنوان هدیه آشکارشده', 'type' => 'text' ),
-				'success_description' => array( 'label' => 'توضیح برنده شدن', 'type' => 'text' ),
-				'coupon_message'      => array( 'label' => 'متن معرفی کد تخفیف ({percent})', 'type' => 'text' ),
+				'title'               => array( 'label' => __( 'Gift box title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'subtitle'            => array( 'label' => __( 'Gift box subtitle', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'description'         => array( 'label' => __( 'Gift box description', 'smart-coupon-popup' ), 'type' => 'textarea' ),
+				'promo_text'          => array( 'label' => __( 'Promo line above title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'action_button'       => array( 'label' => __( 'Open box button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'opening_message'     => array( 'label' => __( 'Box opening message', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_title'       => array( 'label' => __( 'Revealed gift heading', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_description' => array( 'label' => __( 'Winner description', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'coupon_message'      => array( 'label' => __( 'Coupon intro text ({percent})', 'smart-coupon-popup' ), 'type' => 'text' ),
 			),
 			'pick_gift'       => array(
-				'title'               => array( 'label' => 'عنوان اصلی انتخاب هدیه', 'type' => 'text' ),
-				'subtitle'            => array( 'label' => 'زیرعنوان انتخاب هدیه', 'type' => 'text' ),
-				'description'         => array( 'label' => 'توضیحات انتخاب هدیه', 'type' => 'textarea' ),
-				'promo_text'          => array( 'label' => 'متن معرفی بالای تیتر', 'type' => 'text' ),
-				'instruction_text'    => array( 'label' => 'راهنمای انتخاب کارت', 'type' => 'text' ),
-				'card_1_title'        => array( 'label' => 'عنوان کارت اول', 'type' => 'text' ),
-				'card_1_desc'         => array( 'label' => 'برچسب/توضیح کارت اول', 'type' => 'text' ),
-				'card_2_title'        => array( 'label' => 'عنوان کارت دوم', 'type' => 'text' ),
-				'card_2_desc'         => array( 'label' => 'برچسب/توضیح کارت دوم', 'type' => 'text' ),
-				'card_3_title'        => array( 'label' => 'عنوان کارت سوم', 'type' => 'text' ),
-				'card_3_desc'         => array( 'label' => 'برچسب/توضیح کارت سوم', 'type' => 'text' ),
-				'action_button'       => array( 'label' => 'متن دکمه ثبت انتخاب', 'type' => 'text' ),
-				'success_title'       => array( 'label' => 'عنوان نتیجه انتخاب', 'type' => 'text' ),
-				'coupon_message'      => array( 'label' => 'متن معرفی کد تخفیف ({percent})', 'type' => 'text' ),
+				'title'               => array( 'label' => __( 'Pick a gift title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'subtitle'            => array( 'label' => __( 'Pick a gift subtitle', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'description'         => array( 'label' => __( 'Pick a gift description', 'smart-coupon-popup' ), 'type' => 'textarea' ),
+				'promo_text'          => array( 'label' => __( 'Promo line above title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'instruction_text'    => array( 'label' => __( 'Selection instructions', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'card_1_title'        => array( 'label' => __( 'Card 1 title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'card_1_desc'         => array( 'label' => __( 'Card 1 badge/label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'card_2_title'        => array( 'label' => __( 'Card 2 title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'card_2_desc'         => array( 'label' => __( 'Card 2 badge/label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'card_3_title'        => array( 'label' => __( 'Card 3 title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'card_3_desc'         => array( 'label' => __( 'Card 3 badge/label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'action_button'       => array( 'label' => __( 'Confirm choice button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_title'       => array( 'label' => __( 'Selection result heading', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'coupon_message'      => array( 'label' => __( 'Coupon intro text ({percent})', 'smart-coupon-popup' ), 'type' => 'text' ),
 			),
 			'mystery_vault'   => array(
-				'title'               => array( 'label' => 'عنوان گاوصندوق', 'type' => 'text' ),
-				'subtitle'            => array( 'label' => 'زیرعنوان گاوصندوق', 'type' => 'text' ),
-				'description'         => array( 'label' => 'توضیحات گاوصندوق', 'type' => 'textarea' ),
-				'promo_text'          => array( 'label' => 'متن معرفی بالای تیتر', 'type' => 'text' ),
-				'instruction_text'    => array( 'label' => 'راهنمای چرخاندن قفل رمز', 'type' => 'text' ),
-				'action_button'       => array( 'label' => 'متن دکمه باز کردن قفل', 'type' => 'text' ),
-				'unlocking_message'   => array( 'label' => 'پیام حین باز شدن گاوصندوق', 'type' => 'text' ),
-				'success_title'       => array( 'label' => 'عنوان موفقیت بازگشایی', 'type' => 'text' ),
-				'success_description' => array( 'label' => 'توضیح تخفیف داخل گاوصندوق', 'type' => 'text' ),
-				'coupon_message'      => array( 'label' => 'متن معرفی کد تخفیف ({percent})', 'type' => 'text' ),
+				'title'               => array( 'label' => __( 'Vault title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'subtitle'            => array( 'label' => __( 'Vault subtitle', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'description'         => array( 'label' => __( 'Vault description', 'smart-coupon-popup' ), 'type' => 'textarea' ),
+				'promo_text'          => array( 'label' => __( 'Promo line above title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'instruction_text'    => array( 'label' => __( 'Dial turn instructions', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'action_button'       => array( 'label' => __( 'Unlock button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'unlocking_message'   => array( 'label' => __( 'Vault unlocking message', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_title'       => array( 'label' => __( 'Unlock success heading', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_description' => array( 'label' => __( 'Vault discount description', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'coupon_message'      => array( 'label' => __( 'Coupon intro text ({percent})', 'smart-coupon-popup' ), 'type' => 'text' ),
 			),
 			'lucky_envelope'  => array(
-				'title'               => array( 'label' => 'عنوان انتخاب پاکت شانس', 'type' => 'text' ),
-				'subtitle'            => array( 'label' => 'زیرعنوان پاکت شانس', 'type' => 'text' ),
-				'description'         => array( 'label' => 'توضیحات پاکت شانس', 'type' => 'textarea' ),
-				'promo_text'          => array( 'label' => 'متن معرفی بالای تیتر', 'type' => 'text' ),
-				'instruction_text'    => array( 'label' => 'راهنمای انتخاب پاکت', 'type' => 'text' ),
-				'envelope_1_label'    => array( 'label' => 'برچسب پاکت اول', 'type' => 'text' ),
-				'envelope_2_label'    => array( 'label' => 'برچسب پاکت دوم', 'type' => 'text' ),
-				'envelope_3_label'    => array( 'label' => 'برچسب پاکت سوم', 'type' => 'text' ),
-				'opening_message'     => array( 'label' => 'پیام حین باز شدن پاکت', 'type' => 'text' ),
-				'action_button'       => array( 'label' => 'متن دکمه باز کردن پاکت', 'type' => 'text' ),
-				'success_title'       => array( 'label' => 'عنوان جایزه پاکت', 'type' => 'text' ),
-				'coupon_message'      => array( 'label' => 'متن معرفی کد تخفیف ({percent})', 'type' => 'text' ),
+				'title'               => array( 'label' => __( 'Lucky envelope title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'subtitle'            => array( 'label' => __( 'Lucky envelope subtitle', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'description'         => array( 'label' => __( 'Lucky envelope description', 'smart-coupon-popup' ), 'type' => 'textarea' ),
+				'promo_text'          => array( 'label' => __( 'Promo line above title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'instruction_text'    => array( 'label' => __( 'Envelope selection hint', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'envelope_1_label'    => array( 'label' => __( 'Envelope 1 label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'envelope_2_label'    => array( 'label' => __( 'Envelope 2 label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'envelope_3_label'    => array( 'label' => __( 'Envelope 3 label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'opening_message'     => array( 'label' => __( 'Envelope opening message', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'action_button'       => array( 'label' => __( 'Open envelope button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_title'       => array( 'label' => __( 'Envelope prize heading', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'coupon_message'      => array( 'label' => __( 'Coupon intro text ({percent})', 'smart-coupon-popup' ), 'type' => 'text' ),
 			),
 			'discount_puzzle' => array(
-				'title'               => array( 'label' => 'عنوان پازل تخفیف', 'type' => 'text' ),
-				'subtitle'            => array( 'label' => 'زیرعنوان پازل', 'type' => 'text' ),
-				'description'         => array( 'label' => 'توضیحات پازل', 'type' => 'textarea' ),
-				'promo_text'          => array( 'label' => 'متن معرفی بالای تیتر', 'type' => 'text' ),
-				'instruction_text'    => array( 'label' => 'راهنمای حل پازل', 'type' => 'text' ),
-				'action_button'       => array( 'label' => 'متن دکمه شروع / دریافت کد', 'type' => 'text' ),
-				'keyboard_alt_label'  => array( 'label' => 'برچسب دکمه حل خودکار (دسترس‌پذیر)', 'type' => 'text' ),
-				'completion_message'  => array( 'label' => 'پیام تکمیل پازل', 'type' => 'text' ),
-				'success_title'       => array( 'label' => 'عنوان موفقیت پازل', 'type' => 'text' ),
-				'coupon_message'      => array( 'label' => 'متن معرفی کد تخفیف ({percent})', 'type' => 'text' ),
+				'title'               => array( 'label' => __( 'Puzzle title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'subtitle'            => array( 'label' => __( 'Puzzle subtitle', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'description'         => array( 'label' => __( 'Puzzle description', 'smart-coupon-popup' ), 'type' => 'textarea' ),
+				'promo_text'          => array( 'label' => __( 'Promo line above title', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'instruction_text'    => array( 'label' => __( 'Puzzle instructions', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'action_button'       => array( 'label' => __( 'Start / claim button label', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'keyboard_alt_label'  => array( 'label' => __( 'Auto-complete button label (accessible)', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'completion_message'  => array( 'label' => __( 'Puzzle completion message', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'success_title'       => array( 'label' => __( 'Puzzle success heading', 'smart-coupon-popup' ), 'type' => 'text' ),
+				'coupon_message'      => array( 'label' => __( 'Coupon intro text ({percent})', 'smart-coupon-popup' ), 'type' => 'text' ),
 			),
 		);
 	}
@@ -229,94 +229,94 @@ class SCP_Settings {
 		$design_content_defaults = array(
 			'lucky_wheel'     => array(
 				'independent_mode'    => false,
-				'title'               => 'گردونه تخفیف فروشگاه را بچرخانید',
-				'subtitle'            => 'شانس خود را برای دریافت کد تخفیف اختصاصی امتحان کنید',
-				'description'         => 'ایمیل خود را وارد کرده و گردونه را بچرخانید. کد تخفیف درصدی شما بلافاصله فعال می‌شود.',
-				'action_button'       => 'چرخاندن گردونه',
-				'promo_text'          => 'ویژه سفارش‌های ثبت‌شده با همین نشانی ایمیل',
-				'instruction_text'    => 'نشانگر بالای گردونه روی درصد برنده متوقف می‌شود.',
-				'loading_message'     => 'گردونه در حال چرخش است...',
-				'unavailable_message' => 'در حال حاضر امکان چرخش مجدد وجود ندارد. لطفاً کمی بعد تلاش کنید.',
+				'title'               => __( 'Spin the store discount wheel', 'smart-coupon-popup' ),
+				'subtitle'            => __( 'Try your luck to unlock an exclusive coupon code', 'smart-coupon-popup' ),
+				'description'         => __( 'Enter your email and spin the wheel. Your percentage discount code activates right away.', 'smart-coupon-popup' ),
+				'action_button'       => __( 'Spin the wheel', 'smart-coupon-popup' ),
+				'promo_text'          => __( 'Valid for orders placed with the same email address', 'smart-coupon-popup' ),
+				'instruction_text'    => __( 'The top pointer stops on your winning discount percentage.', 'smart-coupon-popup' ),
+				'loading_message'     => __( 'Spinning the wheel...', 'smart-coupon-popup' ),
+				'unavailable_message' => __( 'Spinning is temporarily unavailable. Please try again shortly.', 'smart-coupon-popup' ),
 			),
 			'mystery_reveal'  => array(
 				'independent_mode'    => false,
-				'title'               => 'تخفیف مرموز امروز شما آماده است',
-				'subtitle'            => 'درصد تخفیف اختصاصی پشت این کارت پنهان شده است',
-				'description'         => 'برای باز کردن کارت تخفیف و صدور کد درصدی، فرم زیر را تکمیل کنید.',
-				'action_button'       => 'نمایش تخفیف من',
-				'promo_text'          => 'تخفیف تصادفی واقعی قابل استفاده در صفحه تسویه‌حساب',
-				'seal_caption'        => 'تخفیف پنهان',
-				'reveal_anim_message' => 'در حال باز کردن مهر کارت...',
+				'title'               => __( 'Your mystery discount is ready', 'smart-coupon-popup' ),
+				'subtitle'            => __( 'An exclusive discount percentage is hidden behind this card', 'smart-coupon-popup' ),
+				'description'         => __( 'Complete the form below to unseal the card and generate your coupon code.', 'smart-coupon-popup' ),
+				'action_button'       => __( 'Reveal my discount', 'smart-coupon-popup' ),
+				'promo_text'          => __( 'Real random discount ready to use at checkout', 'smart-coupon-popup' ),
+				'seal_caption'        => __( 'Hidden discount', 'smart-coupon-popup' ),
+				'reveal_anim_message' => __( 'Breaking the card seal...', 'smart-coupon-popup' ),
 			),
 			'scratch_card'    => array(
 				'independent_mode'   => false,
-				'title'              => 'کارت تخفیف خود را بخراشید',
-				'subtitle'           => 'درصد هدیه شما زیر لایه پوششی قرار دارد',
-				'description'        => 'پس از ثبت اطلاعات، لایه طلایی را با ماوس یا انگشت بخراشید.',
-				'action_button'      => 'آماده‌سازی کارت شانس',
-				'promo_text'         => 'با انگشت یا ماوس روی کارت بکشید تا کد نمایان شود',
-				'instruction_text'   => 'روی سطح طلایی کارت بکشید تا کد تخفیف نمایان شود.',
-				'scratch_hint'       => 'این قسمت را بخراشید',
-				'keyboard_hint'      => 'خراش خودکار کارت (دسترس‌پذیر)',
-				'completion_message' => 'کارت با موفقیت خراشیده شد!',
+				'title'              => __( 'Scratch your discount card', 'smart-coupon-popup' ),
+				'subtitle'           => __( 'Your gift percentage is hidden under the foil layer', 'smart-coupon-popup' ),
+				'description'        => __( 'After submitting your details, scratch the gold foil with your mouse or finger.', 'smart-coupon-popup' ),
+				'action_button'      => __( 'Prepare scratch card', 'smart-coupon-popup' ),
+				'promo_text'         => __( 'Swipe across the card to reveal your code', 'smart-coupon-popup' ),
+				'instruction_text'   => __( 'Rub the gold surface of the card to uncover your discount code.', 'smart-coupon-popup' ),
+				'scratch_hint'       => __( 'Scratch here', 'smart-coupon-popup' ),
+				'keyboard_hint'      => __( 'Auto-scratch card (accessible)', 'smart-coupon-popup' ),
+				'completion_message' => __( 'Card scratched successfully!', 'smart-coupon-popup' ),
 			),
 			'gift_box'        => array(
 				'independent_mode' => false,
-				'title'            => 'یک جعبه هدیه برای شما آماده کرده‌ایم',
-				'subtitle'         => 'درون این بسته یک کد تخفیف درصدی قرار دارد',
-				'description'      => 'ایمیل خود را وارد کنید و دکمه باز کردن جعبه را بزنید.',
-				'action_button'    => 'باز کردن جعبه هدیه',
-				'promo_text'       => 'هدیه خرید اول و مشتریان مهمان فروشگاه',
-				'opening_message'  => 'در حال باز کردن جعبه هدیه...',
+				'title'            => __( 'We wrapped a gift box for you', 'smart-coupon-popup' ),
+				'subtitle'         => __( 'A percentage discount code is waiting inside', 'smart-coupon-popup' ),
+				'description'      => __( 'Enter your email and click the button to open your gift box.', 'smart-coupon-popup' ),
+				'action_button'    => __( 'Open gift box', 'smart-coupon-popup' ),
+				'promo_text'       => __( 'Special gift for first-time and guest shoppers', 'smart-coupon-popup' ),
+				'opening_message'  => __( 'Opening your gift box...', 'smart-coupon-popup' ),
 			),
 			'pick_gift'       => array(
 				'independent_mode' => false,
-				'title'            => 'یکی از سه کارت هدیه را انتخاب کنید',
-				'subtitle'         => 'هر کارت حاوی یک درصد تخفیف تصادفی است',
-				'description'      => 'ایمیل خود را بنویسید و کارت دلخواه خود را لمس کنید تا کد تخفیف ساخته شود.',
-				'action_button'    => 'دریافت کارت انتخاب‌شده',
-				'promo_text'       => 'فقط یک انتخاب برای هر بازدیدکننده مجاز است',
-				'instruction_text' => 'ابتدا فرم را تکمیل کرده و سپس یکی از سه کارت زیر را انتخاب کنید.',
-				'card_1_title'     => 'کارت اول',
-				'card_1_desc'      => 'گزینه الف',
-				'card_2_title'     => 'کارت دوم',
-				'card_2_desc'      => 'گزینه ب',
-				'card_3_title'     => 'کارت سوم',
-				'card_3_desc'      => 'گزینه ج',
+				'title'            => __( 'Pick one of three gift cards', 'smart-coupon-popup' ),
+				'subtitle'         => __( 'Each card holds a random percentage discount', 'smart-coupon-popup' ),
+				'description'      => __( 'Enter your email and tap your favorite card to generate your coupon code.', 'smart-coupon-popup' ),
+				'action_button'    => __( 'Claim selected card', 'smart-coupon-popup' ),
+				'promo_text'       => __( 'One selection per visitor', 'smart-coupon-popup' ),
+				'instruction_text' => __( 'Fill in the form first, then choose one of the three cards.', 'smart-coupon-popup' ),
+				'card_1_title'     => __( 'First card', 'smart-coupon-popup' ),
+				'card_1_desc'      => __( 'Option A', 'smart-coupon-popup' ),
+				'card_2_title'     => __( 'Second card', 'smart-coupon-popup' ),
+				'card_2_desc'      => __( 'Option B', 'smart-coupon-popup' ),
+				'card_3_title'     => __( 'Third card', 'smart-coupon-popup' ),
+				'card_3_desc'      => __( 'Option C', 'smart-coupon-popup' ),
 			),
 			'mystery_vault'   => array(
 				'independent_mode'  => false,
-				'title'             => 'گاوصندوق تخفیف را باز کنید',
-				'subtitle'          => 'کد تخفیف اختصاصی شما درون گاوصندوق نگهداری می‌شود',
-				'description'       => 'رمز چرخشی قفل را بچرخانید یا دکمه بازگشایی را بزنید تا درصد تخفیف شما آشکار شود.',
-				'action_button'     => 'باز کردن گاوصندوق',
-				'promo_text'        => 'تخفیف محرمانه ویژه مشتریان فروشگاه',
-				'instruction_text'  => 'روی صفحه رمز کلیک کنید یا دکمه باز کردن گاوصندوق را بزنید.',
-				'unlocking_message' => 'در حال باز کردن قفل گاوصندوق...',
+				'title'             => __( 'Unlock the discount vault', 'smart-coupon-popup' ),
+				'subtitle'          => __( 'Your personal coupon code is locked inside the vault', 'smart-coupon-popup' ),
+				'description'       => __( 'Turn the combination dial or click the unlock button to reveal your discount.', 'smart-coupon-popup' ),
+				'action_button'     => __( 'Unlock vault', 'smart-coupon-popup' ),
+				'promo_text'        => __( 'Private offer for store shoppers', 'smart-coupon-popup' ),
+				'instruction_text'  => __( 'Click the dial or press the unlock button to open the vault.', 'smart-coupon-popup' ),
+				'unlocking_message' => __( 'Unlocking the vault...', 'smart-coupon-popup' ),
 			),
 			'lucky_envelope'  => array(
 				'independent_mode' => false,
-				'title'            => 'یکی از پاکت‌های شانس را باز کنید',
-				'subtitle'         => 'کارت تخفیف درصدی شما درون یکی از این پاکت‌ها قرار دارد',
-				'description'      => 'ایمیل خود را وارد کرده و پاکت دلخواه خود را برای دریافت تخفیف انتخاب کنید.',
-				'action_button'    => 'باز کردن پاکت انتخاب‌شده',
-				'promo_text'       => 'هدیه ویژه خرید امروز',
-				'instruction_text' => 'یکی از سه پاکت زیر را لمس کنید تا جایزه نمایان شود.',
-				'envelope_1_label' => 'پاکت فیروزه‌ای',
-				'envelope_2_label' => 'پاکت یاقوتی',
-				'envelope_3_label' => 'پاکت طلایی',
-				'opening_message'  => 'در حال باز کردن پاکت...',
+				'title'            => __( 'Open a lucky envelope', 'smart-coupon-popup' ),
+				'subtitle'         => __( 'Your percentage discount card is sealed inside one of these envelopes', 'smart-coupon-popup' ),
+				'description'      => __( 'Enter your email and pick an envelope to claim your discount.', 'smart-coupon-popup' ),
+				'action_button'    => __( 'Open selected envelope', 'smart-coupon-popup' ),
+				'promo_text'       => __( 'Special reward for today’s order', 'smart-coupon-popup' ),
+				'instruction_text' => __( 'Tap one of the three envelopes below to reveal your prize.', 'smart-coupon-popup' ),
+				'envelope_1_label' => __( 'Teal Envelope', 'smart-coupon-popup' ),
+				'envelope_2_label' => __( 'Ruby Envelope', 'smart-coupon-popup' ),
+				'envelope_3_label' => __( 'Gold Envelope', 'smart-coupon-popup' ),
+				'opening_message'  => __( 'Opening envelope...', 'smart-coupon-popup' ),
 			),
 			'discount_puzzle' => array(
 				'independent_mode'   => false,
-				'title'              => 'پازل را کامل کنید و تخفیف بگیرید',
-				'subtitle'           => 'با مرتب کردن قطعات ۱ تا ۴، کد تخفیف درصدی خود را آزاد کنید',
-				'description'        => 'روی دو قطعه کنار هم بزنید تا جابه‌جا شوند. پس از مرتب شدن قطعات، تخفیف شما صادر می‌شود.',
-				'action_button'      => 'تایید پازل و دریافت کد',
-				'promo_text'         => 'چالش سریع برای دریافت کد تخفیف واقعی',
-				'instruction_text'   => 'قطعات را از ۱ تا ۴ مرتب کنید یا از دکمه تکمیل خودکار استفاده نمایید.',
-				'keyboard_alt_label' => 'تکمیل خودکار پازل (دسترس‌پذیر)',
-				'completion_message' => 'پازل کامل شد! در حال صدور کد تخفیف...',
+				'title'              => __( 'Solve the puzzle for a discount', 'smart-coupon-popup' ),
+				'subtitle'           => __( 'Arrange tiles 1 to 4 in order to unlock your percentage coupon', 'smart-coupon-popup' ),
+				'description'        => __( 'Tap any two tiles to swap them. Once ordered, your coupon code will be issued.', 'smart-coupon-popup' ),
+				'action_button'      => __( 'Verify puzzle & get code', 'smart-coupon-popup' ),
+				'promo_text'         => __( 'A quick challenge for a real discount code', 'smart-coupon-popup' ),
+				'instruction_text'   => __( 'Order tiles from 1 to 4 or use the accessible auto-complete button.', 'smart-coupon-popup' ),
+				'keyboard_alt_label' => __( 'Auto-complete puzzle (accessible)', 'smart-coupon-popup' ),
+				'completion_message' => __( 'Puzzle solved! Issuing your coupon code...', 'smart-coupon-popup' ),
 			),
 		);
 
@@ -333,38 +333,38 @@ class SCP_Settings {
 			'design'   => array(
 				'active_design'       => 'lucky_wheel',
 				'theme_mode'          => 'auto', // light | dark | auto.
-				'font_family'         => 'dana',
+				'font_family'         => 'default',
 				'font_body_weight'    => 400,
 				'font_heading_weight' => 700,
 				'accent_color'        => '#B93822',
 				'appearance'          => self::get_default_appearance(),
 				'content'             => array(
 					'use_per_design'      => true,
-					'title'               => 'تخفیف ویژه خرید برای شما آماده است',
-					'subtitle'            => 'کد تخفیف اختصاصی خود را همین حالا دریافت کنید',
-					'description'         => 'ایمیل خود را وارد کنید تا کد تخفیف درصدی تصادفی فقط برای شما ساخته شود.',
-					'email_label'         => 'نشانی ایمیل',
+					'title'               => __( 'A special discount is waiting for you', 'smart-coupon-popup' ),
+					'subtitle'            => __( 'Claim your exclusive coupon code right now', 'smart-coupon-popup' ),
+					'description'         => __( 'Enter your email to generate a random percentage discount code just for you.', 'smart-coupon-popup' ),
+					'email_label'         => __( 'Email address', 'smart-coupon-popup' ),
 					'email_placeholder'   => 'name@example.com',
-					'phone_label'         => 'شماره موبایل (اختیاری)',
-					'phone_placeholder'   => '09123456789',
-					'action_button'       => 'دریافت کد تخفیف',
-					'secondary_button'    => 'فعلاً نیازی ندارم',
-					'success_title'       => 'تبریک! کد تخفیف شما آماده است',
-					'success_description' => 'این کد در صفحه تسویه‌حساب ووکامرس قابل اعمال است.',
-					'coupon_message'      => 'کد تخفیف {percent}٪ اختصاصی شما:',
-					'copy_button'         => 'کپی کد تخفیف',
-					'copied_message'      => 'کد با موفقیت کپی شد',
-					'expiration_message'  => 'اعتبار این کد تا {expires} است.',
-					'already_claimed_msg' => 'شما قبلاً با این ایمیل یا مرورگر کد تخفیف خود را دریافت کرده‌اید.',
-					'invalid_email_msg'   => 'لطفاً یک نشانی ایمیل معتبر وارد کنید.',
-					'invalid_phone_msg'   => 'لطفاً شماره موبایل معتبر وارد کنید.',
-					'rate_limit_msg'      => 'تعداد درخواست‌های شما بیش از حد مجاز است. لطفاً کمی بعد دوباره تلاش کنید.',
-					'generic_error_msg'   => 'خطایی در صدور کد تخفیف رخ داد. لطفاً دوباره امتحان کنید.',
-					'loading_message'     => 'در حال بررسی و صدور کد تخفیف...',
-					'retry_message'       => 'لطفاً اتصال خود را بررسی کرده و دوباره تلاش کنید.',
-					'close_label'         => 'بستن پنجره',
-					'privacy_notice'      => 'ایمیل شما تنها برای ثبت محدودیت استفاده روی کد تخفیف و جلوگیری از تکرار ذخیره می‌شود.',
-					'promo_text'          => 'قابل استفاده در سفارش‌های مهمان و بدون نیاز به ثبت‌نام',
+					'phone_label'         => __( 'Phone number (optional)', 'smart-coupon-popup' ),
+					'phone_placeholder'   => __( '09123456789', 'smart-coupon-popup' ),
+					'action_button'       => __( 'Get discount code', 'smart-coupon-popup' ),
+					'secondary_button'    => __( 'No thanks, maybe later', 'smart-coupon-popup' ),
+					'success_title'       => __( 'Congratulations! Your code is ready', 'smart-coupon-popup' ),
+					'success_description' => __( 'Apply this code on the WooCommerce checkout page.', 'smart-coupon-popup' ),
+					'coupon_message'      => __( 'Your exclusive {percent}% discount code:', 'smart-coupon-popup' ),
+					'copy_button'         => __( 'Copy code', 'smart-coupon-popup' ),
+					'copied_message'      => __( 'Code copied successfully', 'smart-coupon-popup' ),
+					'expiration_message'  => __( 'Valid until {expires}.', 'smart-coupon-popup' ),
+					'already_claimed_msg' => __( 'You have already claimed a discount code with this email or browser.', 'smart-coupon-popup' ),
+					'invalid_email_msg'   => __( 'Please enter a valid email address.', 'smart-coupon-popup' ),
+					'invalid_phone_msg'   => __( 'Please enter a valid phone number.', 'smart-coupon-popup' ),
+					'rate_limit_msg'      => __( 'Too many requests. Please try again later.', 'smart-coupon-popup' ),
+					'generic_error_msg'   => __( 'Could not generate your discount code. Please try again.', 'smart-coupon-popup' ),
+					'loading_message'     => __( 'Checking and generating your coupon...', 'smart-coupon-popup' ),
+					'retry_message'       => __( 'Please check your connection and try again.', 'smart-coupon-popup' ),
+					'close_label'         => __( 'Close dialog', 'smart-coupon-popup' ),
+					'privacy_notice'      => __( 'Your email is only stored to enforce coupon limits and prevent duplicate claims.', 'smart-coupon-popup' ),
+					'promo_text'          => __( 'Works with guest checkout, no account required', 'smart-coupon-popup' ),
 					'per_design'          => $design_content_defaults,
 				),
 			),
@@ -422,7 +422,7 @@ class SCP_Settings {
 					'account'  => false,
 				),
 				'shortcode'                  => array(
-					'button_text'  => 'دریافت کد تخفیف شانس',
+					'button_text'  => __( 'Get Lucky Discount', 'smart-coupon-popup' ),
 					'button_style' => 'solid',
 					'button_size'  => 'md',
 					'alignment'    => 'center',
@@ -431,6 +431,10 @@ class SCP_Settings {
 					'icon'         => 'gift',
 					'custom_class' => '',
 				),
+			),
+			'fonts'    => array(
+				'admin_font_family' => 'default',
+				'custom'            => array(),
 			),
 			'advanced' => array(
 				'auto_cleanup_expired'     => false,
@@ -565,7 +569,7 @@ class SCP_Settings {
 
 		$base_design['active_design']       = in_array( $active_design, $designs, true ) ? $active_design : 'lucky_wheel';
 		$base_design['theme_mode']          = in_array( $theme_mode, $themes, true ) ? $theme_mode : 'auto';
-		$base_design['font_family']         = in_array( $font_family, $fonts, true ) ? $font_family : 'dana';
+		$base_design['font_family']         = ( 'default' === $font_family || in_array( $font_family, $fonts, true ) ) ? $font_family : 'default';
 		$base_design['font_body_weight']    = SCP_Fonts::resolve_weight( $base_design['font_family'], isset( $input['font_body_weight'] ) ? (int) $input['font_body_weight'] : $base_design['font_body_weight'] );
 		$base_design['font_heading_weight'] = SCP_Fonts::resolve_weight( $base_design['font_family'], isset( $input['font_heading_weight'] ) ? (int) $input['font_heading_weight'] : $base_design['font_heading_weight'] );
 
@@ -735,6 +739,15 @@ class SCP_Settings {
 
 				$raw_specific = isset( $input['specific_values_raw'] ) ? sanitize_text_field( wp_unslash( $input['specific_values_raw'] ) ) : '';
 				if ( '' !== $raw_specific ) {
+					$raw_specific = strtr(
+						$raw_specific,
+						array(
+							'۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+							'۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+							'٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+							'٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+						)
+					);
 					$parts  = preg_split( '/[,،\s]+/', $raw_specific );
 					$values = array();
 					foreach ( (array) $parts as $p ) {
@@ -746,7 +759,7 @@ class SCP_Settings {
 					$values = array_values( array_unique( $values ) );
 					sort( $values );
 					if ( empty( $values ) ) {
-						$errors[] = 'حداقل یک درصد تخفیف معتبر بین ۱ تا ۹۹ باید برای روش مقادیر مشخص وارد شود.';
+						$errors[] = __( 'Enter at least one valid discount percentage between 1 and 99 for specific values mode.', 'smart-coupon-popup' );
 					} else {
 						$all['discount']['specific_values'] = $values;
 					}
@@ -763,7 +776,7 @@ class SCP_Settings {
 				$r_min = isset( $input['range_min'] ) ? max( 1, min( 99, (int) $input['range_min'] ) ) : 5;
 				$r_max = isset( $input['range_max'] ) ? max( 1, min( 99, (int) $input['range_max'] ) ) : 30;
 				if ( $r_min > $r_max ) {
-					$errors[] = 'حداقل درصد تخفیف نمی‌تواند از حداکثر درصد بیشتر باشد.';
+					$errors[] = __( 'Minimum discount percentage cannot exceed the maximum percentage.', 'smart-coupon-popup' );
 				} else {
 					$all['discount']['range_min'] = $r_min;
 					$all['discount']['range_max'] = $r_max;
@@ -874,7 +887,7 @@ class SCP_Settings {
 					$aligns = array( 'right', 'center', 'left' );
 					$icons  = array( 'none', 'gift', 'ticket', 'wheel', 'percent' );
 
-					$all['display']['shortcode']['button_text']  = sanitize_text_field( wp_unslash( isset( $sc['button_text'] ) ? $sc['button_text'] : 'دریافت کد تخفیف شانس' ) );
+					$all['display']['shortcode']['button_text']  = sanitize_text_field( wp_unslash( isset( $sc['button_text'] ) ? $sc['button_text'] : __( 'Get Lucky Discount', 'smart-coupon-popup' ) ) );
 					$all['display']['shortcode']['button_style'] = ( isset( $sc['button_style'] ) && in_array( $sc['button_style'], $styles, true ) ) ? $sc['button_style'] : 'solid';
 					$all['display']['shortcode']['button_size']  = ( isset( $sc['button_size'] ) && in_array( $sc['button_size'], $sizes, true ) ) ? $sc['button_size'] : 'md';
 					$all['display']['shortcode']['alignment']    = ( isset( $sc['alignment'] ) && in_array( $sc['alignment'], $aligns, true ) ) ? $sc['alignment'] : 'center';
@@ -892,6 +905,28 @@ class SCP_Settings {
 					$raw_class = isset( $sc['custom_class'] ) ? wp_unslash( $sc['custom_class'] ) : '';
 					$classes   = array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', trim( $raw_class ) ) ) );
 					$all['display']['shortcode']['custom_class'] = implode( ' ', $classes );
+				}
+				break;
+
+			case 'fonts':
+				$valid_fonts = array_keys( SCP_Fonts::get_families() );
+				if ( isset( $input['admin_font_family'] ) ) {
+					$af = sanitize_key( $input['admin_font_family'] );
+					$all['fonts']['admin_font_family'] = ( 'default' === $af || in_array( $af, $valid_fonts, true ) ) ? $af : 'default';
+				}
+				if ( isset( $input['frontend_font_family'] ) ) {
+					$ff = sanitize_key( $input['frontend_font_family'] );
+					$all['design']['font_family'] = ( 'default' === $ff || in_array( $ff, $valid_fonts, true ) ) ? $ff : 'default';
+				}
+				if ( isset( $input['custom'] ) && is_array( $input['custom'] ) ) {
+					$sanitized_custom = array();
+					foreach ( $input['custom'] as $cid => $centry ) {
+						$clean = self::sanitize_custom_font_entry( $centry, $cid );
+						if ( ! is_wp_error( $clean ) ) {
+							$sanitized_custom[ $clean['id'] ] = $clean;
+						}
+					}
+					$all['fonts']['custom'] = $sanitized_custom;
 				}
 				break;
 
@@ -940,6 +975,126 @@ class SCP_Settings {
 		}
 
 		return max( 0, $val );
+	}
+
+	/**
+	 * Sanitize a single custom font family entry (name, css_family, fallback, variants).
+	 *
+	 * @param mixed  $raw Raw submitted font array.
+	 * @param string $id  Optional existing font ID.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public static function sanitize_custom_font_entry( $raw, $id = '' ) {
+		if ( ! is_array( $raw ) ) {
+			return new WP_Error( 'scp_invalid_font', __( 'Invalid font data.', 'smart-coupon-popup' ) );
+		}
+
+		$name = isset( $raw['name'] ) ? sanitize_text_field( wp_unslash( $raw['name'] ) ) : '';
+		if ( '' === trim( $name ) ) {
+			return new WP_Error( 'scp_font_name_required', __( 'Please enter a font name.', 'smart-coupon-popup' ) );
+		}
+
+		$raw_id = '' !== $id ? $id : ( isset( $raw['id'] ) ? $raw['id'] : '' );
+		$clean_id = sanitize_key( wp_unslash( $raw_id ) );
+		if ( '' === $clean_id ) {
+			$slug_base = sanitize_key( preg_replace( '/[^A-Za-z0-9\-_]+/', '-', strtolower( $name ) ) );
+			$clean_id  = '' !== $slug_base ? substr( $slug_base, 0, 32 ) : 'font-' . substr( md5( $name . microtime() ), 0, 8 );
+		}
+
+		$css_family = isset( $raw['css_family'] ) && '' !== trim( (string) $raw['css_family'] )
+			? SCP_Fonts::sanitize_css_family( wp_unslash( $raw['css_family'] ) )
+			: SCP_Fonts::sanitize_css_family( 'SCP-' . $clean_id );
+
+		$fallback = isset( $raw['fallback'] ) ? SCP_Fonts::sanitize_fallback( wp_unslash( $raw['fallback'] ) ) : 'sans-serif';
+
+		$valid_styles = array( 'normal', 'italic', 'oblique' );
+		$formats      = array_keys( SCP_Fonts::get_supported_formats() );
+		$variants     = array();
+
+		if ( isset( $raw['variants'] ) && is_array( $raw['variants'] ) ) {
+			foreach ( $raw['variants'] as $var ) {
+				if ( ! is_array( $var ) ) {
+					continue;
+				}
+				$weight = isset( $var['weight'] ) ? max( 100, min( 900, (int) $var['weight'] ) ) : 400;
+				$style  = isset( $var['style'] ) && in_array( $var['style'], $valid_styles, true ) ? $var['style'] : 'normal';
+				$files  = array();
+				$has_file = false;
+
+				$raw_files = isset( $var['files'] ) && is_array( $var['files'] ) ? $var['files'] : array();
+				foreach ( $formats as $ext ) {
+					$url = isset( $raw_files[ $ext ] ) ? SCP_Fonts::sanitize_font_url( wp_unslash( $raw_files[ $ext ] ) ) : '';
+					$files[ $ext ] = $url;
+					if ( '' !== $url ) {
+						$has_file = true;
+					}
+				}
+
+				if ( $has_file ) {
+					$variants[] = array(
+						'weight' => (string) $weight,
+						'style'  => $style,
+						'files'  => $files,
+					);
+				}
+			}
+		}
+
+		if ( empty( $variants ) ) {
+			return new WP_Error( 'scp_font_file_required', __( 'Please add at least one font file URL (WOFF2, WOFF, TTF, OTF, EOT, or SVG).', 'smart-coupon-popup' ) );
+		}
+
+		return array(
+			'id'         => $clean_id,
+			'name'       => $name,
+			'css_family' => $css_family,
+			'fallback'   => $fallback,
+			'variants'   => $variants,
+		);
+	}
+
+	/**
+	 * Add or update a custom font family inside scp_settings['fonts']['custom'].
+	 *
+	 * @param array $raw Raw submitted font entry.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	public static function save_custom_font( $raw ) {
+		$entry = self::sanitize_custom_font_entry( $raw );
+		if ( is_wp_error( $entry ) ) {
+			return $entry;
+		}
+		$all = self::get_all();
+		if ( ! isset( $all['fonts']['custom'] ) || ! is_array( $all['fonts']['custom'] ) ) {
+			$all['fonts']['custom'] = array();
+		}
+		$all['fonts']['custom'][ $entry['id'] ] = $entry;
+		update_option( self::OPTION_KEY, $all );
+		return $entry;
+	}
+
+	/**
+	 * Delete a custom font family and gracefully reset any active references using it.
+	 *
+	 * @param string $font_id Custom font ID (without 'custom_' prefix).
+	 * @return bool
+	 */
+	public static function delete_custom_font( $font_id ) {
+		$clean_id = sanitize_key( $font_id );
+		$all      = self::get_all();
+		if ( empty( $all['fonts']['custom'][ $clean_id ] ) ) {
+			return false;
+		}
+		unset( $all['fonts']['custom'][ $clean_id ] );
+		$slug = 'custom_' . $clean_id;
+		if ( isset( $all['fonts']['admin_font_family'] ) && $all['fonts']['admin_font_family'] === $slug ) {
+			$all['fonts']['admin_font_family'] = 'default';
+		}
+		if ( isset( $all['design']['font_family'] ) && $all['design']['font_family'] === $slug ) {
+			$all['design']['font_family'] = 'default';
+		}
+		update_option( self::OPTION_KEY, $all );
+		return true;
 	}
 
 	/**

@@ -93,7 +93,7 @@ class SCP_Discount_Engine {
 			$min = isset( $discount['range_min'] ) ? (int) $discount['range_min'] : 5;
 			$max = isset( $discount['range_max'] ) ? (int) $discount['range_max'] : 30;
 			if ( $min < 1 || $max > 99 || $min > $max ) {
-				return new WP_Error( 'scp_invalid_discount_range', 'بازه درصد تخفیف نامعتبر است.' );
+				return new WP_Error( 'scp_invalid_discount_range', __( 'The discount percentage range is invalid.', 'smart-coupon-popup' ) );
 			}
 			return random_int( $min, $max );
 		}
@@ -105,7 +105,7 @@ class SCP_Discount_Engine {
 			: array();
 
 		if ( empty( $values ) ) {
-			return new WP_Error( 'scp_no_discount_values', 'هیچ درصد تخفیف معتبری پیکربندی نشده است.' );
+			return new WP_Error( 'scp_no_discount_values', __( 'No valid discount percentage is configured.', 'smart-coupon-popup' ) );
 		}
 
 		$index = random_int( 0, count( $values ) - 1 );
@@ -202,7 +202,7 @@ class SCP_Discount_Engine {
 			}
 		}
 
-		return new WP_Error( 'scp_code_collision', 'امکان تولید کد تخفیف یکتا فراهم نشد.' );
+		return new WP_Error( 'scp_code_collision', __( 'Unable to generate a unique coupon code.', 'smart-coupon-popup' ) );
 	}
 
 	/**
@@ -270,7 +270,7 @@ class SCP_Discount_Engine {
 	 */
 	public static function create_woocommerce_coupon( $percent, $email, $design = 'lucky_wheel', $settings = null ) {
 		if ( ! class_exists( 'WC_Coupon' ) ) {
-			return new WP_Error( 'scp_wc_missing', 'افزونه ووکامرس فعال نیست.' );
+			return new WP_Error( 'scp_wc_missing', __( 'WooCommerce is not active.', 'smart-coupon-popup' ) );
 		}
 
 		if ( null === $settings ) {
@@ -279,7 +279,7 @@ class SCP_Discount_Engine {
 
 		$percent = (int) $percent;
 		if ( $percent < 1 || $percent > 99 ) {
-			return new WP_Error( 'scp_invalid_percent', 'درصد تخفیف نامعتبر است.' );
+			return new WP_Error( 'scp_invalid_percent', __( 'Invalid discount percentage.', 'smart-coupon-popup' ) );
 		}
 
 		$code = self::generate_unique_code( $settings );
@@ -298,9 +298,10 @@ class SCP_Discount_Engine {
 			$coupon->set_amount( $percent );
 			$coupon->set_description(
 				sprintf(
-					'کد تخفیف خودکار %d%% (%s)',
+					/* translators: 1: discount percentage, 2: customer email or guest label */
+					__( 'Auto-generated %1$d%% discount coupon (%2$s)', 'smart-coupon-popup' ),
 					$percent,
-					$email ? $email : 'مهمان'
+					$email ? $email : __( 'Guest', 'smart-coupon-popup' )
 				)
 			);
 			$usage_limit          = SCP_Settings::resolve_usage_limit( $coupon_cfg, 'usage_limit' );
@@ -346,7 +347,7 @@ class SCP_Discount_Engine {
 			$coupon_id = $coupon->save();
 
 			if ( ! $coupon_id ) {
-				return new WP_Error( 'scp_coupon_save_failed', 'ذخیره کد تخفیف در ووکامرس ناموفق بود.' );
+				return new WP_Error( 'scp_coupon_save_failed', __( 'Failed to save the coupon in WooCommerce.', 'smart-coupon-popup' ) );
 			}
 
 			return array(
@@ -357,7 +358,14 @@ class SCP_Discount_Engine {
 				'expires_timestamp' => $expires_dt->getTimestamp(),
 			);
 		} catch ( Throwable $e ) {
-			return new WP_Error( 'scp_coupon_exception', 'خطا در ایجاد کوپن ووکامرس: ' . $e->getMessage() );
+			return new WP_Error(
+				'scp_coupon_exception',
+				sprintf(
+					/* translators: %s: error message */
+					__( 'Error creating WooCommerce coupon: %s', 'smart-coupon-popup' ),
+					$e->getMessage()
+				)
+			);
 		}
 	}
 }

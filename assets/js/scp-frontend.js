@@ -26,6 +26,25 @@
     return /^(?:09\d{9}|\+?[1-9]\d{7,14})$/.test(clean);
   }
 
+  function formatNumber(val, config) {
+    if (config && config.isPersian) {
+      return toPersianDigits(val);
+    }
+    return String(val);
+  }
+
+  function getPercentSymbol(config) {
+    if (config && config.strings && config.strings.percentSymbol) {
+      return config.strings.percentSymbol;
+    }
+    return config && config.isPersian ? '٪' : '%';
+  }
+
+  function formatPercentBadge(val, config) {
+    var suffix = (config && config.strings && config.strings.discountSuffix) || 'OFF';
+    return formatNumber(val, config) + getPercentSymbol(config) + ' ' + suffix;
+  }
+
   function setCookie(name, value, days) {
     var expires = '';
     if (days > 0) {
@@ -33,7 +52,8 @@
       date.setTime(date.getTime() + days * 86400000);
       expires = '; expires=' + date.toUTCString();
     }
-    document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/; SameSite=Lax';
+    var secure = window.location && window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/; SameSite=Lax' + secure;
   }
 
   function getCookie(name) {
@@ -193,7 +213,7 @@
     };
   }
 
-  function buildWheelSvg(svgEl, slices) {
+  function buildWheelSvg(svgEl, slices, config) {
     if (!svgEl || !slices || !slices.length) {
       return;
     }
@@ -265,7 +285,7 @@
       text.setAttribute('dominant-baseline', 'central');
       text.setAttribute('transform', 'rotate(' + (midDeg + 90).toFixed(1) + ' ' + tx.toFixed(2) + ' ' + ty.toFixed(2) + ')');
       text.setAttribute('data-slice-label', String(i));
-      text.textContent = toPersianDigits(slices[i]) + '٪';
+      text.textContent = formatNumber(slices[i], config) + getPercentSymbol(config);
       svgEl.appendChild(text);
     }
   }
@@ -305,7 +325,7 @@
     var wheelSlices = Array.isArray(config.wheelSlices) && config.wheelSlices.length ? config.wheelSlices.slice() : [5, 10, 15, 20, 25];
 
     if (design === 'lucky_wheel' && wheelSvg) {
-      buildWheelSvg(wheelSvg, wheelSlices);
+      buildWheelSvg(wheelSvg, wheelSlices, config);
     }
 
     // Scratch card canvas state.
@@ -343,7 +363,7 @@
       ctx.font = '700 15px Tahoma, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText((config.strings && config.strings.scratchHint) || 'این قسمت را بخراشید', scratchCanvas.width / 2, scratchCanvas.height / 2);
+      ctx.fillText((config.strings && config.strings.scratchHint) || 'Scratch here', scratchCanvas.width / 2, scratchCanvas.height / 2);
 
       if (!config.requireEmail) {
         scratchUnlocked = true;
@@ -476,7 +496,7 @@
     }
 
     function applyResultMarkup(data) {
-      var pctText = toPersianDigits(data.discount_percent) + '٪ تخفیف';
+      var pctText = formatPercentBadge(data.discount_percent, config);
       var percentEls = modalEl.querySelectorAll('[data-scp-result-percent]');
       for (var i = 0; i < percentEls.length; i++) {
         percentEls[i].textContent = pctText;
@@ -508,7 +528,7 @@
         if (matchIndex === -1) {
           matchIndex = 0;
           wheelSlices[0] = targetPercent;
-          buildWheelSvg(wheelSvg, wheelSlices);
+          buildWheelSvg(wheelSvg, wheelSlices, config);
         }
         var sliceAngle = 360 / wheelSlices.length;
         var targetStopMod = (360 - (matchIndex * sliceAngle)) % 360;
@@ -543,7 +563,7 @@
         pendingScratchResult = data;
         var underPct = modalEl.querySelector('.scp-scratch-underlay [data-scp-result-percent]');
         if (underPct) {
-          underPct.textContent = toPersianDigits(data.discount_percent) + '٪ تخفیف';
+          underPct.textContent = formatPercentBadge(data.discount_percent, config);
         }
         scratchUnlocked = true;
         if (scratchLock) scratchLock.hidden = true;
@@ -552,7 +572,7 @@
         if (scratchCompleted) {
           applyResultMarkup(data);
         } else {
-          announce(config.strings.scratchHint || 'روی کارت بکشید تا تخفیف نمایان شود.');
+          announce((config.strings && config.strings.scratchHint) || 'Scratch the card to reveal your discount.');
         }
         return;
       }
@@ -576,7 +596,7 @@
             cards[j].setAttribute('aria-pressed', 'true');
             var rev = cards[j].querySelector('[data-scp-card-reveal]');
             if (rev) {
-              rev.textContent = toPersianDigits(data.discount_percent) + '٪';
+              rev.textContent = formatNumber(data.discount_percent, config) + getPercentSymbol(config);
               rev.hidden = false;
             }
           } else {
@@ -621,7 +641,7 @@
             envelopes[eIdx].setAttribute('aria-pressed', 'true');
             var evRev = envelopes[eIdx].querySelector('[data-scp-envelope-reveal]');
             if (evRev) {
-              evRev.textContent = toPersianDigits(data.discount_percent) + '٪';
+              evRev.textContent = formatNumber(data.discount_percent, config) + getPercentSymbol(config);
               evRev.hidden = false;
             }
           } else {
@@ -672,25 +692,25 @@
           emailInput.setAttribute('aria-invalid', 'true');
           emailInput.focus();
         }
-        showError(config.strings.invalidEmail || 'ایمیل معتبر وارد کنید.');
+        showError((config.strings && config.strings.invalidEmail) || 'Please enter a valid email address.');
         return;
       }
 
       if (phoneInput && ((config.phoneRequired && !phoneVal) || (phoneVal && !isValidPhone(phoneVal)))) {
         phoneInput.setAttribute('aria-invalid', 'true');
         phoneInput.focus();
-        showError(config.strings.invalidPhone || 'شماره موبایل معتبر وارد کنید.');
+        showError((config.strings && config.strings.invalidPhone) || 'Please enter a valid phone number.');
         return;
       }
 
       if (privacyInput && !privacyInput.checked) {
         privacyInput.focus();
-        showError(config.strings.privacyRequired || 'پذیرش حریم خصوصی الزامی است.');
+        showError((config.strings && config.strings.privacyRequired) || 'Please accept the privacy notice.');
         return;
       }
 
       if (design === 'discount_puzzle' && !puzzleSolved) {
-        showStageStatus('ابتدا قطعات پازل را از ۱ تا ۴ مرتب کنید یا دکمه تکمیل خودکار را بزنید.');
+        showStageStatus((config.strings && config.strings.puzzleIncomplete) || 'Arrange the puzzle tiles from 1 to 4 or click the auto-complete button.');
         return;
       }
 
@@ -702,11 +722,13 @@
         setTimeout(function () {
           setLoading(false);
           var samplePct = wheelSlices[Math.floor(Math.random() * wheelSlices.length)] || 20;
+          var pctLabel = formatNumber(samplePct, config) + getPercentSymbol(config);
+          var couponTpl = (config.strings && config.strings.previewCouponMsg) || 'Preview {percent} discount code (not saved):';
           revealByDesign({
             discount_percent: samplePct,
             coupon_code: 'PREVIEW-' + samplePct + 'OFF',
-            coupon_message: 'کد تخفیف ' + toPersianDigits(samplePct) + '٪ پیش‌نمایش (بدون ثبت واقعی):',
-            expiration_notice: 'این کد فقط برای تست ظاهری تولید شده است.'
+            coupon_message: couponTpl.replace('{percent}', pctLabel),
+            expiration_notice: (config.strings && config.strings.previewExpiryMsg) || 'This code is generated for visual preview only.'
           });
         }, 350);
         return;
@@ -771,7 +793,7 @@
             })
             .catch(function () {
               setLoading(false);
-              showError(config.strings.genericError || 'خطا در برقراری ارتباط با سرور.');
+              showError((config.strings && (config.strings.connectionError || config.strings.genericError)) || 'Could not connect to the server.');
             });
         });
     }
@@ -854,7 +876,7 @@
           currentTiles[pt].classList.add('is-solved');
         }
         if (puzzleStatus) {
-          puzzleStatus.textContent = (config.strings && config.strings.completionMessage) || 'پازل کامل شد!';
+          puzzleStatus.textContent = (config.strings && (config.strings.completionMessage || config.strings.puzzleSolved)) || 'Puzzle completed!';
         }
         submitClaim();
       };
@@ -896,7 +918,7 @@
             var currentTiles = puzzleGrid.querySelectorAll('.scp-puzzle-tile');
             for (var pt = 0; pt < currentTiles.length; pt++) {
               currentTiles[pt].setAttribute('data-scp-tile-val', String(pt + 1));
-              currentTiles[pt].textContent = toPersianDigits(pt + 1);
+              currentTiles[pt].textContent = formatNumber(pt + 1, config);
             }
           }
           completePuzzleAndClaim();
@@ -976,12 +998,12 @@
         if (!code) return;
         var showCopied = function () {
           if (copyFeedbackEl) {
-            copyFeedbackEl.textContent = config.strings.copiedMessage || 'کد با موفقیت کپی شد';
+            copyFeedbackEl.textContent = (config.strings && config.strings.copiedMessage) || 'Code copied successfully';
             copyFeedbackEl.hidden = false;
           }
-          copyBtn.textContent = config.strings.copiedMessage || 'کپی شد';
+          copyBtn.textContent = (config.strings && config.strings.copiedMessage) || 'Copied';
           setTimeout(function () {
-            copyBtn.textContent = config.strings.copyButton || 'کپی کد تخفیف';
+            copyBtn.textContent = (config.strings && config.strings.copyButton) || 'Copy code';
           }, 2200);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1027,9 +1049,10 @@
       if (!config.isPreview) {
         document.documentElement.style.overflow = '';
       }
+      var hideDelay = Math.max(100, Number(config.animDuration || 200));
       setTimeout(function () {
         modalEl.hidden = true;
-      }, 200);
+      }, hideDelay);
 
       if (recordDismissal && !hasCompletedClaim && !config.isPreview) {
         trackEvent('dismissal');
@@ -1132,7 +1155,7 @@
             notice.setAttribute('role', 'status');
             wrap.appendChild(notice);
           }
-          notice.textContent = window.SCPConfig.strings.cooldownBlocked || 'لطفاً پس از پایان زمان انتظار دوباره تلاش کنید.';
+          notice.textContent = (window.SCPConfig.strings && window.SCPConfig.strings.cooldownBlocked) || 'Please try again after the cooldown period.';
         }
         return;
       }
