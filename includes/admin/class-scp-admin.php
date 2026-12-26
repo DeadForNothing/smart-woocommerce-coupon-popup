@@ -286,6 +286,25 @@ class SCP_Admin {
 	}
 
 	/**
+	 * Format an array of cell values as an RFC-4180 CSV line with formula-injection protection.
+	 *
+	 * @param array<int, mixed> $fields Row values.
+	 * @return string
+	 */
+	private static function format_csv_row( $fields ) {
+		$cells = array();
+		foreach ( $fields as $value ) {
+			$cell = self::escape_csv_cell( $value );
+			$cell = str_replace( '"', '""', $cell );
+			if ( false !== strpbrk( $cell, ",\"\r\n" ) ) {
+				$cell = '"' . $cell . '"';
+			}
+			$cells[] = $cell;
+		}
+		return implode( ',', $cells ) . "\r\n";
+	}
+
+	/**
 	 * Export filtered claims list to UTF-8 CSV with BOM for Excel compatibility.
 	 */
 	public static function handle_export_csv() {
@@ -311,11 +330,9 @@ class SCP_Admin {
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="scp-claims-' . gmdate( 'Y-m-d' ) . '.csv"' );
 
-		$output = fopen( 'php://output', 'w' );
 		// UTF-8 BOM so Excel opens non-ASCII headers cleanly.
-		fwrite( $output, "\xEF\xBB\xBF" );
-		fputcsv(
-			$output,
+		echo "\xEF\xBB\xBF";
+		echo self::format_csv_row( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			array(
 				__( 'ID', 'smart-coupon-popup-for-woocommerce' ),
 				__( 'Customer Email', 'smart-coupon-popup-for-woocommerce' ),
@@ -333,15 +350,14 @@ class SCP_Admin {
 
 		foreach ( $result['items'] as $row ) {
 			$design_name = isset( $designs[ $row->popup_design ]['name'] ) ? $designs[ $row->popup_design ]['name'] : $row->popup_design;
-			fputcsv(
-				$output,
+			echo self::format_csv_row( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				array(
 					$row->id,
-					self::escape_csv_cell( $row->email ),
-					self::escape_csv_cell( $row->phone ),
-					self::escape_csv_cell( $row->coupon_code ),
+					$row->email,
+					$row->phone,
+					$row->coupon_code,
 					$row->discount_percent . '%',
-					self::escape_csv_cell( $design_name ),
+					$design_name,
 					self::translate_status( $row->status ),
 					(int) $row->is_used === 1 ? __( 'Yes', 'smart-coupon-popup-for-woocommerce' ) : __( 'No', 'smart-coupon-popup-for-woocommerce' ),
 					$row->order_id ? $row->order_id : '',
@@ -350,8 +366,6 @@ class SCP_Admin {
 				)
 			);
 		}
-
-		fclose( $output );
 		exit;
 	}
 
