@@ -1,5 +1,5 @@
 === Smart Coupon Popup for WooCommerce ===
-Contributors: deadfornothing
+Contributors: realbroken
 Tags: woocommerce, coupon, popup, spin wheel, discount
 Requires at least: 6.2
 Tested up to: 6.7
@@ -8,7 +8,7 @@ Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Interactive WooCommerce discount popups that issue real random percentage coupons with 8 game-style designs, smart cooldowns, and full RTL/LTR support.
+Interactive WooCommerce popups issuing real random percentage coupons with 8 designs, smart cooldowns, custom fonts, and full RTL/LTR support.
 
 == Description ==
 
