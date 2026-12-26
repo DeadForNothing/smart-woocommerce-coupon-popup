@@ -492,8 +492,8 @@ scp_assert( strpos( $en_admin, 'dir="ltr"' ) !== false && strpos( $en_admin, 'Ca
 $GLOBALS['scp_test_locale'] = 'fa_IR';
 scp_load_textdomain();
 scp_assert( count( $GLOBALS['scp_test_mo_strings'] ) >= 740, 'Compiled Persian MO file loads cleanly with all v1.3.0 strings' );
-scp_assert( __( 'Lucky Wheel', 'smart-coupon-popup' ) === 'گردونه شانس', 'Persian MO translates Lucky Wheel accurately' );
-scp_assert( __( 'Preview Popup', 'smart-coupon-popup' ) === 'پیش‌نمایش پاپ‌آپ', 'Persian MO translates Preview Popup with proper half-spaces' );
+scp_assert( __( 'Lucky Wheel', 'smart-coupon-popup-for-woocommerce' ) === 'گردونه شانس', 'Persian MO translates Lucky Wheel accurately' );
+scp_assert( __( 'Preview Popup', 'smart-coupon-popup-for-woocommerce' ) === 'پیش‌نمایش پاپ‌آپ', 'Persian MO translates Preview Popup with proper half-spaces' );
 
 $fa_popup = SCP_Display_Rules::get_popup_markup( SCP_Settings::get_all(), false, 'discount_puzzle' );
 scp_assert( strpos( $fa_popup, 'dir="rtl"' ) !== false && strpos( $fa_popup, 'lang="fa-IR"' ) !== false, 'Persian popup renders with dir=rtl and lang=fa-IR' );
@@ -515,7 +515,7 @@ scp_assert( empty( $fa_digits_res['errors'] ) && SCP_Settings::get( 'discount', 
 // Reset locale back to en_US and verify required repo/WP.org files exist.
 $GLOBALS['scp_test_locale'] = 'en_US';
 $GLOBALS['scp_test_mo_strings'] = array();
-foreach ( array( 'readme.txt', 'README.md', 'README.fa.md', 'CHANGELOG.md', 'LICENSE', 'languages/smart-coupon-popup.pot', 'languages/smart-coupon-popup-fa_IR.po', 'languages/smart-coupon-popup-fa_IR.mo', 'languages/index.php' ) as $doc_file ) {
+foreach ( array( 'readme.txt', 'README.md', 'README.fa.md', 'CHANGELOG.md', 'LICENSE', 'languages/smart-coupon-popup-for-woocommerce.pot', 'languages/smart-coupon-popup-for-woocommerce-fa_IR.po', 'languages/smart-coupon-popup-for-woocommerce-fa_IR.mo', 'languages/index.php' ) as $doc_file ) {
 	scp_assert( file_exists( ABSPATH . $doc_file ) && filesize( ABSPATH . $doc_file ) > 10, "Required publishing file exists: {$doc_file}" );
 }
 

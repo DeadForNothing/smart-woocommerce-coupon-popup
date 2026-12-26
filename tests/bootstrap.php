@@ -44,7 +44,7 @@ class WP_Error {
 function is_wp_error( $thing ) { return $thing instanceof WP_Error; }
 function plugin_dir_path( $file ) { return rtrim( dirname( $file ), '/\\' ) . '/'; }
 function plugin_dir_url( $file ) { return 'https://example.test/wp-content/plugins/smart-coupon-popup/'; }
-function plugin_basename( $file ) { return 'smart-coupon-popup/smart-coupon-popup.php'; }
+function plugin_basename( $file ) { return 'smart-coupon-popup-for-woocommerce/smart-coupon-popup.php'; }
 function trailingslashit( $s ) { return rtrim( $s, '/\\' ) . '/'; }
 function wp_unslash( $v ) { return is_array( $v ) ? array_map( 'wp_unslash', $v ) : stripslashes( (string) $v ); }
 function sanitize_key( $k ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $k ) ); }

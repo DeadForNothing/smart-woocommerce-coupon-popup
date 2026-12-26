@@ -70,7 +70,7 @@ final class SCP_Plugin {
 			return;
 		}
 		echo '<div class="notice notice-warning"><p>';
-		echo esc_html__( 'Smart Coupon Popup for WooCommerce requires WooCommerce to be active in order to generate automatic coupons. Please activate WooCommerce first.', 'smart-coupon-popup' );
+		echo esc_html__( 'Smart Coupon Popup for WooCommerce requires WooCommerce to be active in order to generate automatic coupons. Please activate WooCommerce first.', 'smart-coupon-popup-for-woocommerce' );
 		echo '</p></div>';
 	}
 }

@@ -2,7 +2,7 @@
 Contributors: realbroken
 Tags: woocommerce, coupon, popup, spin wheel, discount
 Requires at least: 6.2
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.3.0
 License: GPL-2.0-or-later
@@ -14,7 +14,7 @@ Interactive WooCommerce popups issuing real random percentage coupons with 8 des
 
 **Smart Coupon Popup for WooCommerce** helps store owners convert visitors and guest shoppers with interactive discount popups that generate **real WooCommerce coupons** (`WC_Coupon`) instead of fake front-end codes.
 
-It works out of the box in **English (LTR)** and **Persian (RTL)**, includes complete `fa_IR` translations (`languages/smart-coupon-popup-fa_IR.po` / `.mo`) plus a `.pot` template for adding more languages, and declares compatibility with **WooCommerce High-Performance Order Storage (HPOS)**.
+It works out of the box in **English (LTR)** and **Persian (RTL)**, includes complete `fa_IR` translations (`languages/smart-coupon-popup-for-woocommerce-fa_IR.po` / `.mo`) plus a `.pot` template for adding more languages, and declares compatibility with **WooCommerce High-Performance Order Storage (HPOS)**.
 
 = Key Features =
 
@@ -61,7 +61,7 @@ It works out of the box in **English (LTR)** and **Persian (RTL)**, includes com
   * Place `[smart_coupon_popup]` anywhere in Gutenberg, Elementor, or classic editor.
   * Customizable attributes: `text`, `style` (`solid`, `outline`, `soft`), `size` (`sm`, `md`, `lg`), `align` (`right`, `center`, `left`), `bg_color`, `text_color`, `icon` (`gift`, `ticket`, `wheel`, `percent`, `none`), and `class`.
 * **Internationalization & Accessibility**
-  * English source strings with text domain `smart-coupon-popup`.
+  * English source strings with text domain `smart-coupon-popup-for-woocommerce`.
   * Complete Persian (`fa_IR`) `.po`/`.mo` translation included.
   * Automatic RTL/LTR direction handling for both admin and storefront popups.
   * Focus trap, Escape key dismissal, `prefers-reduced-motion`, and accessible keyboard alternatives for interactive widgets.
@@ -100,7 +100,7 @@ Yes. HPOS compatibility (`custom_order_tables`) is explicitly declared via `Auto
 Yes. Set **Require customer email** to **No** under **Coupon Limits**. No email restriction will be added to the generated coupon.
 
 = Does it support both English and Persian? =
-Yes. All plugin strings are internationalized under the `smart-coupon-popup` text domain. The admin UI and popups switch between LTR and RTL automatically based on your WordPress site language, and complete `fa_IR` `.po`/`.mo` files are included in `languages/`.
+Yes. All plugin strings are internationalized under the `smart-coupon-popup-for-woocommerce` text domain. The admin UI and popups switch between LTR and RTL automatically based on your WordPress site language, and complete `fa_IR` `.po`/`.mo` files are included in `languages/`.
 
 = What happens when I deactivate or uninstall the plugin? =
 Deactivating only unschedules the hourly maintenance cron event and preserves all settings, coupons, and history. Uninstalling deletes plugin tables, options (`scp_settings`, `scp_db_version`, `scp_last_cleanup`, `scp_display_reset_at`), visitor user meta, and cron hooks **only** if **Delete all plugin tables and settings on uninstall** is explicitly enabled in **Advanced**.
@@ -121,10 +121,10 @@ Deactivating only unschedules the hourly maintenance cron event and preserves al
 * Added open-source **Vazirmatn** (FD, WOFF2, SIL OFL 1.1) as the default Persian font, kept open-source **Estedad** (SIL OFL 1.1), and added **System / WordPress Default** as the default English font.
 * Added dedicated **Fonts** admin tab with a full **Custom Font Manager**: add/edit/delete custom font families via **WordPress Media Library** upload or **direct URL**, optional `WOFF2`/`WOFF`/`TTF`/`OTF`/`EOT`/`SVG` format support, and multiple variants (weight `100–900` and style `normal`/`italic`/`oblique`).
 * Added separate font assignment selectors for the plugin **Admin Panel** and **Frontend Popup** with live preview samples.
-* Updated `languages/smart-coupon-popup.pot`, `smart-coupon-popup-fa_IR.po`, and `.mo` (743 strings, 100% translated).
+* Updated `languages/smart-coupon-popup-for-woocommerce.pot`, `smart-coupon-popup-for-woocommerce-fa_IR.po`, and `.mo` (743 strings, 100% translated).
 
 = 1.2.0 =
-* Added full WordPress internationalization (i18n) with English source strings, `languages/smart-coupon-popup.pot`, and complete Persian (`fa_IR`) `.po`/`.mo` translations.
+* Added full WordPress internationalization (i18n) with English source strings, `languages/smart-coupon-popup-for-woocommerce.pot`, and complete Persian (`fa_IR`) `.po`/`.mo` translations.
 * Added automatic LTR/RTL layout switching and locale-aware digits/percent formatting across PHP, CSS, and JavaScript.
 * Fixed UTC vs local timezone mismatch in visitor cooldown tracking, expiry comparisons, cron cleanup cutoffs, and stats queries.
 * Updated `uninstall.php` to also remove `scp_display_reset_at` and visitor display user meta when full cleanup is enabled.

@@ -18,13 +18,13 @@ All notable changes to **Smart Coupon Popup for WooCommerce** are documented in 
 - Removed all four commercial font families (`Dana`, `IRANSansX`, `IRANYekan`, `Peyda`) for full WordPress.org GPL/OFL compliance.
 
 ### Changed
-- Updated `languages/smart-coupon-popup.pot`, `smart-coupon-popup-fa_IR.po`, and `smart-coupon-popup-fa_IR.mo` (743 strings, 100% translated).
+- Updated `languages/smart-coupon-popup-for-woocommerce.pot`, `smart-coupon-popup-for-woocommerce-fa_IR.po`, and `smart-coupon-popup-fa_IR.mo` (743 strings, 100% translated).
 
 ## [1.2.0] - 2026-12-26
 
 ### Added
-- Full WordPress internationalization (i18n) with English source strings under text domain `smart-coupon-popup`.
-- Complete `languages/` package: `smart-coupon-popup.pot`, `smart-coupon-popup-fa_IR.po`, and compiled `smart-coupon-popup-fa_IR.mo` (691 strings, 100% translated and verified).
+- Full WordPress internationalization (i18n) with English source strings under text domain `smart-coupon-popup-for-woocommerce`.
+- Complete `languages/` package: `smart-coupon-popup.pot`, `smart-coupon-popup-for-woocommerce-fa_IR.po`, and compiled `smart-coupon-popup-fa_IR.mo` (691 strings, 100% translated and verified).
 - Automatic LTR/RTL layout switching and locale-aware digit/percent formatting across PHP, CSS, and JavaScript.
 - WordPress.org standard `readme.txt`, GPL-2.0 `LICENSE`, bilingual `README.md` (English) + `README.fa.md` (Persian), and `CHANGELOG.md`.
 - Quick **Settings** action link on the WordPress Plugins list screen.

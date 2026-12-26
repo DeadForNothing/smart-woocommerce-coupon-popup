@@ -54,11 +54,11 @@
   - انتخاب **جداگانه** فونت **پنل مدیریت افزونه** و فونت **پاپ‌آپ بخش نمایشی سایت** همراه با پیش‌نمایش زنده.
 
 ### دوزبانه‌سازی کامل (i18n) و پشتیبانی RTL / LTR
-- **متن مبدأ انگلیسی** تحت Text Domain استاندارد `smart-coupon-popup` (مطابق الزامات WordPress.org و GlotPress).
+- **متن مبدأ انگلیسی** تحت Text Domain استاندارد `smart-coupon-popup-for-woocommerce` (مطابق الزامات WordPress.org و GlotPress).
 - پکیج کامل ترجمه در پوشه `languages/`:
-  - `languages/smart-coupon-popup.pot` (الگوی تمام ۷۴۳ رشته قابل ترجمه)
-  - `languages/smart-coupon-popup-fa_IR.po` (ترجمه کامل و طبیعی فارسی)
-  - `languages/smart-coupon-popup-fa_IR.mo` (فایل باینری کامپایل‌شده و تست‌شده)
+  - `languages/smart-coupon-popup-for-woocommerce.pot` (الگوی تمام ۷۴۳ رشته قابل ترجمه)
+  - `languages/smart-coupon-popup-for-woocommerce-fa_IR.po` (ترجمه کامل و طبیعی فارسی)
+  - `languages/smart-coupon-popup-for-woocommerce-fa_IR.mo` (فایل باینری کامپایل‌شده و تست‌شده)
 - بارگذاری Text Domain در هوک `init` (اولویت `0`) مطابق استاندارد WordPress `6.7+`.
 - تغییر خودکار جهت چیدمان (`rtl` / `ltr`)، فونت پیشخوان، ارقام و علامت درصد (`۲۰٪` در فارسی، `20%` در انگلیسی) بر اساس زبان فعال سایت.
 - پیش‌فرض‌های اولیه متن پاپ‌آپ هنگام فعال‌سازی، متناسب با زبان سایت (فارسی یا انگلیسی) مقداردهی می‌شوند.
@@ -76,7 +76,7 @@
 
 ## نیازمندی‌ها و سازگاری
 
-- **WordPress**: حداقل `6.2` (آزمایش‌شده تا `6.7`)
+- **WordPress**: حداقل `6.2` (آزمایش‌شده تا `7.2`)
 - **PHP**: حداقل `7.4` (نحو و تست‌ها تاییدشده روی `PHP 8.5.5`)
 - **WooCommerce**: حداقل `7.0`، اعلام‌شده تا `9.6` (`Requires Plugins: woocommerce`)
 - **HPOS**: اعلام سازگاری رسمی (`custom_order_tables`)

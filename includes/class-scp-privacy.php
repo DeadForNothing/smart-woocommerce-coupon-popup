@@ -29,8 +29,8 @@ class SCP_Privacy {
 	 * @return array
 	 */
 	public static function register_exporter( $exporters ) {
-		$exporters['smart-coupon-popup'] = array(
-			'exporter_friendly_name' => __( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup' ),
+		$exporters['smart-coupon-popup-for-woocommerce'] = array(
+			'exporter_friendly_name' => __( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup-for-woocommerce' ),
 			'callback'               => array( __CLASS__, 'export_personal_data' ),
 		);
 		return $exporters;
@@ -43,8 +43,8 @@ class SCP_Privacy {
 	 * @return array
 	 */
 	public static function register_eraser( $erasers ) {
-		$erasers['smart-coupon-popup'] = array(
-			'eraser_friendly_name' => __( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup' ),
+		$erasers['smart-coupon-popup-for-woocommerce'] = array(
+			'eraser_friendly_name' => __( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup-for-woocommerce' ),
 			'callback'             => array( __CLASS__, 'erase_personal_data' ),
 		);
 		return $erasers;
@@ -64,16 +64,16 @@ class SCP_Privacy {
 		foreach ( $claims as $claim ) {
 			$export_items[] = array(
 				'group_id'    => 'scp-coupon-claims',
-				'group_label' => __( 'Discount Coupon Claims', 'smart-coupon-popup' ),
+				'group_label' => __( 'Discount Coupon Claims', 'smart-coupon-popup-for-woocommerce' ),
 				'item_id'     => 'scp-claim-' . $claim->id,
 				'data'        => array(
-					array( 'name' => __( 'Email', 'smart-coupon-popup' ), 'value' => $claim->email ),
-					array( 'name' => __( 'Phone', 'smart-coupon-popup' ), 'value' => $claim->phone ),
-					array( 'name' => __( 'Coupon Code', 'smart-coupon-popup' ), 'value' => $claim->coupon_code ),
-					array( 'name' => __( 'Discount Percentage', 'smart-coupon-popup' ), 'value' => $claim->discount_percent . '%' ),
-					array( 'name' => __( 'Claimed At', 'smart-coupon-popup' ), 'value' => $claim->created_at ),
-					array( 'name' => __( 'Expires At', 'smart-coupon-popup' ), 'value' => (string) $claim->expires_at ),
-					array( 'name' => __( 'Status', 'smart-coupon-popup' ), 'value' => $claim->status ),
+					array( 'name' => __( 'Email', 'smart-coupon-popup-for-woocommerce' ), 'value' => $claim->email ),
+					array( 'name' => __( 'Phone', 'smart-coupon-popup-for-woocommerce' ), 'value' => $claim->phone ),
+					array( 'name' => __( 'Coupon Code', 'smart-coupon-popup-for-woocommerce' ), 'value' => $claim->coupon_code ),
+					array( 'name' => __( 'Discount Percentage', 'smart-coupon-popup-for-woocommerce' ), 'value' => $claim->discount_percent . '%' ),
+					array( 'name' => __( 'Claimed At', 'smart-coupon-popup-for-woocommerce' ), 'value' => $claim->created_at ),
+					array( 'name' => __( 'Expires At', 'smart-coupon-popup-for-woocommerce' ), 'value' => (string) $claim->expires_at ),
+					array( 'name' => __( 'Status', 'smart-coupon-popup-for-woocommerce' ), 'value' => $claim->status ),
 				),
 			);
 		}

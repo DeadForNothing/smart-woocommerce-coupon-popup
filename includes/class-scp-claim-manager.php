@@ -183,11 +183,11 @@ class SCP_Claim_Manager {
 		$content  = SCP_Settings::get_content_for_design( isset( $input['design'] ) ? $input['design'] : $settings['design']['active_design'] );
 
 		if ( empty( $general['enabled'] ) ) {
-			return new WP_Error( 'scp_disabled', __( 'The discount campaign is currently inactive.', 'smart-coupon-popup' ), array( 'status' => 403 ) );
+			return new WP_Error( 'scp_disabled', __( 'The discount campaign is currently inactive.', 'smart-coupon-popup-for-woocommerce' ), array( 'status' => 403 ) );
 		}
 
 		if ( ! class_exists( 'WC_Coupon' ) ) {
-			return new WP_Error( 'scp_wc_inactive', __( 'The store system is unavailable to issue discount coupons.', 'smart-coupon-popup' ), array( 'status' => 503 ) );
+			return new WP_Error( 'scp_wc_inactive', __( 'The store system is unavailable to issue discount coupons.', 'smart-coupon-popup-for-woocommerce' ), array( 'status' => 503 ) );
 		}
 
 		$ip_hash = self::get_ip_hash();
@@ -229,12 +229,12 @@ class SCP_Claim_Manager {
 		}
 
 		if ( ! empty( $general['show_privacy_check'] ) && empty( $input['privacy_accepted'] ) ) {
-			return new WP_Error( 'scp_privacy_required', __( 'Please accept the terms and privacy notice to continue.', 'smart-coupon-popup' ), array( 'status' => 400 ) );
+			return new WP_Error( 'scp_privacy_required', __( 'Please accept the terms and privacy notice to continue.', 'smart-coupon-popup-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 
 		// Check if registered emails are allowed to claim.
 		if ( '' !== $email_raw && empty( $coupon['allow_registered'] ) && email_exists( $email_raw ) ) {
-			return new WP_Error( 'scp_registered_blocked', __( 'This offer is reserved for new and guest customers.', 'smart-coupon-popup' ), array( 'status' => 403 ) );
+			return new WP_Error( 'scp_registered_blocked', __( 'This offer is reserved for new and guest customers.', 'smart-coupon-popup-for-woocommerce' ), array( 'status' => 403 ) );
 		}
 
 		$normalized_email = strtolower( $email_raw );

@@ -98,7 +98,7 @@ class SCP_Ajax_Rest {
 	public static function rest_claim_coupon( WP_REST_Request $request ) {
 		$nonce = $request->get_header( 'X-WP-Nonce' );
 		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-			return new WP_Error( 'scp_invalid_nonce', __( 'Security verification failed. Please refresh the page and try again.', 'smart-coupon-popup' ), array( 'status' => 403 ) );
+			return new WP_Error( 'scp_invalid_nonce', __( 'Security verification failed. Please refresh the page and try again.', 'smart-coupon-popup-for-woocommerce' ), array( 'status' => 403 ) );
 		}
 
 		$params = $request->get_json_params();
@@ -129,7 +129,7 @@ class SCP_Ajax_Rest {
 	public static function rest_track_event( WP_REST_Request $request ) {
 		$nonce = $request->get_header( 'X-WP-Nonce' );
 		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-			return new WP_Error( 'scp_invalid_nonce', __( 'Invalid security session.', 'smart-coupon-popup' ), array( 'status' => 403 ) );
+			return new WP_Error( 'scp_invalid_nonce', __( 'Invalid security session.', 'smart-coupon-popup-for-woocommerce' ), array( 'status' => 403 ) );
 		}
 
 		$params = $request->get_json_params();
@@ -151,7 +151,7 @@ class SCP_Ajax_Rest {
 	public static function rest_record_display( WP_REST_Request $request ) {
 		$nonce = $request->get_header( 'X-WP-Nonce' );
 		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
-			return new WP_Error( 'scp_invalid_nonce', __( 'Invalid security session.', 'smart-coupon-popup' ), array( 'status' => 403 ) );
+			return new WP_Error( 'scp_invalid_nonce', __( 'Invalid security session.', 'smart-coupon-popup-for-woocommerce' ), array( 'status' => 403 ) );
 		}
 
 		$params = $request->get_json_params();
@@ -251,20 +251,20 @@ class SCP_Ajax_Rest {
 	 */
 	public static function ajax_admin_revoke_claim() {
 		if ( ! self::can_manage_plugin() ) {
-			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'smart-coupon-popup' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'smart-coupon-popup-for-woocommerce' ) ), 403 );
 		}
 		check_ajax_referer( 'scp_admin_nonce', 'nonce' );
 
 		$claim_id = isset( $_POST['claim_id'] ) ? (int) $_POST['claim_id'] : 0;
 		if ( $claim_id <= 0 ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid claim ID.', 'smart-coupon-popup' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Invalid claim ID.', 'smart-coupon-popup-for-woocommerce' ) ), 400 );
 		}
 
 		if ( ! SCP_Claim_Manager::revoke_claim( $claim_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Failed to revoke coupon code.', 'smart-coupon-popup' ) ), 500 );
+			wp_send_json_error( array( 'message' => __( 'Failed to revoke coupon code.', 'smart-coupon-popup-for-woocommerce' ) ), 500 );
 		}
 
-		wp_send_json_success( array( 'message' => __( 'Coupon code revoked successfully.', 'smart-coupon-popup' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Coupon code revoked successfully.', 'smart-coupon-popup-for-woocommerce' ) ) );
 	}
 
 	/**
@@ -272,7 +272,7 @@ class SCP_Ajax_Rest {
 	 */
 	public static function ajax_admin_preview_html() {
 		if ( ! self::can_manage_plugin() ) {
-			wp_send_json_error( array( 'message' => __( 'Unauthorized access.', 'smart-coupon-popup' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) ), 403 );
 		}
 		check_ajax_referer( 'scp_admin_nonce', 'nonce' );
 
@@ -331,23 +331,23 @@ class SCP_Ajax_Rest {
 				'strings'       => array(
 					'invalidEmail'      => $content['invalid_email_msg'],
 					'invalidPhone'      => $content['invalid_phone_msg'],
-					'privacyRequired'   => __( 'Please accept the terms and privacy notice to continue.', 'smart-coupon-popup' ),
-					'loading'           => ! empty( $content['loading_message'] ) ? $content['loading_message'] : __( 'Loading preview...', 'smart-coupon-popup' ),
+					'privacyRequired'   => __( 'Please accept the terms and privacy notice to continue.', 'smart-coupon-popup-for-woocommerce' ),
+					'loading'           => ! empty( $content['loading_message'] ) ? $content['loading_message'] : __( 'Loading preview...', 'smart-coupon-popup-for-woocommerce' ),
 					'copyButton'        => $content['copy_button'],
 					'copiedMessage'     => $content['copied_message'],
 					'genericError'      => $content['generic_error_msg'],
-					'scratchHint'       => ! empty( $content['scratch_hint'] ) ? $content['scratch_hint'] : __( 'Scratch here', 'smart-coupon-popup' ),
-					'scratchAutoBtn'    => ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : __( 'Auto-scratch card (accessible)', 'smart-coupon-popup' ),
+					'scratchHint'       => ! empty( $content['scratch_hint'] ) ? $content['scratch_hint'] : __( 'Scratch here', 'smart-coupon-popup-for-woocommerce' ),
+					'scratchAutoBtn'    => ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : __( 'Auto-scratch card (accessible)', 'smart-coupon-popup-for-woocommerce' ),
 					'completionMessage' => ! empty( $content['completion_message'] ) ? $content['completion_message'] : '',
 					'revealMessage'     => ! empty( $content['reveal_anim_message'] ) ? $content['reveal_anim_message'] : '',
 					'openingMessage'    => ! empty( $content['opening_message'] ) ? $content['opening_message'] : '',
 					'unlockingMessage'  => ! empty( $content['unlocking_message'] ) ? $content['unlocking_message'] : '',
-					'discountSuffix'    => __( 'OFF', 'smart-coupon-popup' ),
+					'discountSuffix'    => __( 'OFF', 'smart-coupon-popup-for-woocommerce' ),
 					'percentSymbol'     => SCP_Claim_Manager::is_persian_locale() ? '٪' : '%',
-					'previewCouponMsg'  => __( 'Preview {percent} discount code (not saved):', 'smart-coupon-popup' ),
-					'previewExpiryMsg'  => __( 'This code is generated for visual preview only.', 'smart-coupon-popup' ),
-					'puzzleIncomplete'  => __( 'Arrange the puzzle tiles from 1 to 4 or click the auto-complete button.', 'smart-coupon-popup' ),
-					'puzzleSolved'      => __( 'Puzzle completed!', 'smart-coupon-popup' ),
+					'previewCouponMsg'  => __( 'Preview {percent} discount code (not saved):', 'smart-coupon-popup-for-woocommerce' ),
+					'previewExpiryMsg'  => __( 'This code is generated for visual preview only.', 'smart-coupon-popup-for-woocommerce' ),
+					'puzzleIncomplete'  => __( 'Arrange the puzzle tiles from 1 to 4 or click the auto-complete button.', 'smart-coupon-popup-for-woocommerce' ),
+					'puzzleSolved'      => __( 'Puzzle completed!', 'smart-coupon-popup-for-woocommerce' ),
 				),
 				'isPersian'     => SCP_Claim_Manager::is_persian_locale(),
 				'animDuration'  => (int) $settings['design']['appearance']['animation_duration'],

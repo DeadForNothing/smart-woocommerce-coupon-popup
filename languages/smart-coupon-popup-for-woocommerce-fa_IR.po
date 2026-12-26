@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n==0 || n==1);\n"
-"X-Domain: smart-coupon-popup\n"
+"X-Domain: smart-coupon-popup-for-woocommerce\n"
 
 
 #. translators: 1: date, 2: impressions count, 3: claims count

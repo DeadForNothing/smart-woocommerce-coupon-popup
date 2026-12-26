@@ -55,7 +55,7 @@ Every restriction operates independently:
 - Scoped button CSS isolation (`.scp-root .scp-modal-dialog button`) prevents theme style bleed.
 - Hierarchical global + per-design text overrides with automatic inheritance for empty fields.
 - Fullscreen responsive **Live Preview** overlay (Desktop, Tablet `768px`, Mobile `375px`) rendering unsaved form values with zero database or coupon side effects.
-- **Bilingual out of the box**: English source strings (`smart-coupon-popup`), complete `languages/smart-coupon-popup-fa_IR.po` & `.mo`, `languages/smart-coupon-popup.pot`, automatic LTR/RTL direction, and locale-aware digits (`20%` vs `۲۰٪`).
+- **Bilingual out of the box**: English source strings (`smart-coupon-popup-for-woocommerce`), complete `languages/smart-coupon-popup-for-woocommerce-fa_IR.po` & `.mo`, `languages/smart-coupon-popup-for-woocommerce.pot`, automatic LTR/RTL direction, and locale-aware digits (`20%` vs `۲۰٪`).
 - **Accessibility**: Focus trap, `Escape` close, `aria-live` announcements, `prefers-reduced-motion`, and keyboard-accessible alternatives for interactive widgets.
 
 ### Open-Source Typography & Custom Font Manager
@@ -78,7 +78,7 @@ Every restriction operates independently:
 
 ## Requirements & Compatibility
 
-- **WordPress**: `6.2+` (tested up to `6.7`)
+- **WordPress**: `6.2+` (tested up to `7.2`)
 - **PHP**: `7.4+` (syntax & unit tests verified on `PHP 8.5.5`)
 - **WooCommerce**: `7.0+` (declared tested up to `9.6`, `Requires Plugins: woocommerce`)
 - **HPOS**: Explicitly declared compatible (`custom_order_tables`)
@@ -127,12 +127,12 @@ Example:
 
 ## Internationalization (i18n) & Translations
 
-- **Text domain**: `smart-coupon-popup`
+- **Text domain**: `smart-coupon-popup-for-woocommerce`
 - **Domain path**: `/languages`
 - **Included files**:
-  - `languages/smart-coupon-popup.pot` — template containing all translatable strings
-  - `languages/smart-coupon-popup-fa_IR.po` — complete Persian (Iran) translation source
-  - `languages/smart-coupon-popup-fa_IR.mo` — compiled binary translation loaded automatically on `fa_IR` sites
+  - `languages/smart-coupon-popup-for-woocommerce.pot` — template containing all translatable strings
+  - `languages/smart-coupon-popup-for-woocommerce-fa_IR.po` — complete Persian (Iran) translation source
+  - `languages/smart-coupon-popup-for-woocommerce-fa_IR.mo` — compiled binary translation loaded automatically on `fa_IR` sites
 
 The text domain is loaded on `init` (priority `0`), compatible with WordPress `6.7+`. Default popup texts are initialized in the active locale when activated or first run.
 

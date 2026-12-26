@@ -8,7 +8,7 @@
  * Requires PHP: 7.4
  * Author: AliReza Jafari
  * Author URI: https://github.com/DeadForNothing
- * Text Domain: smart-coupon-popup
+ * Text Domain: smart-coupon-popup-for-woocommerce
  * Domain Path: /languages
  * Requires Plugins: woocommerce
  * WC requires at least: 7.0
@@ -62,7 +62,7 @@ add_action(
  * Load plugin text domain on init (WordPress 6.7+ compliant).
  */
 function scp_load_textdomain() {
-	load_plugin_textdomain( 'smart-coupon-popup', false, dirname( SCP_PLUGIN_BASENAME ) . '/languages' );
+	load_plugin_textdomain( 'smart-coupon-popup-for-woocommerce', false, dirname( SCP_PLUGIN_BASENAME ) . '/languages' );
 }
 add_action( 'init', 'scp_load_textdomain', 0 );
 

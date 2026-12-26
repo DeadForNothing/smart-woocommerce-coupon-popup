@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class SCP_Admin {
 
-	const MENU_SLUG = 'smart-coupon-popup';
+	const MENU_SLUG = 'smart-coupon-popup-for-woocommerce';
 
 	/**
 	 * Register admin hooks.
@@ -43,7 +43,7 @@ class SCP_Admin {
 	 */
 	public static function add_plugin_action_links( $links ) {
 		$settings_url = admin_url( 'admin.php?page=' . self::MENU_SLUG );
-		$settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Settings', 'smart-coupon-popup' ) . '</a>';
+		$settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Settings', 'smart-coupon-popup-for-woocommerce' ) . '</a>';
 		array_unshift( $links, $settings_link );
 		return $links;
 	}
@@ -55,16 +55,16 @@ class SCP_Admin {
 	 */
 	public static function get_tabs() {
 		return array(
-			'dashboard'  => __( 'Dashboard', 'smart-coupon-popup' ),
-			'general'    => __( 'General', 'smart-coupon-popup' ),
-			'design'     => __( 'Popup Design', 'smart-coupon-popup' ),
-			'fonts'      => __( 'Fonts', 'smart-coupon-popup' ),
-			'discount'   => __( 'Discount Setup', 'smart-coupon-popup' ),
-			'coupon'     => __( 'Coupon Limits', 'smart-coupon-popup' ),
-			'display'    => __( 'Display Rules', 'smart-coupon-popup' ),
-			'claims'     => __( 'Customers & Claims', 'smart-coupon-popup' ),
-			'statistics' => __( 'Statistics', 'smart-coupon-popup' ),
-			'advanced'   => __( 'Advanced', 'smart-coupon-popup' ),
+			'dashboard'  => __( 'Dashboard', 'smart-coupon-popup-for-woocommerce' ),
+			'general'    => __( 'General', 'smart-coupon-popup-for-woocommerce' ),
+			'design'     => __( 'Popup Design', 'smart-coupon-popup-for-woocommerce' ),
+			'fonts'      => __( 'Fonts', 'smart-coupon-popup-for-woocommerce' ),
+			'discount'   => __( 'Discount Setup', 'smart-coupon-popup-for-woocommerce' ),
+			'coupon'     => __( 'Coupon Limits', 'smart-coupon-popup-for-woocommerce' ),
+			'display'    => __( 'Display Rules', 'smart-coupon-popup-for-woocommerce' ),
+			'claims'     => __( 'Customers & Claims', 'smart-coupon-popup-for-woocommerce' ),
+			'statistics' => __( 'Statistics', 'smart-coupon-popup-for-woocommerce' ),
+			'advanced'   => __( 'Advanced', 'smart-coupon-popup-for-woocommerce' ),
 		);
 	}
 
@@ -75,8 +75,8 @@ class SCP_Admin {
 		$capability = current_user_can( 'manage_woocommerce' ) ? 'manage_woocommerce' : 'manage_options';
 
 		add_menu_page(
-			__( 'Smart Coupon Popup', 'smart-coupon-popup' ),
-			__( 'Coupon Popup', 'smart-coupon-popup' ),
+			__( 'Smart Coupon Popup', 'smart-coupon-popup-for-woocommerce' ),
+			__( 'Coupon Popup', 'smart-coupon-popup-for-woocommerce' ),
 			$capability,
 			self::MENU_SLUG,
 			array( __CLASS__, 'render_page' ),
@@ -122,22 +122,22 @@ class SCP_Admin {
 				'wheelSlices' => SCP_Discount_Engine::get_wheel_slices( $settings ),
 				'isPersian'   => SCP_Claim_Manager::is_persian_locale(),
 				'strings'     => array(
-					'confirmRevoke'        => __( 'Are you sure you want to revoke this coupon code? Once revoked, it can no longer be redeemed in your store.', 'smart-coupon-popup' ),
-					'confirmReset'         => __( 'Are you sure you want to reset all settings to their default values?', 'smart-coupon-popup' ),
-					'confirmVisitorsReset' => __( 'Are you sure you want to clear all visitor display-cooldown records? This will not affect customer coupon claims.', 'smart-coupon-popup' ),
-					'confirmAppearanceReset' => __( 'Reset popup appearance (colors, font, and dimensions) to defaults? Saved text content will be preserved.', 'smart-coupon-popup' ),
-					'confirmDeleteFont'    => __( 'Delete this custom font? Any active selector using it will fall back to the default font.', 'smart-coupon-popup' ),
-					'mediaTitle'           => __( 'Select or upload font file', 'smart-coupon-popup' ),
-					'mediaButton'          => __( 'Use this font file', 'smart-coupon-popup' ),
-					'shortcodeCopied'      => __( 'Shortcode copied', 'smart-coupon-popup' ),
-					'revoking'             => __( 'Revoking...', 'smart-coupon-popup' ),
-					'revokeLabel'          => __( 'Revoke', 'smart-coupon-popup' ),
-					'revokeError'          => __( 'Error revoking coupon.', 'smart-coupon-popup' ),
-					'revoked'              => __( 'Revoked', 'smart-coupon-popup' ),
-					'previewError'         => __( 'Failed to load preview. Please try again.', 'smart-coupon-popup' ),
-					'previewLoading'       => __( 'Preparing live preview...', 'smart-coupon-popup' ),
-					'previewPrefix'        => __( 'Preview:', 'smart-coupon-popup' ),
-					'copied'               => __( 'Copied', 'smart-coupon-popup' ),
+					'confirmRevoke'        => __( 'Are you sure you want to revoke this coupon code? Once revoked, it can no longer be redeemed in your store.', 'smart-coupon-popup-for-woocommerce' ),
+					'confirmReset'         => __( 'Are you sure you want to reset all settings to their default values?', 'smart-coupon-popup-for-woocommerce' ),
+					'confirmVisitorsReset' => __( 'Are you sure you want to clear all visitor display-cooldown records? This will not affect customer coupon claims.', 'smart-coupon-popup-for-woocommerce' ),
+					'confirmAppearanceReset' => __( 'Reset popup appearance (colors, font, and dimensions) to defaults? Saved text content will be preserved.', 'smart-coupon-popup-for-woocommerce' ),
+					'confirmDeleteFont'    => __( 'Delete this custom font? Any active selector using it will fall back to the default font.', 'smart-coupon-popup-for-woocommerce' ),
+					'mediaTitle'           => __( 'Select or upload font file', 'smart-coupon-popup-for-woocommerce' ),
+					'mediaButton'          => __( 'Use this font file', 'smart-coupon-popup-for-woocommerce' ),
+					'shortcodeCopied'      => __( 'Shortcode copied', 'smart-coupon-popup-for-woocommerce' ),
+					'revoking'             => __( 'Revoking...', 'smart-coupon-popup-for-woocommerce' ),
+					'revokeLabel'          => __( 'Revoke', 'smart-coupon-popup-for-woocommerce' ),
+					'revokeError'          => __( 'Error revoking coupon.', 'smart-coupon-popup-for-woocommerce' ),
+					'revoked'              => __( 'Revoked', 'smart-coupon-popup-for-woocommerce' ),
+					'previewError'         => __( 'Failed to load preview. Please try again.', 'smart-coupon-popup-for-woocommerce' ),
+					'previewLoading'       => __( 'Preparing live preview...', 'smart-coupon-popup-for-woocommerce' ),
+					'previewPrefix'        => __( 'Preview:', 'smart-coupon-popup-for-woocommerce' ),
+					'copied'               => __( 'Copied', 'smart-coupon-popup-for-woocommerce' ),
 				),
 			)
 		);
@@ -148,7 +148,7 @@ class SCP_Admin {
 	 */
 	public static function render_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) && ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to view this page.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'You do not have permission to view this page.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 
 		$tabs        = self::get_tabs();
@@ -166,38 +166,38 @@ class SCP_Admin {
 		<div class="wrap scp-admin-wrap" dir="<?php echo esc_attr( $dir ); ?>" lang="<?php echo esc_attr( $lang_attr ); ?>">
 			<header class="scp-admin-header">
 				<div class="scp-admin-header__title-group">
-					<h1><?php esc_html_e( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup' ); ?></h1>
-					<p><?php esc_html_e( 'Manage interactive popups, percentage coupon generation, and guest customer claims', 'smart-coupon-popup' ); ?></p>
+					<h1><?php esc_html_e( 'Smart Coupon Popup for WooCommerce', 'smart-coupon-popup-for-woocommerce' ); ?></h1>
+					<p><?php esc_html_e( 'Manage interactive popups, percentage coupon generation, and guest customer claims', 'smart-coupon-popup-for-woocommerce' ); ?></p>
 				</div>
 				<div class="scp-admin-header__status">
 					<span class="scp-status-pill <?php echo ! empty( $settings['general']['enabled'] ) ? 'is-active' : 'is-paused'; ?>">
 						<span class="scp-status-dot" aria-hidden="true"></span>
-						<?php echo ! empty( $settings['general']['enabled'] ) ? esc_html__( 'Campaign Active', 'smart-coupon-popup' ) : esc_html__( 'Campaign Paused', 'smart-coupon-popup' ); ?>
+						<?php echo ! empty( $settings['general']['enabled'] ) ? esc_html__( 'Campaign Active', 'smart-coupon-popup-for-woocommerce' ) : esc_html__( 'Campaign Paused', 'smart-coupon-popup-for-woocommerce' ); ?>
 					</span>
 				</div>
 			</header>
 
 			<?php if ( 'saved' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Settings saved successfully.', 'smart-coupon-popup' ); ?></div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Settings saved successfully.', 'smart-coupon-popup-for-woocommerce' ); ?></div>
 			<?php elseif ( 'cleaned' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Scheduled cleanup completed successfully.', 'smart-coupon-popup' ); ?></div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Scheduled cleanup completed successfully.', 'smart-coupon-popup-for-woocommerce' ); ?></div>
 			<?php elseif ( 'imported' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Settings imported and applied successfully.', 'smart-coupon-popup' ); ?></div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Settings imported and applied successfully.', 'smart-coupon-popup-for-woocommerce' ); ?></div>
 			<?php elseif ( 'reset' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'All settings have been reset to defaults.', 'smart-coupon-popup' ); ?></div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'All settings have been reset to defaults.', 'smart-coupon-popup-for-woocommerce' ); ?></div>
 			<?php elseif ( 'visitors_reset' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Visitor display-cooldown records have been reset successfully.', 'smart-coupon-popup' ); ?></div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Visitor display-cooldown records have been reset successfully.', 'smart-coupon-popup-for-woocommerce' ); ?></div>
 			<?php elseif ( 'appearance_reset' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Popup appearance reset to defaults (text content preserved).', 'smart-coupon-popup' ); ?></div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Popup appearance reset to defaults (text content preserved).', 'smart-coupon-popup-for-woocommerce' ); ?></div>
 			<?php elseif ( 'font_saved' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Custom font saved successfully.', 'smart-coupon-popup' ); ?></div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Custom font saved successfully.', 'smart-coupon-popup-for-woocommerce' ); ?></div>
 			<?php elseif ( 'font_deleted' === $notice ) : ?>
-				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Custom font deleted successfully.', 'smart-coupon-popup' ); ?></div>
+				<div class="scp-alert scp-alert--success" role="status"><?php esc_html_e( 'Custom font deleted successfully.', 'smart-coupon-popup-for-woocommerce' ); ?></div>
 			<?php elseif ( '' !== $err_msg ) : ?>
 				<div class="scp-alert scp-alert--error" role="alert"><?php echo esc_html( $err_msg ); ?></div>
 			<?php endif; ?>
 
-			<nav class="scp-admin-nav" aria-label="<?php echo esc_attr__( 'Plugin management sections', 'smart-coupon-popup' ); ?>">
+			<nav class="scp-admin-nav" aria-label="<?php echo esc_attr__( 'Plugin management sections', 'smart-coupon-popup-for-woocommerce' ); ?>">
 				<?php foreach ( $tabs as $slug => $label ) : ?>
 					<?php
 					$url = add_query_arg(
@@ -247,7 +247,7 @@ class SCP_Admin {
 	 */
 	public static function handle_save_settings() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'You do not have permission to save settings.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'You do not have permission to save settings.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_save_settings_nonce' );
 
@@ -290,7 +290,7 @@ class SCP_Admin {
 	 */
 	public static function handle_export_csv() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_export_csv_nonce' );
 
@@ -317,17 +317,17 @@ class SCP_Admin {
 		fputcsv(
 			$output,
 			array(
-				__( 'ID', 'smart-coupon-popup' ),
-				__( 'Customer Email', 'smart-coupon-popup' ),
-				__( 'Phone', 'smart-coupon-popup' ),
-				__( 'Coupon Code', 'smart-coupon-popup' ),
-				__( 'Discount %', 'smart-coupon-popup' ),
-				__( 'Popup Design', 'smart-coupon-popup' ),
-				__( 'Status', 'smart-coupon-popup' ),
-				__( 'Used', 'smart-coupon-popup' ),
-				__( 'Order ID', 'smart-coupon-popup' ),
-				__( 'Created At', 'smart-coupon-popup' ),
-				__( 'Expires At', 'smart-coupon-popup' ),
+				__( 'ID', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Customer Email', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Phone', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Coupon Code', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Discount %', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Popup Design', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Status', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Used', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Order ID', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Created At', 'smart-coupon-popup-for-woocommerce' ),
+				__( 'Expires At', 'smart-coupon-popup-for-woocommerce' ),
 			)
 		);
 
@@ -343,7 +343,7 @@ class SCP_Admin {
 					$row->discount_percent . '%',
 					self::escape_csv_cell( $design_name ),
 					self::translate_status( $row->status ),
-					(int) $row->is_used === 1 ? __( 'Yes', 'smart-coupon-popup' ) : __( 'No', 'smart-coupon-popup' ),
+					(int) $row->is_used === 1 ? __( 'Yes', 'smart-coupon-popup-for-woocommerce' ) : __( 'No', 'smart-coupon-popup-for-woocommerce' ),
 					$row->order_id ? $row->order_id : '',
 					$row->created_at,
 					(string) $row->expires_at,
@@ -360,7 +360,7 @@ class SCP_Admin {
 	 */
 	public static function handle_manual_cleanup() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_manual_cleanup_nonce' );
 
@@ -384,7 +384,7 @@ class SCP_Admin {
 	 */
 	public static function handle_export_settings() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_export_settings_nonce' );
 
@@ -400,7 +400,7 @@ class SCP_Admin {
 	 */
 	public static function handle_import_settings() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_import_settings_nonce' );
 
@@ -413,7 +413,7 @@ class SCP_Admin {
 					array(
 						'page'      => self::MENU_SLUG,
 						'tab'       => 'advanced',
-						'scp_error' => __( 'The imported JSON text is invalid.', 'smart-coupon-popup' ),
+						'scp_error' => __( 'The imported JSON text is invalid.', 'smart-coupon-popup-for-woocommerce' ),
 					),
 					admin_url( 'admin.php' )
 				)
@@ -445,7 +445,7 @@ class SCP_Admin {
 	 */
 	public static function handle_reset_settings() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_reset_settings_nonce' );
 
@@ -469,7 +469,7 @@ class SCP_Admin {
 	 */
 	public static function handle_reset_visitors() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_reset_visitors_nonce' );
 
@@ -493,7 +493,7 @@ class SCP_Admin {
 	 */
 	public static function handle_reset_appearance() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_reset_appearance_nonce' );
 
@@ -527,7 +527,7 @@ class SCP_Admin {
 	 */
 	public static function handle_save_custom_font() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_save_custom_font_nonce' );
 
@@ -554,7 +554,7 @@ class SCP_Admin {
 	 */
 	public static function handle_delete_custom_font() {
 		if ( ! SCP_Ajax_Rest::can_manage_plugin() ) {
-			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup' ) );
+			wp_die( esc_html__( 'Unauthorized access.', 'smart-coupon-popup-for-woocommerce' ) );
 		}
 		check_admin_referer( 'scp_delete_custom_font_nonce' );
 
@@ -582,10 +582,10 @@ class SCP_Admin {
 	 */
 	public static function translate_status( $status ) {
 		$map = array(
-			'active'  => __( 'Active', 'smart-coupon-popup' ),
-			'used'    => __( 'Used', 'smart-coupon-popup' ),
-			'expired' => __( 'Expired', 'smart-coupon-popup' ),
-			'revoked' => __( 'Revoked', 'smart-coupon-popup' ),
+			'active'  => __( 'Active', 'smart-coupon-popup-for-woocommerce' ),
+			'used'    => __( 'Used', 'smart-coupon-popup-for-woocommerce' ),
+			'expired' => __( 'Expired', 'smart-coupon-popup-for-woocommerce' ),
+			'revoked' => __( 'Revoked', 'smart-coupon-popup-for-woocommerce' ),
 		);
 		return isset( $map[ $status ] ) ? $map[ $status ] : $status;
 	}

@@ -14,20 +14,20 @@ $stats   = SCP_Database::get_statistics( $days );
 $designs = SCP_Settings::get_designs();
 $pct_sym = SCP_Claim_Manager::is_persian_locale() ? '٪' : '%';
 $ranges  = array(
-	7  => __( '7 Days', 'smart-coupon-popup' ),
-	30 => __( '30 Days', 'smart-coupon-popup' ),
-	90 => __( '90 Days', 'smart-coupon-popup' ),
+	7  => __( '7 Days', 'smart-coupon-popup-for-woocommerce' ),
+	30 => __( '30 Days', 'smart-coupon-popup-for-woocommerce' ),
+	90 => __( '90 Days', 'smart-coupon-popup-for-woocommerce' ),
 );
 ?>
 <section class="scp-panel-section">
 	<div class="scp-section-head">
 		<div>
-			<h2><?php esc_html_e( 'Performance Statistics & Design Comparison', 'smart-coupon-popup' ); ?></h2>
+			<h2><?php esc_html_e( 'Performance Statistics & Design Comparison', 'smart-coupon-popup-for-woocommerce' ); ?></h2>
 			<p>
 				<?php
 				printf(
 					/* translators: %s: number of days */
-					esc_html__( 'Aggregated report from real database records over the last %s days.', 'smart-coupon-popup' ),
+					esc_html__( 'Aggregated report from real database records over the last %s days.', 'smart-coupon-popup-for-woocommerce' ),
 					esc_html( SCP_Claim_Manager::localize_digits( (string) $days ) )
 				);
 				?>
@@ -47,19 +47,19 @@ $ranges  = array(
 
 	<div class="scp-kpi-grid">
 		<article class="scp-kpi-card">
-			<span class="scp-kpi-card__label"><?php esc_html_e( 'Popup Impressions', 'smart-coupon-popup' ); ?></span>
+			<span class="scp-kpi-card__label"><?php esc_html_e( 'Popup Impressions', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::localize_digits( number_format_i18n( $stats['impressions'] ) ) ); ?></strong>
 		</article>
 		<article class="scp-kpi-card">
-			<span class="scp-kpi-card__label"><?php esc_html_e( 'Interactions (Claim Attempts)', 'smart-coupon-popup' ); ?></span>
+			<span class="scp-kpi-card__label"><?php esc_html_e( 'Interactions (Claim Attempts)', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::localize_digits( number_format_i18n( $stats['interactions'] ) ) ); ?></strong>
 		</article>
 		<article class="scp-kpi-card">
-			<span class="scp-kpi-card__label"><?php esc_html_e( 'Successful Claims (Total Coupons)', 'smart-coupon-popup' ); ?></span>
+			<span class="scp-kpi-card__label"><?php esc_html_e( 'Successful Claims (Total Coupons)', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::localize_digits( number_format_i18n( $stats['total_claimed'] ) ) ); ?></strong>
 		</article>
 		<article class="scp-kpi-card">
-			<span class="scp-kpi-card__label"><?php esc_html_e( 'Conversion / Redemption Rate', 'smart-coupon-popup' ); ?></span>
+			<span class="scp-kpi-card__label"><?php esc_html_e( 'Conversion / Redemption Rate', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 			<strong class="scp-kpi-card__value"><?php echo esc_html( SCP_Claim_Manager::localize_digits( $stats['conversion_rate'] ) . $pct_sym ); ?> / <?php echo esc_html( SCP_Claim_Manager::localize_digits( $stats['usage_rate'] ) . $pct_sym ); ?></strong>
 		</article>
 	</div>
@@ -71,7 +71,7 @@ $ranges  = array(
 					<?php
 					printf(
 						/* translators: %s: number of days */
-						esc_html__( 'Daily Impressions & Claims (Last %s Days)', 'smart-coupon-popup' ),
+						esc_html__( 'Daily Impressions & Claims (Last %s Days)', 'smart-coupon-popup-for-woocommerce' ),
 						esc_html( SCP_Claim_Manager::localize_digits( (string) $days ) )
 					);
 					?>
@@ -79,8 +79,8 @@ $ranges  = array(
 			</div>
 			<?php if ( empty( $stats['daily_series'] ) ) : ?>
 				<div class="scp-empty-state">
-					<p><?php esc_html_e( 'No daily events have been recorded in this range yet.', 'smart-coupon-popup' ); ?></p>
-					<span><?php esc_html_e( 'The chart will populate automatically after the first impression or claim.', 'smart-coupon-popup' ); ?></span>
+					<p><?php esc_html_e( 'No daily events have been recorded in this range yet.', 'smart-coupon-popup-for-woocommerce' ); ?></p>
+					<span><?php esc_html_e( 'The chart will populate automatically after the first impression or claim.', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 				</div>
 			<?php else : ?>
 				<?php
@@ -94,7 +94,7 @@ $ranges  = array(
 				$bar_w = max( 8, min( 18, floor( ( $svg_w - 40 ) / max( 1, $count * 2 ) ) ) );
 				?>
 				<div class="scp-chart-scroll">
-					<svg class="scp-bar-chart" viewBox="0 0 <?php echo esc_attr( $svg_w ); ?> <?php echo esc_attr( $svg_h ); ?>" role="img" aria-label="<?php echo esc_attr__( 'Daily impressions and claims bar chart', 'smart-coupon-popup' ); ?>">
+					<svg class="scp-bar-chart" viewBox="0 0 <?php echo esc_attr( $svg_w ); ?> <?php echo esc_attr( $svg_h ); ?>" role="img" aria-label="<?php echo esc_attr__( 'Daily impressions and claims bar chart', 'smart-coupon-popup-for-woocommerce' ); ?>">
 						<?php
 						$x = 20;
 						foreach ( $stats['daily_series'] as $pt ) :
@@ -102,7 +102,7 @@ $ranges  = array(
 							$clm_h = (int) round( ( (int) $pt->claims / $max_val ) * 150 );
 							$tip   = sprintf(
 								/* translators: 1: date, 2: impressions count, 3: claims count */
-								__( '%1$s | Impressions: %2$d | Claims: %3$d', 'smart-coupon-popup' ),
+								__( '%1$s | Impressions: %2$d | Claims: %3$d', 'smart-coupon-popup-for-woocommerce' ),
 								$pt->event_date,
 								(int) $pt->impressions,
 								(int) $pt->claims
@@ -120,28 +120,28 @@ $ranges  = array(
 					</svg>
 				</div>
 				<div class="scp-chart-legend">
-					<span><i class="scp-legend-swatch scp-legend-swatch--imp"></i> <?php esc_html_e( 'Impressions', 'smart-coupon-popup' ); ?></span>
-					<span><i class="scp-legend-swatch scp-legend-swatch--clm"></i> <?php esc_html_e( 'Claims', 'smart-coupon-popup' ); ?></span>
+					<span><i class="scp-legend-swatch scp-legend-swatch--imp"></i> <?php esc_html_e( 'Impressions', 'smart-coupon-popup-for-woocommerce' ); ?></span>
+					<span><i class="scp-legend-swatch scp-legend-swatch--clm"></i> <?php esc_html_e( 'Claims', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 				</div>
 			<?php endif; ?>
 		</div>
 
 		<div class="scp-card">
 			<div class="scp-card__head">
-				<h3><?php esc_html_e( 'Monthly Coupon Performance', 'smart-coupon-popup' ); ?></h3>
+				<h3><?php esc_html_e( 'Monthly Coupon Performance', 'smart-coupon-popup-for-woocommerce' ); ?></h3>
 			</div>
 			<?php if ( empty( $stats['monthly_series'] ) ) : ?>
 				<div class="scp-empty-state">
-					<p><?php esc_html_e( 'No monthly data recorded yet.', 'smart-coupon-popup' ); ?></p>
+					<p><?php esc_html_e( 'No monthly data recorded yet.', 'smart-coupon-popup-for-woocommerce' ); ?></p>
 				</div>
 			<?php else : ?>
 				<div class="scp-table-wrap">
 					<table class="scp-table">
 						<thead>
 							<tr>
-								<th><?php esc_html_e( 'Month', 'smart-coupon-popup' ); ?></th>
-								<th><?php esc_html_e( 'Total Claims', 'smart-coupon-popup' ); ?></th>
-								<th><?php esc_html_e( 'Used', 'smart-coupon-popup' ); ?></th>
+								<th><?php esc_html_e( 'Month', 'smart-coupon-popup-for-woocommerce' ); ?></th>
+								<th><?php esc_html_e( 'Total Claims', 'smart-coupon-popup-for-woocommerce' ); ?></th>
+								<th><?php esc_html_e( 'Used', 'smart-coupon-popup-for-woocommerce' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -161,18 +161,18 @@ $ranges  = array(
 
 	<div class="scp-card">
 		<div class="scp-card__head">
-			<h3><?php esc_html_e( 'Comparison of All 8 Popup Designs', 'smart-coupon-popup' ); ?></h3>
+			<h3><?php esc_html_e( 'Comparison of All 8 Popup Designs', 'smart-coupon-popup-for-woocommerce' ); ?></h3>
 		</div>
 		<div class="scp-table-wrap">
 			<table class="scp-table">
 				<thead>
 					<tr>
-						<th><?php esc_html_e( 'Popup Design', 'smart-coupon-popup' ); ?></th>
-						<th><?php esc_html_e( 'Impressions', 'smart-coupon-popup' ); ?></th>
-						<th><?php esc_html_e( 'Interactions', 'smart-coupon-popup' ); ?></th>
-						<th><?php esc_html_e( 'Claims', 'smart-coupon-popup' ); ?></th>
-						<th><?php esc_html_e( 'Conversion Rate', 'smart-coupon-popup' ); ?></th>
-						<th><?php esc_html_e( 'Used in Orders', 'smart-coupon-popup' ); ?></th>
+						<th><?php esc_html_e( 'Popup Design', 'smart-coupon-popup-for-woocommerce' ); ?></th>
+						<th><?php esc_html_e( 'Impressions', 'smart-coupon-popup-for-woocommerce' ); ?></th>
+						<th><?php esc_html_e( 'Interactions', 'smart-coupon-popup-for-woocommerce' ); ?></th>
+						<th><?php esc_html_e( 'Claims', 'smart-coupon-popup-for-woocommerce' ); ?></th>
+						<th><?php esc_html_e( 'Conversion Rate', 'smart-coupon-popup-for-woocommerce' ); ?></th>
+						<th><?php esc_html_e( 'Used in Orders', 'smart-coupon-popup-for-woocommerce' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>

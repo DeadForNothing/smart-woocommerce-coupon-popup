@@ -11,7 +11,7 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"X-Domain: smart-coupon-popup\n"
+"X-Domain: smart-coupon-popup-for-woocommerce\n"
 
 
 #. translators: 1: date, 2: impressions count, 3: claims count

@@ -246,24 +246,24 @@ class SCP_Display_Rules {
 				'strings'                   => array(
 					'invalidEmail'      => $content['invalid_email_msg'],
 					'invalidPhone'      => $content['invalid_phone_msg'],
-					'privacyRequired'   => __( 'Please accept the terms and privacy notice to continue.', 'smart-coupon-popup' ),
-					'loading'           => ! empty( $content['loading_message'] ) ? $content['loading_message'] : __( 'Checking and generating your coupon...', 'smart-coupon-popup' ),
+					'privacyRequired'   => __( 'Please accept the terms and privacy notice to continue.', 'smart-coupon-popup-for-woocommerce' ),
+					'loading'           => ! empty( $content['loading_message'] ) ? $content['loading_message'] : __( 'Checking and generating your coupon...', 'smart-coupon-popup-for-woocommerce' ),
 					'copyButton'        => $content['copy_button'],
 					'copiedMessage'     => $content['copied_message'],
 					'genericError'      => $content['generic_error_msg'],
-					'retryMessage'      => ! empty( $content['retry_message'] ) ? $content['retry_message'] : __( 'Please try again.', 'smart-coupon-popup' ),
-					'scratchHint'       => ! empty( $content['scratch_hint'] ) ? $content['scratch_hint'] : __( 'Scratch here', 'smart-coupon-popup' ),
-					'scratchAutoBtn'    => ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : __( 'Auto-scratch card (accessible)', 'smart-coupon-popup' ),
+					'retryMessage'      => ! empty( $content['retry_message'] ) ? $content['retry_message'] : __( 'Please try again.', 'smart-coupon-popup-for-woocommerce' ),
+					'scratchHint'       => ! empty( $content['scratch_hint'] ) ? $content['scratch_hint'] : __( 'Scratch here', 'smart-coupon-popup-for-woocommerce' ),
+					'scratchAutoBtn'    => ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : __( 'Auto-scratch card (accessible)', 'smart-coupon-popup-for-woocommerce' ),
 					'completionMessage' => ! empty( $content['completion_message'] ) ? $content['completion_message'] : '',
 					'revealMessage'     => ! empty( $content['reveal_anim_message'] ) ? $content['reveal_anim_message'] : '',
 					'openingMessage'    => ! empty( $content['opening_message'] ) ? $content['opening_message'] : '',
 					'unlockingMessage'  => ! empty( $content['unlocking_message'] ) ? $content['unlocking_message'] : '',
-					'cooldownBlocked'   => __( 'This discount offer was recently shown to you. Please try again after the cooldown period.', 'smart-coupon-popup' ),
-					'discountSuffix'    => __( 'OFF', 'smart-coupon-popup' ),
+					'cooldownBlocked'   => __( 'This discount offer was recently shown to you. Please try again after the cooldown period.', 'smart-coupon-popup-for-woocommerce' ),
+					'discountSuffix'    => __( 'OFF', 'smart-coupon-popup-for-woocommerce' ),
 					'percentSymbol'     => SCP_Claim_Manager::is_persian_locale() ? '٪' : '%',
-					'connectionError'   => __( 'Could not connect to the server. Please try again.', 'smart-coupon-popup' ),
-					'puzzleIncomplete'  => __( 'Arrange the puzzle tiles from 1 to 4 or click the auto-complete button.', 'smart-coupon-popup' ),
-					'puzzleSolved'      => __( 'Puzzle completed!', 'smart-coupon-popup' ),
+					'connectionError'   => __( 'Could not connect to the server. Please try again.', 'smart-coupon-popup-for-woocommerce' ),
+					'puzzleIncomplete'  => __( 'Arrange the puzzle tiles from 1 to 4 or click the auto-complete button.', 'smart-coupon-popup-for-woocommerce' ),
+					'puzzleSolved'      => __( 'Puzzle completed!', 'smart-coupon-popup-for-woocommerce' ),
 				),
 			)
 		);
@@ -564,7 +564,7 @@ class SCP_Display_Rules {
 									</svg>
 								</div>
 								<div class="scp-wheel-frame">
-									<svg class="scp-wheel-svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="<?php echo esc_attr__( 'Discount percentage wheel', 'smart-coupon-popup' ); ?>"></svg>
+									<svg class="scp-wheel-svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="<?php echo esc_attr__( 'Discount percentage wheel', 'smart-coupon-popup-for-woocommerce' ); ?>"></svg>
 									<div class="scp-wheel-hub" aria-hidden="true">
 										<span><?php echo esc_html( $pct_symbol ); ?></span>
 									</div>
@@ -575,11 +575,11 @@ class SCP_Display_Rules {
 							<div class="scp-mystery-card" data-scp-mystery-card="1">
 								<div class="scp-mystery-card__seal" aria-hidden="true">
 									<span class="scp-mystery-card__question"><?php echo esc_html( $mystery_pct ); ?></span>
-									<span class="scp-mystery-card__caption"><?php echo esc_html( ! empty( $content['seal_caption'] ) ? $content['seal_caption'] : __( 'Hidden discount', 'smart-coupon-popup' ) ); ?></span>
+									<span class="scp-mystery-card__caption"><?php echo esc_html( ! empty( $content['seal_caption'] ) ? $content['seal_caption'] : __( 'Hidden discount', 'smart-coupon-popup-for-woocommerce' ) ); ?></span>
 								</div>
 								<div class="scp-mystery-card__revealed" hidden>
 									<span class="scp-mystery-card__percent" data-scp-result-percent="1"></span>
-									<span class="scp-mystery-card__label"><?php esc_html_e( 'Exclusive discount', 'smart-coupon-popup' ); ?></span>
+									<span class="scp-mystery-card__label"><?php esc_html_e( 'Exclusive discount', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 								</div>
 							</div>
 
@@ -587,14 +587,14 @@ class SCP_Display_Rules {
 							<div class="scp-scratch-wrap" data-scp-scratch-wrap="1">
 								<div class="scp-scratch-underlay">
 									<span class="scp-scratch-percent" data-scp-result-percent="1"><?php echo esc_html( $mystery_pct ); ?></span>
-									<span class="scp-scratch-sub"><?php echo esc_html( ! empty( $content['completion_message'] ) ? $content['completion_message'] : __( 'Your discount code is ready', 'smart-coupon-popup' ) ); ?></span>
+									<span class="scp-scratch-sub"><?php echo esc_html( ! empty( $content['completion_message'] ) ? $content['completion_message'] : __( 'Your discount code is ready', 'smart-coupon-popup-for-woocommerce' ) ); ?></span>
 								</div>
-								<canvas class="scp-scratch-canvas" width="300" height="170" aria-label="<?php echo esc_attr__( 'Discount scratch card area', 'smart-coupon-popup' ); ?>"></canvas>
+								<canvas class="scp-scratch-canvas" width="300" height="170" aria-label="<?php echo esc_attr__( 'Discount scratch card area', 'smart-coupon-popup-for-woocommerce' ); ?>"></canvas>
 								<div class="scp-scratch-lock" data-scp-scratch-lock="1">
-									<span><?php esc_html_e( 'Complete the form below to unlock the card', 'smart-coupon-popup' ); ?></span>
+									<span><?php esc_html_e( 'Complete the form below to unlock the card', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 								</div>
 								<button type="button" class="scp-scratch-auto-btn" data-scp-scratch-auto="1" hidden>
-									<?php echo esc_html( ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : __( 'Auto-scratch card (accessible)', 'smart-coupon-popup' ) ); ?>
+									<?php echo esc_html( ! empty( $content['keyboard_hint'] ) ? $content['keyboard_hint'] : __( 'Auto-scratch card (accessible)', 'smart-coupon-popup-for-woocommerce' ) ); ?>
 								</button>
 							</div>
 
@@ -614,20 +614,20 @@ class SCP_Display_Rules {
 							</div>
 
 						<?php elseif ( 'pick_gift' === $active_design ) : ?>
-							<div class="scp-pick-grid" role="group" aria-label="<?php echo esc_attr__( 'Choose one of three gift cards', 'smart-coupon-popup' ); ?>">
+							<div class="scp-pick-grid" role="group" aria-label="<?php echo esc_attr__( 'Choose one of three gift cards', 'smart-coupon-popup-for-woocommerce' ); ?>">
 								<?php
 								$cards = array(
 									1 => array(
-										'title' => ! empty( $content['card_1_title'] ) ? $content['card_1_title'] : __( 'First card', 'smart-coupon-popup' ),
-										'tag'   => ! empty( $content['card_1_desc'] ) ? $content['card_1_desc'] : __( 'Option A', 'smart-coupon-popup' ),
+										'title' => ! empty( $content['card_1_title'] ) ? $content['card_1_title'] : __( 'First card', 'smart-coupon-popup-for-woocommerce' ),
+										'tag'   => ! empty( $content['card_1_desc'] ) ? $content['card_1_desc'] : __( 'Option A', 'smart-coupon-popup-for-woocommerce' ),
 									),
 									2 => array(
-										'title' => ! empty( $content['card_2_title'] ) ? $content['card_2_title'] : __( 'Second card', 'smart-coupon-popup' ),
-										'tag'   => ! empty( $content['card_2_desc'] ) ? $content['card_2_desc'] : __( 'Option B', 'smart-coupon-popup' ),
+										'title' => ! empty( $content['card_2_title'] ) ? $content['card_2_title'] : __( 'Second card', 'smart-coupon-popup-for-woocommerce' ),
+										'tag'   => ! empty( $content['card_2_desc'] ) ? $content['card_2_desc'] : __( 'Option B', 'smart-coupon-popup-for-woocommerce' ),
 									),
 									3 => array(
-										'title' => ! empty( $content['card_3_title'] ) ? $content['card_3_title'] : __( 'Third card', 'smart-coupon-popup' ),
-										'tag'   => ! empty( $content['card_3_desc'] ) ? $content['card_3_desc'] : __( 'Option C', 'smart-coupon-popup' ),
+										'title' => ! empty( $content['card_3_title'] ) ? $content['card_3_title'] : __( 'Third card', 'smart-coupon-popup-for-woocommerce' ),
+										'tag'   => ! empty( $content['card_3_desc'] ) ? $content['card_3_desc'] : __( 'Option C', 'smart-coupon-popup-for-woocommerce' ),
 									),
 								);
 								foreach ( $cards as $idx => $card ) :
@@ -651,16 +651,16 @@ class SCP_Display_Rules {
 								<div class="scp-vault-frame">
 									<div class="scp-vault-chamber" aria-live="polite">
 										<span class="scp-vault-reward" data-scp-result-percent="1"><?php echo esc_html( $mystery_pct ); ?></span>
-										<span class="scp-vault-reward-sub"><?php esc_html_e( 'Discount inside the vault', 'smart-coupon-popup' ); ?></span>
+										<span class="scp-vault-reward-sub"><?php esc_html_e( 'Discount inside the vault', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 									</div>
 									<div class="scp-vault-door">
 										<span class="scp-vault-bolt scp-vault-bolt--1" aria-hidden="true"></span>
 										<span class="scp-vault-bolt scp-vault-bolt--2" aria-hidden="true"></span>
 										<span class="scp-vault-bolt scp-vault-bolt--3" aria-hidden="true"></span>
-										<button type="button" class="scp-vault-dial-btn" data-scp-vault-trigger="1" aria-label="<?php echo esc_attr__( 'Turn vault dial to unlock', 'smart-coupon-popup' ); ?>">
+										<button type="button" class="scp-vault-dial-btn" data-scp-vault-trigger="1" aria-label="<?php echo esc_attr__( 'Turn vault dial to unlock', 'smart-coupon-popup-for-woocommerce' ); ?>">
 											<span class="scp-vault-dial-ring">
 												<span class="scp-vault-dial-marker"></span>
-												<span class="scp-vault-dial-core"><?php esc_html_e( 'Unlock', 'smart-coupon-popup' ); ?></span>
+												<span class="scp-vault-dial-core"><?php esc_html_e( 'Unlock', 'smart-coupon-popup-for-woocommerce' ); ?></span>
 											</span>
 										</button>
 									</div>
@@ -668,12 +668,12 @@ class SCP_Display_Rules {
 							</div>
 
 						<?php elseif ( 'lucky_envelope' === $active_design ) : ?>
-							<div class="scp-envelope-grid" role="group" aria-label="<?php echo esc_attr__( 'Choose one of the lucky envelopes', 'smart-coupon-popup' ); ?>">
+							<div class="scp-envelope-grid" role="group" aria-label="<?php echo esc_attr__( 'Choose one of the lucky envelopes', 'smart-coupon-popup-for-woocommerce' ); ?>">
 								<?php
 								$envelopes = array(
-									1 => ! empty( $content['envelope_1_label'] ) ? $content['envelope_1_label'] : __( 'Teal Envelope', 'smart-coupon-popup' ),
-									2 => ! empty( $content['envelope_2_label'] ) ? $content['envelope_2_label'] : __( 'Ruby Envelope', 'smart-coupon-popup' ),
-									3 => ! empty( $content['envelope_3_label'] ) ? $content['envelope_3_label'] : __( 'Gold Envelope', 'smart-coupon-popup' ),
+									1 => ! empty( $content['envelope_1_label'] ) ? $content['envelope_1_label'] : __( 'Teal Envelope', 'smart-coupon-popup-for-woocommerce' ),
+									2 => ! empty( $content['envelope_2_label'] ) ? $content['envelope_2_label'] : __( 'Ruby Envelope', 'smart-coupon-popup-for-woocommerce' ),
+									3 => ! empty( $content['envelope_3_label'] ) ? $content['envelope_3_label'] : __( 'Gold Envelope', 'smart-coupon-popup-for-woocommerce' ),
 								);
 								foreach ( $envelopes as $idx => $env_label ) :
 									?>
@@ -693,15 +693,15 @@ class SCP_Display_Rules {
 
 						<?php elseif ( 'discount_puzzle' === $active_design ) : ?>
 							<div class="scp-puzzle-wrap" data-scp-puzzle="1">
-								<div class="scp-puzzle-grid" role="group" aria-label="<?php echo esc_attr__( 'Discount puzzle tiles from 1 to 4', 'smart-coupon-popup' ); ?>">
+								<div class="scp-puzzle-grid" role="group" aria-label="<?php echo esc_attr__( 'Discount puzzle tiles from 1 to 4', 'smart-coupon-popup-for-woocommerce' ); ?>">
 									<button type="button" class="scp-puzzle-tile" data-scp-tile-pos="0" data-scp-tile-val="2"><?php echo esc_html( SCP_Claim_Manager::localize_digits( 2 ) ); ?></button>
 									<button type="button" class="scp-puzzle-tile" data-scp-tile-pos="1" data-scp-tile-val="1"><?php echo esc_html( SCP_Claim_Manager::localize_digits( 1 ) ); ?></button>
 									<button type="button" class="scp-puzzle-tile" data-scp-tile-pos="2" data-scp-tile-val="4"><?php echo esc_html( SCP_Claim_Manager::localize_digits( 4 ) ); ?></button>
 									<button type="button" class="scp-puzzle-tile" data-scp-tile-pos="3" data-scp-tile-val="3"><?php echo esc_html( SCP_Claim_Manager::localize_digits( 3 ) ); ?></button>
 								</div>
-								<p class="scp-puzzle-status" data-scp-puzzle-status="1"><?php esc_html_e( 'Tap two tiles to swap them until they are ordered 1 to 4.', 'smart-coupon-popup' ); ?></p>
+								<p class="scp-puzzle-status" data-scp-puzzle-status="1"><?php esc_html_e( 'Tap two tiles to swap them until they are ordered 1 to 4.', 'smart-coupon-popup-for-woocommerce' ); ?></p>
 								<button type="button" class="scp-puzzle-alt-btn" data-scp-puzzle-solve="1">
-									<?php echo esc_html( ! empty( $content['keyboard_alt_label'] ) ? $content['keyboard_alt_label'] : __( 'Auto-complete puzzle (accessible)', 'smart-coupon-popup' ) ); ?>
+									<?php echo esc_html( ! empty( $content['keyboard_alt_label'] ) ? $content['keyboard_alt_label'] : __( 'Auto-complete puzzle (accessible)', 'smart-coupon-popup-for-woocommerce' ) ); ?>
 								</button>
 							</div>
 						<?php endif; ?>
